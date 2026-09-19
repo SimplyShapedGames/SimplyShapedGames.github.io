@@ -20,6 +20,8 @@ test('home displays the original Games identity and the exact approved PiecePerf
   assert.match(hero, /:global\(:root\[data-theme=dark\]\) \.games-brand-poster\s*\{\s*--poster-paper: #fff;\s*--poster-ink: #000;\s*--poster-logo-filter: none;/, 'Night mode keeps the original black lettering on white');
   assert(hero.includes('--poster-logo-filter: invert(1);'));
   assert.match(hero, /\.original-games-logo\s*\{\s*filter: var\(--poster-logo-filter\);/, 'Invert only the monochrome logo, never the featured game image');
+  assert.match(hero, /\.original-games-logo\s*\{[\s\S]*mix-blend-mode: screen;/, 'The original opaque black logo blends with the shared charcoal day poster');
+  assert.match(hero, /:global\(:root\[data-theme=dark\]\) \.original-games-logo\s*\{\s*mix-blend-mode: normal;/, 'The dark-theme white poster keeps the original black logo intact');
   assert(hero.includes('color: var(--poster-ink);'), 'The poster caption follows its own canvas, not the page theme');
   assert(hero.includes("import piecePerfectBanner from '../../assets/img/Sprite_GameFeature2.png'"));
   const banner = await readFile(new URL('../assets/img/Sprite_GameFeature2.png', import.meta.url));

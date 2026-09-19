@@ -76,11 +76,15 @@ import piecePerfectBanner from '../../assets/img/Sprite_GameFeature2.png';
   }
   .original-games-logo {
     filter: var(--poster-logo-filter);
+    mix-blend-mode: screen;
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 1;
     border-radius: 0 0 26px 26px;
+  }
+  :global(:root[data-theme=dark]) .original-games-logo {
+    mix-blend-mode: normal;
   }
   .games-project-peek {
     position: relative;
