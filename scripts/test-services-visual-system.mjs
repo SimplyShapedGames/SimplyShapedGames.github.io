@@ -16,7 +16,7 @@ test('home displays the original Games identity and the exact approved PiecePerf
   assert(hero.includes('src={originalLogo}'));
   assert(hero.includes('aspect-ratio: 1;'));
   assert(hero.includes('background: var(--poster-paper);'));
-  assert(hero.includes('--poster-paper: #000;') && hero.includes('--poster-ink: #fff;'), 'Day mode uses a black poster with white lettering');
+  assert(hero.includes('--poster-paper: #222;') && hero.includes('--poster-ink: #fff;'), 'Day mode uses the shared charcoal poster with white lettering');
   assert.match(hero, /:global\(:root\[data-theme=dark\]\) \.games-brand-poster\s*\{\s*--poster-paper: #fff;\s*--poster-ink: #000;\s*--poster-logo-filter: none;/, 'Night mode keeps the original black lettering on white');
   assert(hero.includes('--poster-logo-filter: invert(1);'));
   assert.match(hero, /\.original-games-logo\s*\{\s*filter: var\(--poster-logo-filter\);/, 'Invert only the monochrome logo, never the featured game image');
