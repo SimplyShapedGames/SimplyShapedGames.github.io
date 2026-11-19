@@ -1,0 +1,61 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SupportLink from '../components/SupportLink.astro';
+const patreon = '/patreon/';
+---
+<SiteLayout title="Project files" active="support" description="Source files and project files for SimplyShapedGames games and mods, on Patreon: a monthly membership or one-time packs.">
+  <article class="page-shell support-page">
+    <header class="page-heading">
+      <p class="eyebrow">SimplyShapedGames · independent development</p>
+      <h1>Enjoy the work?<br /><span>Help it grow.</span></h1>
+      <p>Source files and project files for the games and mods I make as a solo developer.</p>
+    </header>
+    <div class="support-layout">
+      <div class="support-copy">
+        <p>Your support helps me spend more time developing and maintaining my creations. The games and public mods stay free to play and download; the project files are entirely optional.</p>
+        <SupportLink href={patreon} label="Visit SimplyShapedGames on Patreon" prominent />
+        <p class="support-note">Paid options on Patreon, with the price and terms shown before you join or buy.</p>
+        <section class="support-details" aria-labelledby="support-options">
+          <h2 id="support-options">Pick what suits you.</h2>
+          <p><strong>Project Files · €7/month</strong><br />Selected original source folders and game design documents. Each download explains what's included and what you'll need separately.</p>
+          <p><strong>Or buy a one-time pack</strong></p>
+          <ul class="pack-list">
+            <li>Unity project · €4 each</li>
+            <li>Three mod source folders · €6</li>
+            <li>Five design documents · €5</li>
+          </ul>
+          <p>Posts follow real progress. There is no fixed release calendar, promised future project completion, custom work or individual technical support included.</p>
+          <p class="support-note">Check Patreon for current membership details and any applicable taxes or checkout charges.</p>
+        </section>
+        <p class="free-support">You can also help for free: share a project you enjoy or leave useful feedback on its project page. Thank you for playing.</p>
+      </div>
+      <aside class="support-qr" aria-labelledby="scan-support">
+        <h2 id="scan-support">On your phone?</h2>
+        <a href={patreon} aria-label="Open SimplyShapedGames on Patreon"><img src="/support/patreon-qr.svg" width="240" height="240" alt="QR code linking to SimplyShapedGames on Patreon" /></a>
+        <p>Scan to view the Patreon page.</p>
+        <a class="qr-fallback" href={patreon}>patreon.com/cw/SimplyShapedGames</a>
+      </aside>
+    </div>
+  </article>
+</SiteLayout>
+<style>
+  .support-page { max-width: 1200px; }
+  .page-heading h1 span { color: var(--blue); }
+  .support-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 4rem; align-items: start; }
+  .support-copy { max-width: 680px; font-size: 1.075rem; }
+  .support-copy > p:first-child { margin-bottom: 1.6rem; }
+  .support-note { font-size: .85rem; color: var(--muted); margin: .8rem 0 0; }
+  .support-details { border-top: 1px solid var(--line); margin-top: 2.3rem; padding-top: 2rem; }
+  .support-details h2 { font-size: 1.8rem; }
+  .support-details p { margin-bottom: 1.35rem; }
+  .pack-list { margin: 0 0 1.35rem; padding-left: 1.2rem; }
+  .pack-list li { margin-bottom: .35rem; }
+  .free-support { margin-top: 2rem; color: var(--muted); }
+  .support-qr { border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; text-align: center; }
+  .support-qr h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+  .support-qr img { background: #fff; border-radius: 6px; width: 100%; height: auto; }
+  .support-qr p { color: var(--muted); font-size: .875rem; margin: 1rem 0 .5rem; }
+  .qr-fallback { font-size: .8rem; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .qr-fallback:hover { color: var(--blue); }
+  @media (max-width: 760px) { .support-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; } .support-qr { max-width: 290px; } }
+</style>

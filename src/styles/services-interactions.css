@@ -23,12 +23,12 @@
   --action: var(--companion);
   --on-action: #fff;
   --underlay: #244e94;
-  --paper: #202020;
-  --surface: #171717;
-  --ink: #f5f5f5;
-  --muted: #bdbdbd;
-  --line: #424242;
-  --accent: #292929;
+  --paper: #101d31;
+  --surface: #192a43;
+  --ink: #f2f6ff;
+  --muted: #b5c5df;
+  --line: #33445e;
+  --accent: #213751;
   --blue: var(--primary);
   --coral: var(--primary);
   --header: var(--paper);

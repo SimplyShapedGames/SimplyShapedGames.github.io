@@ -42,6 +42,6 @@ export default defineConfig({
   site: 'https://simplyshapedgames.fr',
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: page => !/\/\d{4}-\d{2}-\d{2}-ssg-/.test(page) }), preservePublicFiles()],
+  integrations: [sitemap({ filter: page => !/\/\d{4}-\d{2}-\d{2}-ssg-/.test(page) && !page.endsWith('/patreon/') }), preservePublicFiles()],
   devToolbar: { enabled: false }
 });

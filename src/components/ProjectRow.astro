@@ -6,7 +6,7 @@ import { projectArtwork } from '../lib/art';
 interface Props { project: CollectionEntry<'projects'>; }
 const { project: { data, id } } = Astro.props;
 const art = projectArtwork(data, 1);
-const marks = { games: '◒', mods: '◧', websites: '⌘', design: '◐' };
+const marks = { games: '◒', mods: '◧', 'game-design': '▤', websites: '⌘', design: '◐' };
 ---
 <a class:list={['project-row', `row-${data.category}`]} href={`/projects/${id}/`}>
   <span class:list={['row-icon', data.category === 'mods' ? 'blue' : 'coral']}>

@@ -1,0 +1,22 @@
+/* Generic rendered architecture surrounds, but never replaces, original project art. */
+.playful-home figure.workshop-stage { isolation:isolate; aspect-ratio:1.5; padding:0; margin:0 -36px 0 -20px; width:calc(100% + 56px); }
+.playful-home .workshop-stage .workshop-stage-render { width:100%; height:100%; object-fit:contain; display:block; }
+.playful-home .workshop-stage .playful-hero-link { position:absolute; left:20%; top:22%; width:62%; padding:7px; border-radius:15px; background:linear-gradient(130deg,#fff,#e5edf8); border:1px solid #fff; box-shadow:0 2px 3px #fff9 inset,0 6px 12px #05266b33,0 25px 30px -15px #052052aa; transition:transform .25s ease; }
+.playful-home .workshop-stage .playful-hero-link>img { border-radius:9px; aspect-ratio:1750 / 899; object-fit:contain; width:100%; height:auto; }
+.playful-home .workshop-stage .playful-hero-caption { padding:10px 9px 5px; gap:8px; color:#465975; font-size:12px; }
+.playful-home .workshop-stage .playful-hero-caption>span:first-child { display:flex; align-items:baseline; gap:10px; }
+.playful-home .workshop-stage .playful-hero-caption strong { color:#102344; font-size:20px; }
+.playful-home .workshop-stage .workshop-project-arrow { display:grid; place-items:center; width:28px; height:28px; flex:0 0 28px; border-radius:50%; background:#e1edfc; color:#245fc4; }
+.playful-home .workshop-stage .workshop-project-arrow svg { width:17px; height:17px; }
+.playful-home .workshop-stage .playful-hero-link:is(:hover,:focus-visible) { transform:translateY(-3px); }
+body.playful-home .service-hero { grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); gap:36px; padding-block:56px 68px; }
+body.playful-home .service-hero::before { background:linear-gradient(0deg,var(--paper,#fff),transparent 65%),radial-gradient(ellipse at 85% 20%,#9bceff66,transparent 65%),linear-gradient(90deg,transparent 49px,#5c9fe917 50px),linear-gradient(0deg,transparent 49px,#5c9fe917 50px),var(--workshop-wash); background-size:100% 100%,100% 100%,50px 50px,50px 50px,100% 100%; }
+body.playful-home .hero-copy h1 { font-size:clamp(44px,4.25vw,64px); margin-bottom:24px; }
+body.playful-home .hero-description { margin-bottom:28px; }
+body.playful-home .work-section.workshop-gallery { padding-block:66px 88px; }
+body.playful-home .workshop-gallery h2 { font-size:clamp(34px,3.3vw,48px); max-width:none; }
+body.playful-home .workshop-gallery .workshop-gallery-intro { max-width:760px; font-size:16px; margin-bottom:24px; }
+@media(max-width:1100px) { .playful-home .workshop-stage .playful-hero-caption>span:first-child { display:grid; gap:0; } .playful-home .workshop-stage .playful-hero-caption strong { font-size:17px; } .playful-home .workshop-stage .playful-hero-caption { padding:6px 4px 2px; font-size:10px; } }
+@media(max-width:950px) { body.playful-home .service-hero { grid-template-columns:minmax(0,1fr); gap:24px; padding-block:46px 45px; } .playful-home figure.workshop-stage { width:100%; max-width:720px; margin:0 auto; } .playful-home .workshop-stage .playful-hero-caption>span:first-child { display:flex; } }
+@media(max-width:640px) { .playful-home figure.workshop-stage { width:calc(100% + 32px); margin-inline:-16px; } .playful-home .workshop-stage .playful-hero-link { width:66%; left:18%; top:20%; padding:4px; border-radius:9px; } .playful-home .workshop-stage .playful-hero-link>img { border-radius:6px; } .playful-home .workshop-stage .playful-hero-caption>span:first-child { display:grid; } .playful-home .workshop-stage .playful-hero-caption strong { font-size:15px; } .playful-home .workshop-stage .playful-hero-caption { font-size:9px; } body.playful-home .hero-copy h1 { font-size:clamp(38px,10vw,56px); } }
+@media(prefers-reduced-motion:reduce) { .playful-home .workshop-stage .playful-hero-link { transition:none; } .playful-home .workshop-stage .playful-hero-link:is(:hover,:focus-visible) { transform:none; } }

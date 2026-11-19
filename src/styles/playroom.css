@@ -1,0 +1,227 @@
+@font-face { font-family: 'Chewy'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/chewy/Chewy-Regular.ttf') format('truetype'); }
+/* The Playroom: shared paper, ink and brush-type foundation.
+   Original project media and the geometric SimplyShapedGames mark are retained. */
+@font-face {
+  font-family: 'Caveat Brush';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/brush/CaveatBrush-Regular.ttf') format('truetype');
+}
+:root {
+  --paper: #fff5df;
+  --surface: #f7ebd1;
+  --ink: #102740;
+  --muted: #5a5b53;
+  --line: #d8cfb8;
+  --primary: #df3b20;
+  --action: #ffd43d;
+  --on-action: #102740;
+  --companion: #102740;
+  --underlay: #d6a925;
+  --link-ink: #b82d18;
+  --accent: #f3e5c7;
+  --blue: #2464a8;
+  --coral: #df3b20;
+  --yellow: #ffd43d;
+  --header: #fff5df;
+  --display: 'Chewy', 'Fredoka', sans-serif;
+  --playroom-display: var(--display);
+  --body: 'Nunito', sans-serif;
+}
+:root[data-theme=dark] {
+  --paper: #25231f;
+  --surface: #302d27;
+  --ink: #fff3d8;
+  --muted: #d0c5af;
+  --line: #595244;
+  --primary: #ff9876;
+  --action: #ffd43d;
+  --on-action: #102740;
+  --companion: #eadfc5;
+  --underlay: #b88f22;
+  --link-ink: #ffb494;
+  --accent: #3c362a;
+  --blue: #9dc8e9;
+  --coral: #ff9876;
+  --yellow: #ffd43d;
+  --header: #25231f;
+}
+html { scroll-padding-top: 100px; }
+body.playroom-shell {
+  --home-ink: var(--ink);
+  --home-muted: var(--muted);
+  --home-line: var(--line);
+  --home-yellow: var(--yellow);
+  --home-link: var(--link-ink);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: url("/decor/playroom/paper.svg");
+  font-family: var(--body);
+}
+:root[data-theme=dark] body.playroom-shell {
+  --home-ink: var(--ink);
+  --home-muted: var(--muted);
+  --home-line: var(--line);
+  --home-link: var(--link-ink);
+}
+body.playroom-shell :is(h1,h2,h3,h4) { color: var(--ink); font-family: var(--display); font-weight: 700; letter-spacing: -.035em; }
+body.playroom-shell :is(a,button,input,select,textarea):focus-visible { outline: 3px solid var(--link-ink); outline-offset: 5px; }
+body.playroom-shell ::selection { background: var(--yellow); color: #102740; }
+
+/* Header stays compact; mobile navigation retains the existing progressive enhancement. */
+body.playroom-shell .site-header {
+  width: min(1360px, 100%);
+  max-width: 1360px;
+  min-height: 90px;
+  padding: 21px clamp(24px, 4.6vw, 64px);
+  margin: 0 auto;
+  gap: 24px;
+  flex-wrap: nowrap;
+  border: 0;
+  background: var(--header);
+}
+body.playroom-shell .site-header .brand.brand-lockup { color: var(--ink); gap: 9px; }
+body.playroom-shell .brand-lockup .brand-mark { width: 37px; height: 37px; color: var(--ink); }
+body.playroom-shell .brand-lockup .brand-wordmark { color: var(--ink); font-size: 1.72rem; }
+body.playroom-shell .main-nav { width: auto; order: initial; margin: 0 0 0 auto; gap: 25px; padding: 0; font: 800 .95rem/1.3 var(--body); flex-wrap: nowrap; }
+body.playroom-shell .main-nav a,
+body.playroom-shell .main-nav .nav-contact {
+  min-height: 44px;
+  padding: 12px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  font: inherit;
+  transform: none;
+}
+body.playroom-shell .main-nav .nav-contact svg { display: none; }
+body.playroom-shell .main-nav a:is(:hover,:focus-visible) { background: transparent; color: var(--link-ink); box-shadow: none; transform: none; }
+body.playroom-shell .main-nav a[aria-current]::after { content: ''; display: block; position: absolute; left: 0; right: 0; bottom: 5px; height: 3px; background: var(--coral); border-radius: 40% 15% 30% 20%; transform: rotate(-2deg); }
+body.playroom-shell .theme-toggle { width: 44px; height: 44px; border-color: transparent; border-radius: 50%; color: var(--ink); background: transparent; }
+body.playroom-shell .theme-toggle:is(:hover,:focus-visible) { color: var(--link-ink); border-color: var(--line); background: var(--surface); }
+body.playroom-shell .menu-toggle { border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); min-height: 44px; padding: 8px 12px; font-size: 15px; }
+
+/* Shared controls: yellow for actions, red ink for links, no inherited blue underlays. */
+body.playroom-shell :is(.service-button,.button-link):not(.secondary) {
+  background: var(--action);
+  color: var(--on-action);
+  border-color: transparent;
+  box-shadow: none;
+  font-family: var(--body);
+  font-weight: 800;
+}
+body.playroom-shell :is(.service-button,.button-link):not(.secondary):is(:hover,:focus-visible) { background: #ffe16d; color: #102740; box-shadow: 0 3px 0 #d4aa31; transform: translateY(-2px); }
+body.playroom-shell .button-link.secondary { background: var(--surface); color: var(--ink); border-color: var(--line); box-shadow: none; }
+body.playroom-shell :is(.service-text-link,.text-link,.inline-link,.back-link,.project-facts a,.prose a:not(.button-link)) { color: var(--link-ink); text-decoration-color: currentColor; }
+body.playroom-shell :is(.service-text-link,.text-link,.inline-link,.back-link,.project-facts a,.prose a:not(.button-link)):is(:hover,:focus-visible) { color: var(--ink); text-decoration-color: var(--coral); }
+
+/* Subpages inherit the same paper and ink rather than a second blue visual system. */
+body.playroom-shell .workshop-subpage {
+  --sub-wash: var(--surface);
+  --sub-panel: var(--paper);
+  --sub-link: var(--link-ink);
+  --sub-line: var(--line);
+}
+:root[data-theme=dark] body.playroom-shell .workshop-subpage {
+  --sub-wash: var(--surface);
+  --sub-panel: var(--paper);
+  --sub-link: var(--link-ink);
+  --sub-line: var(--line);
+}
+body.playroom-shell .workshop-page-heading::before { background: var(--surface); background-image: none; border-radius: 4px 8px 5px 14px; transform: rotate(-.25deg); opacity: .65; }
+body.playroom-shell .workshop-page-shapes { display: none; }
+body.playroom-shell .workshop-page-heading h1 { font-size: clamp(44px, 5.5vw, 78px); }
+body.playroom-shell .workshop-page-heading h1 span { color: var(--coral); }
+body.playroom-shell .workshop-page-heading { padding-bottom: 40px; margin-bottom: 48px; }
+body.playroom-shell .workshop-page-kicker { color: var(--muted); letter-spacing: .12em; }
+body.playroom-shell :is(.workshop-story-panel,.workshop-contact-aside,.workshop-portrait-card,.brief-builder) { background: var(--surface); border: 1px solid var(--line); border-radius: 9px 15px 11px 7px; box-shadow: none; }
+body.playroom-shell .workshop-story-panel h2 { font-size: clamp(29px, 3vw, 42px); }
+body.playroom-shell .workshop-family-panel,
+body.playroom-shell .workshop-subpage .brief-builder { border-top: 1px solid var(--line); }
+body.playroom-shell .workshop-portrait-stage { background: var(--paper); border-radius: 5px; padding: 10px; }
+body.playroom-shell .workshop-portrait-stage::after { display: none; }
+body.playroom-shell .workshop-subpage .portrait-frame { background: var(--line); border-radius: 7px; padding: 4px; }
+body.playroom-shell .workshop-subpage .storm-portrait figcaption { color: var(--ink); }
+body.playroom-shell .brief-field :is(input,select,textarea) { background: var(--paper); border-color: var(--line); color: var(--ink); border-radius: 7px; }
+body.playroom-shell .project-figure > img { border-color: var(--line); border-radius: 8px; }
+body.playroom-shell .figure-copycat-expansion > img { background: var(--surface); }
+body.playroom-shell .prose blockquote { border-color: var(--coral); }
+body.playroom-shell .typographic-cover { background: var(--yellow); color: #102740; }
+body.playroom-shell .work-filters :is(button,a) { color: var(--ink); background: var(--surface); }
+body.playroom-shell .work-filters :is(button[aria-pressed=true],a[aria-current]) { color: #102740; background: var(--yellow); }
+body.playroom-shell .work-filters :is(button[aria-pressed=true],a[aria-current])::after { background: var(--coral); }
+body.playroom-shell .playful-project-art { background: var(--surface); }
+
+/* A compact, useful footer. Family, support, search and original resource links remain accessible. */
+body.playroom-shell .site-footer {
+  width: min(1232px, calc(100% - 96px));
+  max-width: 1232px;
+  padding: 28px 0 26px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 12px 30px;
+  border-color: var(--line);
+  background: transparent;
+}
+body.playroom-shell .footer-identity { display: inline-flex; align-items: center; gap: 8px; width: fit-content; font: 700 20px/1.2 var(--display); color: var(--ink); text-decoration: none; }
+body.playroom-shell .footer-brand-mark { display: block; width: 28px; height: 28px; flex: none; background: var(--ink); -webkit-mask: url('/brand/brand-lockup-mark.svg') center/contain no-repeat; mask: url('/brand/brand-lockup-mark.svg') center/contain no-repeat; }
+body.playroom-shell .footer-family { grid-column: 1; font-size: 12px; }
+body.playroom-shell .footer-support { grid-column: 1; grid-row: 3; }
+body.playroom-shell .site-footer > nav { grid-column: 2; grid-row: 1/3; justify-content: end; flex-wrap: wrap; gap: 20px; font-size: 13px; }
+body.playroom-shell .site-footer small.footer-bottom { grid-column: 1/-1; grid-row: 4; font-size: 11px; margin-top: 8px; gap: 12px 30px; }
+body.playroom-shell .site-footer a:is(:hover,:focus-visible) { color: var(--link-ink); }
+
+@media (max-width: 1050px) and (min-width: 761px) {
+  body.playroom-shell .site-header { padding-inline: 30px; gap: 16px; }
+  body.playroom-shell .brand-lockup .brand-mark { width: 31px; height: 31px; }
+  body.playroom-shell .brand-lockup .brand-wordmark { font-size: 1.4rem; }
+  body.playroom-shell .main-nav { gap: 18px; font-size: 14px; }
+}
+@media (max-width: 760px) {
+  html { scroll-padding-top: 86px; }
+  body.playroom-shell .site-header { min-height: 76px; padding: 14px 22px; column-gap: 8px; row-gap: 0; flex-wrap: wrap; }
+  body.playroom-shell .brand-lockup .brand-mark { width: 29px; height: 29px; }
+  body.playroom-shell .brand-lockup .brand-wordmark { font-size: 1.2rem; }
+  body.playroom-shell .menu-toggle { margin-left: auto; }
+  body.playroom-shell .main-nav { order: 4; width: 100%; margin: 6px 0 0; padding: 12px 0 4px; gap: 8px 16px; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--line); }
+  :root.navigation-enhanced body.playroom-shell .main-nav { display: none; }
+  :root.navigation-enhanced body.playroom-shell .main-nav.is-open { display: flex; }
+  body.playroom-shell .main-nav a { font-size: 15px; }
+  body.playroom-shell .theme-toggle { width: 44px; height: 44px; }
+  body.playroom-shell .site-footer { width: calc(100% - 44px); grid-template-columns: 1fr; gap: 12px; padding-block: 26px; }
+  body.playroom-shell .site-footer > nav { grid-column: 1; grid-row: 3; justify-content: start; gap: 12px 20px; }
+  body.playroom-shell .footer-support { grid-row: 4; }
+  body.playroom-shell .site-footer small.footer-bottom { grid-row: 5; }
+  body.playroom-shell .workshop-subpage .workshop-page-heading h1 { font-size: clamp(40px, 10vw, 56px); }
+}
+@media (max-width: 360px) {
+  body.playroom-shell .site-header { padding-inline: 14px; gap: 6px; }
+  body.playroom-shell .brand-lockup .brand-mark { width: 25px; height: 25px; }
+  body.playroom-shell .brand-lockup .brand-wordmark { font-size: 1rem; }
+  body.playroom-shell .menu-toggle { padding-inline: 8px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.playroom-shell :is(.service-button,.button-link):is(:hover,:focus-visible) { transform: none; }
+}
+
+
+/* A compact, upright painted hand, closer to the approved concept. */
+body.playroom-shell :is(h1,h2,h3,h4) { letter-spacing: -.015em; }
+
+body.playroom-shell :is(h1,h2,h3,h4) { font-weight: 400; letter-spacing: 0; }
+
+/* Category tabs with symmetric padding and a centred active fill. */
+body.playroom-shell .standalone-work .work-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;align-items:center}
+body.playroom-shell .standalone-work .work-filters a{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;min-height:44px;line-height:1.25;font-size:1rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:transparent;color:var(--ink)}
+body.playroom-shell .standalone-work .work-filters a[aria-current]{background:var(--yellow);color:#102740;border-color:var(--yellow)}
+body.playroom-shell .standalone-work .work-filters a::after{display:none}
+body.playroom-shell .standalone-work .work-filters a:not([aria-current]):is(:hover,:focus-visible){background:var(--surface);color:var(--link-ink)}
+
+/* Sticky header paint spans the viewport while content stays on the site grid. */
+body.playroom-shell .site-header{width:100%;max-width:none;margin-inline:0;padding-inline:max(clamp(24px,4.6vw,64px),calc((100% - 1232px)/2))}
+@media(max-width:760px){body.playroom-shell .site-header{padding-inline:22px}}
+@media(max-width:360px){body.playroom-shell .site-header{padding-inline:14px}}

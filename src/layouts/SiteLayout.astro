@@ -11,10 +11,15 @@ import '../styles/portfolio-refresh.css';
 import '../styles/services.css';
 import '../styles/brand-lockup.css';
 import '../styles/services-interactions.css';
+import '../styles/game-design.css';
+import '../styles/playful-home.css';
+import '../styles/playroom.css';
+import '../styles/playroom-brand.css';
 import Arrow from '../components/Arrow.astro';
+import SupportLink from '../components/SupportLink.astro';
 import { brandIcons } from '../lib/brand-icons.mjs';
 interface Props { title?: string; description?: string; active?: string; image?: string; imageAlt?: string; imageWidth?: number; imageHeight?: number; canonicalPath?: string; articleDate?: string; }
-const { title = 'Game development & mods', description = 'Independent game development, mods and hands-on support by Storm Eckhart. A quote shaped around your project.', active = 'work', image = brandIcons.png512, imageAlt, imageWidth, imageHeight, canonicalPath, articleDate } = Astro.props;
+const { title = 'Game development & mods', description = 'Games, Minecraft mods, game design documents and development support by Storm Eckhart.', active = 'work', image = brandIcons.png512, imageAlt, imageWidth, imageHeight, canonicalPath, articleDate } = Astro.props;
 const shareImageAlt = imageAlt ?? (image === brandIcons.png512 ? 'SimplyShapedGames logo' : `${title} artwork`);
 const shareImageWidth = imageWidth ?? (image === brandIcons.png512 ? 512 : undefined);
 const shareImageHeight = imageHeight ?? (image === brandIcons.png512 ? 512 : undefined);
@@ -46,7 +51,7 @@ const editSource = pagePath.startsWith('projects/') ? `src/content/projects/${pa
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#fff5df" />
     <title>{title} · SimplyShapedGames</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -76,17 +81,17 @@ const editSource = pagePath.startsWith('projects/') ? `src/content/projects/${pa
         try { theme = localStorage.getItem('ssg-theme'); } catch {}
         const dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        document.querySelector('meta[name="theme-color"]').content = dark ? '#202020' : '#ffffff';
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#25231f' : '#fff5df';
       })();
     </script>
   </head>
-  <body>
+  <body class:list={['playroom-shell', { 'playful-home': pagePath === '', 'workshop-subpage-shell': ['aboutme', 'contact'].includes(pagePath) }]}>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="brand brand-lockup" href="/" aria-label="SimplyShapedGames home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-wordmark" aria-hidden="true"><span class="brand-wordmark-prefix"></span><span class="brand-wordmark-suffix"></span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" hidden>Menu</button>
       <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
-        <a href="/#games-mods" aria-current={active === 'work' ? 'page' : undefined}>Games &amp; mods</a>
+        <a href="/#games-mods" aria-current={active === 'work' ? 'page' : undefined}>Creations</a>
         <a href="/#services">Services</a>
         <a href="/aboutme/" aria-current={active === 'about' ? 'page' : undefined}>About</a>
         <a class="nav-contact" href="/contact/" aria-current={active === 'contact' ? 'page' : undefined}>Contact <Arrow /></a>
@@ -98,9 +103,11 @@ const editSource = pagePath.startsWith('projects/') ? `src/content/projects/${pa
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer">
+      <a class="footer-identity brand-lockup" href="/" aria-label="SimplyShapedGames home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-wordmark" aria-hidden="true"><span class="brand-wordmark-prefix"></span><span class="brand-wordmark-suffix"></span></span></a>
       <p class="footer-family">Part of <a href="https://simplyshaped.fr/">SimplyShaped</a></p>
+      <p class="footer-support"><SupportLink /></p>
       <nav aria-label="Brand family and privacy"><a href="https://simplyshaped.fr/">SimplyShaped</a><a href="https://simplyshapedsites.fr/">SimplyShapedSites</a><a href="/privacypolicy/">Privacy</a></nav>
-      <small class="footer-bottom"><span>© {new Date().getFullYear()} SimplyShapedGames · Storm Eckhart</span><span class="footer-resources"><a href="/journal/">Journal</a><a href="/search/">Search</a><a href="https://github.com/SimplyShapedGames">GitHub</a><a href="/feed.xml">RSS</a>{editSource && <a href={`https://github.com/SimplyShapedGames/SimplyShapedGames.github.io/edit/master/${editSource}`}>Edit this page</a>}</span></small>
+      <small class="footer-bottom"><span>© {new Date().getFullYear()} SimplyShapedGames · Storm Eckhart</span><span class="footer-resources"><a href="/journal/">Journal</a><a href="/search/">Search</a><a href="https://github.com/SimplyShapedGames">GitHub</a><a href="/feed.xml">RSS</a><a href="https://www.flaticon.com/uicons">Uicons by Flaticon</a><a href="https://www.flaticon.com/free-icon/cottage_520776">House by Freepik</a>{editSource && <a href={`https://github.com/SimplyShapedGames/SimplyShapedGames.github.io/edit/master/${editSource}`}>Edit this page</a>}</span></small>
     </footer>
     <script>
       const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
@@ -110,7 +117,7 @@ const editSource = pagePath.startsWith('projects/') ? `src/content/projects/${pa
         const label = `Switch to ${dark ? 'light' : 'dark'} mode`;
         button?.setAttribute('aria-label', label);
         button?.setAttribute('title', label);
-        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = dark ? '#202020' : '#ffffff';
+        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = dark ? '#25231f' : '#fff5df';
       };
       if (button) {
         button.hidden = false;

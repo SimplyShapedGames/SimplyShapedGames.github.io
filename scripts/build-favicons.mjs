@@ -5,7 +5,7 @@ import { brandIcons, brandIconCopies, brandIconSourceSHA256 } from '../src/lib/b
 import sharp from 'sharp';
 
 // favicon.svg is the native Sites-family geometry: a rounded tile and three
-// white shapes. Keep transparent outer corners; never flatten against a canvas.
+// paper-coloured shapes. Keep transparent outer corners; never flatten against a canvas.
 // PNG-in-ICO packaging follows the existing prepare-simplyshaped-brand script.
 const mark = await readFile('public/favicon.svg');
 const svgDigest = createHash('sha256').update(mark.toString('utf8').replaceAll('\r\n', '\n')).digest('hex');

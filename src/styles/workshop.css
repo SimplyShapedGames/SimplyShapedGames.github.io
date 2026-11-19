@@ -1,0 +1,59 @@
+/* Play Workshop: original project media with code-native brand geometry. */
+body.playful-home { --workshop-wash:#eef7ff; --workshop-panel:#fff; }
+:root[data-theme=dark] body.playful-home { --workshop-wash:#18263a; --workshop-panel:#213149; }
+body.playful-home .site-header { min-height:100px; padding-block:22px; }
+body.playful-home .workshop-eyebrow { font-size:12px; line-height:1.6; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--home-link); margin:0 0 24px; }
+body.playful-home .hero-copy h1 { color:var(--home-ink); font-size:clamp(44px,4.5vw,68px); }
+body.playful-home .hero-copy h1 span { color:var(--home-link); }
+body.playful-home .hero-description { font-size:22px; }
+body.playful-home .service-hero { padding-block:76px 90px; gap:56px; }
+body.playful-home .service-hero { position:relative; isolation:isolate; }
+body.playful-home .service-hero::before { content:''; position:absolute; z-index:-1; inset:0 -64px; background:linear-gradient(0deg,var(--paper,#fff),transparent 65%),linear-gradient(90deg,transparent 49px,#5c9fe912 50px),linear-gradient(0deg,transparent 49px,#5c9fe912 50px),var(--workshop-wash); background-size:100% 100%,50px 50px,50px 50px,100% 100%; pointer-events:none; }
+body.playful-home .service-hero .service-actions>.service-text-link { border:0; padding-inline:0; font-size:16px; text-decoration:underline; }
+body.playful-home .service-hero .service-button { padding-inline:22px; }
+body.playful-home .quote-note { margin-top:20px; font-size:14px; }
+body.playful-home .released-proof { margin-top:24px; padding-top:20px; }
+body.playful-home .workshop-services-band { background:var(--workshop-wash); padding-bottom:70px; }
+body.playful-home .services-section { padding-block:88px 72px; border-top:0; }
+body.playful-home .workshop-section-heading { display:flex; align-items:center; justify-content:space-between; gap:30px; margin-bottom:48px; }
+body.playful-home .workshop-section-heading h2 { margin:0; max-width:740px; }
+body.playful-home .workshop-motif { display:flex; gap:16px; opacity:.5; }
+body.playful-home .workshop-motif i { display:block; width:56px; height:56px; background:#badbfc; }
+body.playful-home .workshop-motif i:first-child { border-radius:50%; }
+body.playful-home .workshop-motif i:nth-child(2) { border-radius:8px; }
+body.playful-home .workshop-motif i:last-child { clip-path:polygon(50% 0,100% 100%,0 100%); }
+body.playful-home .service-rows { gap:24px; }
+body.playful-home .service-row { position:relative; grid-template-columns:88px minmax(0,1fr); gap:28px; padding:34px 28px; background:var(--workshop-panel); border:1px solid var(--home-line); border-radius:24px; box-shadow:0 12px 36px #183e6d06; }
+body.playful-home .service-row:nth-last-child(-n+2) { border-bottom:1px solid var(--home-line); }
+body.playful-home .service-row h3 { font-size:26px; margin-bottom:12px; }
+body.playful-home .service-row p { font-size:16px; line-height:1.65; }
+body.playful-home .service-proof-link { font-size:14px; margin-top:18px; }
+body.playful-home .workshop-tool { position:relative; padding-top:10px; }
+body.playful-home .workshop-tool .service-icon { width:76px; height:76px; border-radius:24px; transform:rotate(-8deg); box-shadow:5px 7px 0 #194a9c; }
+body.playful-home .workshop-tool .service-icon svg { width:38px; height:38px; transform:rotate(8deg); }
+body.playful-home .workshop-tool .service-icon-yellow { box-shadow:5px 7px 0 #ddbd32; }
+body.playful-home .workshop-tool>span:not(.service-icon) { position:absolute; right:0; top:0; width:19px; height:19px; border-radius:4px; background:#ffe45c; transform:rotate(18deg); box-shadow:2px 3px 0 #ddbd32; }
+body.playful-home .service-row:nth-child(even) .workshop-tool>span:not(.service-icon) { background:#87b7ff; box-shadow:2px 3px 0 #4984d6; }
+body.playful-home .workshop-quote-band { position:relative; margin-top:-55px; background:#1759c5; border-radius:50% 9% 0 0 / 55px 35px 0 0; overflow:hidden; }
+body.playful-home .quote-section { background:transparent; border-radius:0; margin-bottom:0; padding:90px 0 80px; }
+body.playful-home .quote-section .workshop-eyebrow { color:#ffe45c; }
+body.playful-home .quote-section .contact-address:is(:hover, :focus-visible) { color:#ffe45c; text-decoration-color:#ffe45c; }
+body.playful-home .quote-section h2 { max-width:850px; }
+body.playful-home .quote-introduction { max-width:820px; font-size:18px; }
+body.playful-home .process-steps { position:relative; gap:64px; }
+body.playful-home .process-steps::before { content:''; position:absolute; left:23px; right:24%; top:22px; border-top:2px dashed #ffe45c80; }
+body.playful-home .process-steps li { position:relative; z-index:1; }
+body.playful-home .step-number { box-shadow:0 0 0 10px #1759c5; }
+body.playful-home .process-steps p { font-size:16px; }
+body.playful-home .workshop-closing-shapes { position:absolute; top:70px; right:-10px; width:160px; height:170px; opacity:.65; pointer-events:none; }
+body.playful-home .workshop-closing-shapes i { position:absolute; width:105px; height:105px; background:#4f93f9; border-radius:50%; box-shadow:inset 5px 5px 0 #83b4ff; }
+body.playful-home .workshop-closing-shapes i:last-child { width:65px; height:65px; border-radius:12px; background:#ffe45c; box-shadow:7px 9px 0 #d2a913; top:85px; left:70px; transform:rotate(15deg); }
+body.playful-home .site-footer { border-top:0; padding-block:40px; }
+@media(max-width:1100px) { body.playful-home .service-row { grid-template-columns:64px minmax(0,1fr); gap:22px; padding:28px 22px; } body.playful-home .workshop-tool .service-icon { width:56px; height:56px; border-radius:18px; } body.playful-home .workshop-tool .service-icon svg { width:30px; height:30px; } body.playful-home .workshop-motif { display:none; } body.playful-home .workshop-closing-shapes { opacity:.25; } }
+@media(max-width:950px) { body.playful-home .service-hero { padding-block:52px 70px; gap:56px; } body.playful-home .service-row { grid-template-columns:76px minmax(0,1fr); padding:32px; } body.playful-home .process-steps::before { top:20px; bottom:20px; left:22px; right:auto; border-top:0; border-left:2px dashed #ffe45c80; } body.playful-home .workshop-closing-shapes { display:none; } }
+@media(max-width:640px) { body.playful-home .hero-copy h1 { font-size:clamp(39px,10.5vw,56px); } body.playful-home .workshop-eyebrow { font-size:10px; letter-spacing:.16em; margin-bottom:20px; } body.playful-home .hero-description { font-size:19px; } body.playful-home .services-section { padding-block:64px; } body.playful-home .service-row { grid-template-columns:48px minmax(0,1fr); gap:22px; padding:28px 20px; } body.playful-home .workshop-tool .service-icon { width:44px; height:44px; border-radius:13px; } body.playful-home .workshop-tool .service-icon svg { width:25px; height:25px; } body.playful-home .workshop-tool>span:not(.service-icon) { width:12px; height:12px; } body.playful-home .service-row h3 { font-size:23px; } body.playful-home .quote-section { padding:70px 0 56px; } body.playful-home .quote-section h2 { font-size:38px; } body.playful-home .service-actions { gap:18px; } }
+@media(max-width:370px) { body.playful-home .service-row { grid-template-columns:1fr; } body.playful-home .workshop-tool { width:55px; margin-bottom:10px; } }
+
+@media(max-width:1100px){body.playful-home .service-hero::before{inset-inline:-40px}}
+@media(max-width:640px){body.playful-home .service-hero::before{inset-inline:-24px}}
+@media(max-width:370px){body.playful-home .service-hero::before{inset-inline:-18px}}

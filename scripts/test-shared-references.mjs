@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   artworkReferences, explicitPublicIds, firstDifferentLine, gamePolicyTail, normalizeSharedSource,
-  normalizedHtmlText, parseArguments, parseArtworkRegistry, resolveArtworkReference,
+  normalizedDocumentReference, normalizedHtmlText, parseArguments, parseArtworkRegistry, resolveArtworkReference,
   sameArtworkBytes, sharedBrands, validateFamilyHtml, validateOrganizationHtml,
 } from './verify-shared-references.mjs';
 
@@ -164,4 +164,21 @@ test('the local checker requires explicit independent portfolio and Sites paths'
   assert.throws(() => parseArguments(['--portfolio', '--sites']), /Usage/);
   assert.throws(() => parseArguments(['--publish']), /Usage/);
   assert.throws(() => parseArguments(['--portfolio', './one', '--portfolio', './two', '--sites', './sites']), /Duplicate/);
+});
+
+
+test('document parity includes the explicit GDD catalogue', () => {
+  assert.deepEqual(explicitPublicIds("export const gameDesignProjectIds = ['void-voyagers'] as const;", 'gameDesignProjectIds'), ['void-voyagers']);
+  assert.throws(() => explicitPublicIds('', 'gameDesignProjectIds'), /missing explicit/);
+});
+
+test('document parity permits only the canonical Games PDF URL difference', () => {
+  const games = '---\ncategory: game-design\ndocument:\n  file: /documents/game-design/void-voyagers.pdf\n  preview: /documents/game-design/void-voyagers.webp\n  pages: 11\n---\nOriginal concept.\n';
+  const portfolio = games.replace('file: /documents', 'file: https://simplyshapedgames.fr/documents');
+  assert.equal(firstDifferentLine(normalizedDocumentReference(games, 'SSG'), normalizedDocumentReference(portfolio, 'SS')), null);
+  assert.notEqual(firstDifferentLine(normalizedDocumentReference(games, 'SSG'), normalizedDocumentReference(portfolio.replace('pages: 11', 'pages: 10'), 'SS')), null);
+  assert.throws(() => normalizedDocumentReference(portfolio.replace('simplyshapedgames.fr', 'example.com'), 'SS'), /original Games PDF/);
+  assert.throws(() => normalizedDocumentReference(portfolio.replace('void-voyagers.pdf', '../private.pdf'), 'SS'), /original Games PDF/);
+  assert.throws(() => normalizedDocumentReference(games, 'SS'), /original Games PDF/);
+  assert.throws(() => normalizedDocumentReference(portfolio, 'SSG'), /original Games PDF/);
 });

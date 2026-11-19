@@ -20,6 +20,8 @@ gallery:
 links:
   - label: Download on CurseForge
     url: https://www.curseforge.com/minecraft/mc-mods/create-copycat-expansion
+  - label: Download on Modrinth
+    url: https://modrinth.com/mod/create-copycat-expansion
 related: [the-witch-who-laughs]
 ---
 ## More possibilities for your builds.

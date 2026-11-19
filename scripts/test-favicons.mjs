@@ -8,15 +8,17 @@ import sharp from 'sharp';
 const packageInfo = JSON.parse(await readFile('package.json', 'utf8'));
 const games = packageInfo.name === 'simplyshapedgames-website';
 const title = games ? 'SimplyShapedGames' : 'SimplyShaped';
-const tileColour = games ? '#3C82F6' : '#000000';
-const tileRGB = games ? [60, 130, 246, 255] : [0, 0, 0, 255];
+const tileColour = games ? '#102740' : '#000000';
+const tileRGB = games ? [16, 39, 64, 255] : [0, 0, 0, 255];
+const shapeColour = games ? '#fff5df' : '#ffffff';
+const shapeRGBA = games ? [255, 245, 223, 255] : [255, 255, 255, 255];
 const svg = await readFile('public/favicon.svg');
 // Verbatim native geometry from Sites' public/brand/simplyshapedsites-mark.svg.
 // Only title and tile ink vary across the family. This test needs no sibling repo.
 const canonical = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
   <title>${title}</title>
   <rect x="4" y="4" width="72" height="72" rx="19" fill="${tileColour}"/>
-  <g fill="#ffffff">
+  <g fill="${shapeColour}">
     <circle cx="27" cy="27" r="10"/>
     <rect x="43" y="17" width="20" height="20" rx="4"/>
     <path d="M40 43C41 43 41.7 43.7 42.2 44.7L49.5 58.5Q50 59.5 50 60.5Q50 63 47.5 63H32.5Q30 63 30 60.5Q30 59.5 30.5 58.5L37.8 44.7C38.3 43.7 39 43 40 43Z"/>
@@ -34,18 +36,18 @@ async function verifyPixels(input, size, label) {
   // This point is away from every shape even at the smallest 16px ICO size.
   assert.deepEqual(rgba(Math.floor(15 * size / 80), Math.floor(50 * size / 80)), tileRGB, `${label} tile ink`);
   for (const [x, y] of [[27, 27], [53, 27], [40, 55]]) {
-    assert.deepEqual(rgba(Math.floor(x * size / 80), Math.floor(y * size / 80)), [255, 255, 255, 255], `${label} white shape centre`);
+    assert.deepEqual(rgba(Math.floor(x * size / 80), Math.floor(y * size / 80)), shapeRGBA, `${label} paper shape centre`);
   }
   const expected = await sharp(svg).resize(size, size).ensureAlpha().raw().toBuffer();
   assert(data.equals(expected), `${label} must derive exactly from the native SVG, without flattening or altered geometry`);
 }
 
-test('tab icon preserves exact Sites geometry with fixed family ink and white shapes', async () => {
+test('tab icon preserves exact Sites geometry with current family ink and paper shapes', async () => {
   assert.equal(svg.toString().replaceAll('\r', '').trim(), canonical);
   await verifyPixels(svg, 80, 'SVG');
 });
 
-test('all raster icon sizes keep transparent outer corners and opaque white shapes', async () => {
+test('all raster icon sizes keep transparent outer corners and opaque paper shapes', async () => {
   for (const [file, size] of [
     ['favicon-96x96.png', 96], ['apple-touch-icon.png', 180],
     ['web-app-manifest-192x192.png', 192], ['web-app-manifest-512x512.png', 512],
@@ -83,7 +85,7 @@ test('all icon links isolate Games from cached generic icon paths', async () => 
     assert(layout.includes(`href={brandIcons.${key}}`), `${key} must use the shared content-addressed Games URL`);
   }
   assert(!/href="\/(?:favicon|apple-touch-icon|site\.webmanifest)/.test(layout), 'Do not reintroduce generic cached icon links');
-  assert(layout.includes('image = brandIcons.png512') && layout.includes('new URL(brandIcons.png512, Astro.site)'), 'Default social image and organization logo use the same fresh blue icon');
+  assert(layout.includes('image = brandIcons.png512') && layout.includes('new URL(brandIcons.png512, Astro.site)'), 'Default social image and organization logo use the same fresh navy icon');
   const manifest = JSON.parse(await readFile('public/site.webmanifest', 'utf8'));
   assert.equal(manifest.name, title);
   assert.deepEqual(manifest.icons.map(icon => icon.src), [brandIcons.png192, brandIcons.png512]);
@@ -95,7 +97,7 @@ test('content-addressed icons are exact native copies with a platform-stable dig
   assert.equal(digest(canonicalSVG), brandIconSourceSHA256);
   assert.equal(digest(canonicalSVG.replaceAll('\n', '\r\n')), brandIconSourceSHA256, 'Git line endings must not change icon URLs');
   for (const [source, target] of brandIconCopies) {
-    assert(target.startsWith(`/brand/icons/ssg-blue-${brandIconSourceSHA256.slice(0, 12)}`));
+    assert(target.startsWith(`/brand/icons/ssg-navy-${brandIconSourceSHA256.slice(0, 12)}`));
     const canonicalBytes = await readFile(`public/${source}`);
     const namedBytes = await readFile(`public${target}`);
     if (source.endsWith('.svg') || source.endsWith('.webmanifest')) {

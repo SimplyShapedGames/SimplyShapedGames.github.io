@@ -1,0 +1,144 @@
+/* Approved direction A, with deliberately expanded spacing. Homepage only. */
+.playful-home {
+  --home-ink: #102344;
+  --home-muted: #465975;
+  --home-line: #dce7f8;
+  --home-yellow: #ffe45c;
+  --home-link: #225fc2;
+  color: var(--home-ink);
+}
+:root[data-theme=dark] .playful-home {
+  --home-ink: #f2f6ff;
+  --home-muted: #b5c5df;
+  --home-line: #33445e;
+  --home-link: #95beff;
+}
+.playful-home .service-container { width: min(1280px, calc(100% - 128px)); }
+.playful-home .site-header { max-width: 1440px; padding: 32px 64px; min-height: 120px; }
+.playful-home .brand-wordmark { color: var(--home-ink); }
+.playful-home .main-nav { gap: 32px; font-size: 16px; }
+.playful-home .main-nav .nav-contact { background: transparent; color: var(--home-ink); box-shadow: none; padding: 10px 0; min-height: 44px; }
+.playful-home .nav-contact svg { display: none; }
+.playful-home .service-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 80px; padding-block: 96px 144px; }
+.playful-home .hero-copy h1 { font-size: clamp(48px, 4.6vw, 70px); line-height: 1.08; font-weight: 600; letter-spacing: -.025em; margin-bottom: 32px; max-width: 600px; }
+.playful-home .hero-description { color: var(--home-muted); font-size: 21px; line-height: 1.65; margin-bottom: 36px; }
+.playful-home .service-actions { gap: 20px; }
+.playful-home .service-button { background: #245fc4; color: #fff; box-shadow: none; padding: 16px 26px; min-height: 58px; font-size: 17px; }
+.playful-home .service-button:is(:hover, :focus-visible) { background: #194eaa; color: #fff; box-shadow: none; transform: translateY(-2px); }
+.playful-home .service-hero .service-actions > .service-text-link { border: 1.5px solid var(--home-link); color: var(--home-link); border-radius: 999px; padding: 15px 24px; text-decoration: none; min-height: 58px; font-size: 17px; }
+.playful-home .quote-note { font-size: 15px; line-height: 1.65; color: var(--home-muted); margin-top: 26px; }
+.playful-home .released-proof { border-color: var(--home-line); padding-top: 24px; margin-top: 30px; }
+.playful-home .released-proof > span { color: var(--home-muted); }
+.playful-home .service-text-link { color: var(--home-link); }
+.playful-home .playful-hero-art { position: relative; min-width: 0; margin: 0; }
+.playful-home .playful-hero-link { display: block; position: relative; z-index: 1; }
+.playful-home .playful-hero-link > img { display: block; width: 100%; height: auto; border-radius: 28px; }
+.playful-home .playful-hero-caption { display: flex; align-items: center; justify-content: space-between; padding: 22px 4px 0; color: var(--home-muted); font-size: 15px; }
+.playful-home .playful-hero-caption > span { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.playful-home .playful-hero-caption strong { font-family: var(--display); color: var(--home-ink); font-size: 22px; font-weight: 600; }
+.playful-home .hero-shape { display: block; position: absolute; pointer-events: none; }
+.playful-home .hero-square { width: 52px; height: 52px; background: var(--home-yellow); border-radius: 10px; top: -50px; right: 18px; transform: rotate(18deg); }
+.playful-home .hero-circle { width: 52px; height: 52px; background: #c8dcff; border-radius: 50%; bottom: -30px; left: -28px; }
+.playful-home .services-section { padding-block: 112px 128px; border-top: 1px solid var(--home-line); }
+.playful-home .services-section h2, .playful-home .work-section h2 { color: var(--home-ink); font-weight: 600; font-size: clamp(36px, 3.6vw, 52px); line-height: 1.15; margin-bottom: 68px; max-width: 860px; }
+.playful-home .service-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 88px; }
+.playful-home .service-row { grid-template-columns: 68px minmax(0, 1fr); gap: 28px; padding: 42px 0; border-bottom: 1px solid var(--home-line); }
+.playful-home .service-row:nth-last-child(-n+2) { border-bottom: 0; }
+.playful-home .service-row h3 { color: var(--home-ink); font-weight: 600; font-size: 27px; line-height: 1.3; margin-bottom: 18px; }
+.playful-home .service-row p { color: var(--home-muted); font-size: 18px; line-height: 1.7; }
+.playful-home .service-proof-link { font-size: 16px; line-height: 1.6; margin-top: 22px; align-items: flex-start; }
+.playful-home .service-proof-link svg { margin-top: 3px; }
+.playful-home .service-icon { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #3068c5; color: #fff; }
+.playful-home .service-icon svg { width: 32px; height: 32px; }
+.playful-home .service-icon-yellow { background: var(--home-yellow); color: #102344; }
+.playful-home .work-section { border-top: 1px solid var(--home-line); padding-block: 112px 144px; }
+.playful-home .work-section h2 { margin-bottom: 36px; }
+.playful-home .work-filters { flex-wrap: wrap; gap: 12px; margin-bottom: 56px; }
+.playful-home .work-filters :is(button, a) { padding: 12px 22px; min-height: 48px; border-radius: 999px; background: #eef3fb; color: #334b70; font-size: 16px; font-weight: 700; }
+.playful-home .work-filters button[aria-pressed=true], .playful-home .work-filters a[aria-current] { background: #245fc4; color: #fff; }
+.playful-home .work-filters :is(button, a)::after { display: none; }
+.playful-home .playful-creations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 76px 40px; }
+.playful-home .playful-project { min-width: 0; display: flex; flex-direction: column; text-decoration: none; }
+.playful-home .playful-project[hidden] { display: none; }
+.playful-home .playful-project-art { display: grid; place-items: center; aspect-ratio: 1; border-radius: 22px; background: #f2f5fa; overflow: hidden; margin-bottom: 26px; }
+.playful-home .playful-project-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.playful-home .document-art { padding: 24px; }
+.playful-home .document-art img { max-height: 100%; min-height: 0; }
+.playful-home .playful-project h3 { color: var(--home-ink); font-size: 26px; line-height: 1.25; font-weight: 600; margin: 0 0 12px; }
+.playful-home .playful-project-meta { color: var(--home-muted); font-size: 15px; line-height: 1.6; margin: 0 0 16px; }
+.playful-home .playful-project-summary { color: var(--home-muted); font-size: 17px; line-height: 1.7; margin: 0 0 22px; }
+.playful-home .playful-project-link { display: flex; align-items: center; gap: 10px; color: var(--home-link); font-size: 16px; font-weight: 700; margin-top: auto; }
+.playful-home .playful-project-link svg { width: 20px; height: 20px; }
+.playful-home .playful-project:hover h3 { color: var(--home-link); }
+.playful-home .quote-section { position: relative; background: #245fc4; color: #fff; border-radius: 32px; padding: 88px 72px; margin-bottom: 112px; }
+.playful-home .quote-section h2 { color: #fff; font-size: clamp(36px, 3.8vw, 56px); font-weight: 600; max-width: 840px; margin-bottom: 32px; }
+.playful-home .quote-introduction { color: #eef4ff; font-size: 20px; line-height: 1.7; max-width: 780px; margin-bottom: 56px; }
+.playful-home .process-steps { gap: 48px; margin-bottom: 56px; }
+.playful-home .step-number { display: grid; place-items: center; background: var(--home-yellow); color: #102344; border-radius: 50%; width: 46px; height: 46px; font-size: 19px; margin-bottom: 24px; }
+.playful-home .process-steps h3 { color: #fff; font-size: 26px; margin-bottom: 18px; }
+.playful-home .process-steps p { color: #eef4ff; font-size: 17px; line-height: 1.75; }
+.playful-home .quote-section .service-button { background: var(--home-yellow); color: #102344; }
+.playful-home .quote-section .contact-address { color: #fff; font-size: 16px; text-decoration-color: #fff; }
+.playful-home .site-footer { width: min(1280px, calc(100% - 128px)); padding-block: 40px; }
+:root[data-theme=dark] .playful-home .playful-project-art { background: #273347; }
+:root[data-theme=dark] .playful-home .work-filters :is(button, a):not([aria-pressed=true]) { background: #2c3950; color: #e3ecff; }
+@media (max-width: 1100px) {
+  .playful-home .site-header { padding-inline: 40px; gap: 24px; }
+  .playful-home .main-nav { gap: 22px; }
+  .playful-home .service-container, .playful-home .site-footer { width: calc(100% - 80px); }
+  .playful-home .service-hero { gap: 48px; }
+  .playful-home .service-rows { column-gap: 48px; }
+  .playful-home .service-row { grid-template-columns: 56px minmax(0, 1fr); gap: 20px; }
+  .playful-home .service-icon { width: 56px; height: 56px; }
+  .playful-home .quote-section { padding: 64px 48px; }
+}
+@media (max-width: 950px) {
+  .playful-home .service-hero { grid-template-columns: minmax(0, 1fr); padding-block: 64px 104px; gap: 72px; }
+  .playful-home .hero-copy { max-width: 680px; }
+  .playful-home .hero-copy h1 { font-size: clamp(48px, 7vw, 64px); max-width: 660px; }
+  .playful-home .playful-hero-art { max-width: 720px; }
+  .playful-home .services-section, .playful-home .work-section { padding-block: 88px 104px; }
+  .playful-home .playful-creations { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 32px; }
+  .playful-home .service-rows { grid-template-columns: minmax(0, 1fr); }
+  .playful-home .service-row { grid-template-columns: 68px minmax(0, 1fr); gap: 28px; }
+  .playful-home .service-row:nth-last-child(2) { border-bottom: 1px solid var(--home-line); }
+  .playful-home .process-steps { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .playful-home .process-steps li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 0 22px; }
+  .playful-home .process-steps p { grid-column: 2; }
+  .playful-home .step-number { grid-row: span 2; margin: 0; }
+}
+@media (max-width: 640px) {
+  .playful-home .site-header { padding: 24px; min-height: 90px; gap: 10px; }
+  .playful-home .service-container, .playful-home .site-footer { width: calc(100% - 48px); }
+  .playful-home .service-hero { padding-block: 48px 88px; gap: 60px; }
+  .playful-home .hero-copy h1 { font-size: clamp(40px, 10.5vw, 56px); line-height: 1.12; margin-bottom: 26px; }
+  .playful-home .hero-description { font-size: 19px; }
+  .playful-home .hero-shape { width: 32px; height: 32px; }
+  .playful-home .hero-square { top: -28px; }
+  .playful-home .hero-circle { left: -12px; bottom: -18px; }
+  .playful-home .playful-hero-link > img { border-radius: 18px; }
+  .playful-home .services-section, .playful-home .work-section { padding-block: 72px 80px; }
+  .playful-home .services-section h2, .playful-home .work-section h2 { font-size: 36px; margin-bottom: 36px; }
+  .playful-home .service-row { grid-template-columns: 48px minmax(0, 1fr); gap: 18px; padding-block: 32px; }
+  .playful-home .service-icon { width: 48px; height: 48px; }
+  .playful-home .service-icon svg { width: 26px; height: 26px; }
+  .playful-home .service-row h3 { font-size: 24px; }
+  .playful-home .service-row p { font-size: 17px; }
+  .playful-home .work-filters { gap: 10px; margin-bottom: 40px; }
+  .playful-home .work-filters :is(button, a) { font-size: 15px; padding: 10px 16px; }
+  .playful-home .playful-creations { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .playful-home .quote-section { padding: 48px 24px; border-radius: 24px; margin-bottom: 64px; }
+  .playful-home .quote-section h2 { font-size: 36px; }
+  .playful-home .quote-introduction { font-size: 18px; margin-bottom: 40px; }
+  .playful-home .process-steps { margin-bottom: 40px; }
+  .playful-home .site-footer nav { gap: 20px; }
+}
+@media (max-width: 370px) {
+  .playful-home .site-header { padding-inline: 16px; gap: 8px; }
+  .playful-home .menu-toggle { padding: 8px 10px; font-size: 14px; }
+  .playful-home .service-container, .playful-home .site-footer { width: calc(100% - 36px); }
+  .playful-home .service-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playful-home .service-button:is(:hover, :focus-visible) { transform: none; }
+}

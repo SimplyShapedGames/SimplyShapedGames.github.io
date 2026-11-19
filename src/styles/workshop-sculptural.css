@@ -1,0 +1,56 @@
+/* Sculptural workshop details: directional light, visible faces and grounded shadows. */
+body.playful-home {
+  --sculpt-cube: url(/decor/workshop-cube.svg);
+  --sculpt-prism: url(/decor/workshop-prism.svg?v=2);
+}
+body.playful-home .workshop-services-band {
+  background: radial-gradient(ellipse at 92% 5%,#cee6ff88,transparent 38%),linear-gradient(155deg,var(--workshop-wash),var(--workshop-panel));
+}
+body.playful-home .workshop-tool { padding-top:0; isolation:isolate; }
+body.playful-home .workshop-tool .service-icon,
+body.playful-home .workshop-tool .service-icon-yellow {
+  width:116px; height:116px; border-radius:0; background:none; box-shadow:none; transform:none; display:block;
+}
+body.playful-home .workshop-tool .service-icon svg { width:100%; height:100%; transform:none; overflow:visible; }
+body.playful-home .service-row { grid-template-columns:116px minmax(0,1fr); gap:26px; padding:36px 30px; border-color:color-mix(in srgb,var(--home-line),transparent 35%); box-shadow:0 20px 45px #183e6d08,inset 0 1px 0 #fff8; }
+body.playful-home .workshop-tool>span:not(.service-icon) { width:30px; height:34px; top:0; right:0; border-radius:0; background:var(--sculpt-cube) center/contain no-repeat; transform:rotate(12deg); box-shadow:none; filter:drop-shadow(0 7px 4px #183e6d20); }
+body.playful-home .service-row:nth-child(even) .workshop-tool>span:not(.service-icon) { background:var(--sculpt-cube) center/contain no-repeat; box-shadow:none; transform:rotate(-12deg); }
+body.playful-home .workshop-motif { opacity:1; align-items:center; gap:18px; padding-right:6px; }
+body.playful-home .workshop-motif i { width:62px; height:70px; background:none; filter:drop-shadow(0 12px 7px #345a7d22); }
+body.playful-home .workshop-motif i:first-child {
+  width:62px; height:62px; border-radius:50%; background:radial-gradient(circle at 28% 23%,#eaf7ff 0%,#a4d5ff 23%,#5d9ee4 55%,#2d66af 80%,#174776 100%); box-shadow:inset -4px -5px 9px #14345d33,inset 2px 3px 4px #fff9;
+}
+body.playful-home .workshop-motif i:nth-child(2) { background:var(--sculpt-cube) center/contain no-repeat; border-radius:0; transform:rotate(-8deg); }
+body.playful-home .workshop-motif i:last-child { background:var(--sculpt-prism) center/contain no-repeat; clip-path:none; transform:rotate(6deg); }
+body.playful-home .workshop-quote-band { background:radial-gradient(ellipse at 85% 15%,#397fea 0%,transparent 55%),linear-gradient(115deg,#123f96,#0758d8 65%,#0643a4); }
+body.playful-home .quote-section h2 { max-width:calc(100% - 250px); }
+body.playful-home .quote-introduction { max-width:calc(100% - 270px); }
+body.playful-home .workshop-closing-shapes { width:230px; height:225px; top:65px; right:0; opacity:1; }
+body.playful-home .workshop-closing-shapes i { width:148px; height:148px; left:16px; top:0; border-radius:50%; background:radial-gradient(circle at 29% 22%,#b3e3ff 0%,#55a8fa 21%,#2475e8 47%,#124fbb 72%,#072568 100%); box-shadow:inset 3px 5px 6px #c5efff90,inset -6px -8px 12px #041d6944,15px 24px 18px #03216455; }
+body.playful-home .workshop-closing-shapes i:last-child { width:116px; height:128px; top:80px; left:94px; border-radius:0; background:var(--sculpt-cube) center/contain no-repeat; box-shadow:none; transform:rotate(-8deg); filter:drop-shadow(8px 14px 7px #05236155); }
+body.playful-home .workshop-closing-shapes::after { content:''; position:absolute; width:87px; height:98px; left:7px; top:122px; background:var(--sculpt-prism) center/contain no-repeat; transform:rotate(-12deg); filter:drop-shadow(9px 12px 7px #05236166); }
+body.playful-home .step-number { background:radial-gradient(circle at 30% 18%,#fff7ac,#ffe158 47%,#f2bd21 92%); box-shadow:inset 0 2px 2px #fff9,inset -2px -3px 4px #be850944,0 5px 8px #03276b44; border:1px solid #fff095; }
+body.playful-home .process-steps::before { opacity:.8; }
+:root[data-theme=dark] body.playful-home .workshop-services-band { background:radial-gradient(ellipse at 90% 5%,#294b7488,transparent 48%),linear-gradient(155deg,var(--workshop-wash),var(--workshop-panel)); }
+:root[data-theme=dark] body.playful-home .service-row { box-shadow:0 20px 45px #06102033,inset 0 1px 0 #91bcf016; }
+@media(max-width:1100px) {
+  body.playful-home .service-row { grid-template-columns:88px minmax(0,1fr); padding:30px 24px; gap:22px; }
+  body.playful-home .workshop-tool .service-icon { width:88px; height:88px; }
+  body.playful-home .workshop-motif { display:none; }
+}
+@media(max-width:950px) {
+  body.playful-home .service-row { grid-template-columns:112px minmax(0,1fr); }
+  body.playful-home .workshop-tool .service-icon { width:112px; height:112px; }
+  body.playful-home .quote-section h2,body.playful-home .quote-introduction { max-width:100%; }
+  body.playful-home .workshop-closing-shapes { display:none; }
+}
+@media(max-width:640px) {
+  body.playful-home .service-row { grid-template-columns:76px minmax(0,1fr); padding:26px 20px; gap:18px; }
+  body.playful-home .workshop-tool .service-icon { width:76px; height:76px; }
+  body.playful-home .workshop-tool>span:not(.service-icon) { width:22px; height:25px; }
+}
+@media(max-width:420px) {
+  body.playful-home .service-row { grid-template-columns:minmax(0,1fr); }
+  body.playful-home .workshop-tool { width:96px; }
+  body.playful-home .workshop-tool .service-icon { width:90px; height:90px; }
+}

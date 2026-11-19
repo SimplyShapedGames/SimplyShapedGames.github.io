@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { publicDesignProjects, documentHashes } from './site-contract.mjs';
 import { readFile } from 'node:fs/promises';
 import { brandIcons } from '../src/lib/brand-icons.mjs';
 import { mergePagesRedirects } from './cloudflare-pages.mjs';
@@ -27,13 +29,13 @@ async function page(path) {
   return html;
 }
 
-const projects = await publicGameProjects();
-const categories = ['games', 'mods'];
+const projects = [...await publicGameProjects(), ...await publicDesignProjects()];
+const categories = ['games', 'mods', 'game-design'];
 const expectedCounts = [projects.length, ...categories.map(category => projects.filter(p => p.category === category).length)];
 const home = await page('/');
 const actualCounts = homeCatalogueCounts(home);
 assert.deepEqual(actualCounts, expectedCounts, 'Live category counts do not match the catalogue. Fully stop and restart the dev process if content collections were added after startup.');
-assert.deepEqual(expectedCounts, [5, 3, 2]);
+assert.deepEqual(expectedCounts, [10, 3, 2, 5]);
 assert(home.includes('id="games-mods"') && home.includes('id="services"'), 'Live home is missing showcase/services destinations');
 assert(!/(?:€\s*500|500\s*€)/.test(home), 'Games pricing must be scoped to client needs, not a fixed Sites package');
 for (const path of [brandIcons.svg, brandIcons.ico, brandIcons.png96, brandIcons.apple, brandIcons.manifest]) {
@@ -71,6 +73,15 @@ for (const project of projects) {
   assert(home.includes(href), `${project.id}: missing from live home page`);
   assert(categoryPages.get(project.category)?.includes(href), `${project.id}: missing from live category`);
   const html = await page(`/projects/${project.id}/`);
+  if (project.category === 'game-design') {
+    const path = `/documents/game-design/${project.id}.pdf`;
+    assert(html.includes(`href="${path}" download`), `${project.id}: download action missing`);
+    const response = await fetch(new URL(path, origin), { signal: AbortSignal.timeout(20000), redirect: 'error' });
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type') || '', /application\/pdf/);
+    const bytes = Buffer.from(await response.arrayBuffer());
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), documentHashes.get(project.id), `${project.id}: served PDF must preserve the original bytes`);
+  }
   assert(html.includes(project.status), `${project.id}: missing status`);
   if (project.id === 'slide') {
     assert(html.includes('Google Play'), 'Slide must retain its Android store link');

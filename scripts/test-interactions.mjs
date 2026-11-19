@@ -136,13 +136,13 @@ function themeContext({ saved, dark = false, unavailable = false } = {}) {
 test('theme starts from the system preference, revealing an accessible switch', () => {
   const t = themeContext({ dark:true });
   assert.equal(t.html.dataset.theme,'dark'); assert.equal(t.button.hidden,false);
-  assert.equal(t.button.attributes['aria-label'],'Switch to light mode'); assert.equal(t.meta.content,'#202020');
+  assert.equal(t.button.attributes['aria-label'],'Switch to light mode'); assert.equal(t.meta.content,'#25231f');
 });
 test('theme toggles both ways and persists across page loads', () => {
   const t = themeContext(); t.button.events.click();
   assert.equal(t.html.dataset.theme,'dark'); assert.equal(t.values.get('ssg-theme'),'dark');
   assert.equal(themeContext({saved:t.values.get('ssg-theme')}).html.dataset.theme,'dark');
-  t.button.events.click(); assert.equal(t.html.dataset.theme,'light'); assert.equal(t.meta.content,'#ffffff');
+  t.button.events.click(); assert.equal(t.html.dataset.theme,'light'); assert.equal(t.meta.content,'#fff5df');
 });
 test('an explicit preference wins over system changes', () => {
   const t = themeContext({ saved:'light',dark:true }); t.media.events.change();
@@ -238,23 +238,25 @@ test('search supports bookmarked queries and explicit URL updates', () => {
 
 const transpileClient = body => ts.transpileModule(body, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
 
-test('work filters show all five projects or the exact games/mods subset with accessible state', async () => {
+test('work filters show all ten creations or the exact category subset with accessible state', async () => {
   const source = await readFile('src/components/Catalogue.astro', 'utf8');
   const script = transpileClient(source.match(/<script>([\s\S]*?)<\/script>/)[1]);
   const controls = element(), status = element();
-  const buttons = ['all', 'games', 'mods'].map(workFilter => ({ ...element(), dataset: { workFilter } }));
+  const buttons = ['all', 'games', 'mods', 'game-design'].map(workFilter => ({ ...element(), dataset: { workFilter } }));
   controls.querySelectorAll = () => buttons;
-  const entries = ['games', 'games', 'games', 'mods', 'mods'].map(workItem => ({ ...element(), hidden: false, dataset: { workItem } }));
-  const groups = ['games', 'mods'].map(workGroup => ({ ...element(), hidden: false, dataset: { workGroup } }));
+  const entries = ['games', 'games', 'games', 'mods', 'mods', ...Array(5).fill('game-design')].map(workItem => ({ ...element(), hidden: false, dataset: { workItem } }));
+  const groups = ['games', 'mods', 'game-design'].map(workGroup => ({ ...element(), hidden: false, dataset: { workGroup } }));
   const catalogue = {
+    dataset: { activeFilter: 'all' },
     querySelector: selector => selector === '.work-filters[hidden]' ? controls : status,
     querySelectorAll: selector => selector === '[data-work-item]' ? entries : groups,
   };
   runInNewContext(script, { document: { querySelectorAll: () => [catalogue] } });
   assert.equal(controls.hidden, false);
-  for (const [filter, expected] of [['mods', 2], ['games', 3], ['all', 5]]) {
+  for (const [filter, expected] of [['mods', 2], ['games', 3], ['game-design', 5], ['all', 10]]) {
     const clicked = buttons.find(button => button.dataset.workFilter === filter);
     clicked.events.click();
+    assert.equal(catalogue.dataset.activeFilter, filter);
     assert.equal(entries.filter(entry => !entry.hidden).length, expected);
     assert(entries.every(entry => entry.hidden === (filter !== 'all' && entry.dataset.workItem !== filter)));
     assert(groups.every(group => group.hidden === (filter !== 'all' && group.dataset.workGroup !== filter)));

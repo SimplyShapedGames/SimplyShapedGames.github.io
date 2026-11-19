@@ -1,0 +1,15 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+// Short link used everywhere on the site and in profiles. Repoint it here if the Patreon page ever changes.
+const target = 'https://www.patreon.com/cw/SimplyShapedGames';
+---
+<SiteLayout title="SimplyShapedGames on Patreon" active="support" description="Source files and project files for SimplyShapedGames games and mods, on Patreon.">
+  <meta http-equiv="refresh" content={`0; url=${target}`} />
+  <article class="page-shell">
+    <header class="page-heading">
+      <h1>Taking you to Patreon.</h1>
+      <p>If nothing happens, <a href={target}>open SimplyShapedGames on Patreon</a>.</p>
+    </header>
+  </article>
+  <script is:inline define:vars={{ target }}>location.replace(target);</script>
+</SiteLayout>

@@ -1,33 +1,104 @@
 ---
+import { Image } from 'astro:assets';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import Catalogue from '../components/Catalogue.astro';
 import Arrow from '../components/Arrow.astro';
-import GamesHeroArtwork from '../components/GamesHeroArtwork.astro';
 import { allProjects } from '../lib/catalogue';
+import { projectArtwork } from '../lib/art';
+import '../styles/playroom-home.css';
+
 const projects = await allProjects();
+const featuredIds = ['pieceperfect', 'copycat-expansion'];
+const featured = featuredIds.map(id => projects.find(project => project.id === id)).filter((project): project is typeof projects[number] => !!project);
+const remaining = projects.filter(project => !featuredIds.includes(project.id));
 const gameCount = projects.filter(project => project.data.category === 'games').length;
 const modCount = projects.filter(project => project.data.category === 'mods').length;
+const documentCount = projects.filter(project => project.data.category === 'game-design').length;
+const filters = [{ id: 'all', title: 'All', count: projects.length }, { id: 'games', title: 'Games', count: gameCount }, { id: 'mods', title: 'Mods', count: modCount }, { id: 'game-design', title: 'Game design', count: documentCount }];
 const services = [
-  { title: 'Game development', description: 'Prototypes, gameplay systems and complete small games, built around the experience you want to create.', proof: 'Explore my released Android games', href: '/games/' },
-  { title: 'Mods & extensions', description: 'Minecraft and Source projects, custom mechanics and compatibility work that build on existing games.', proof: 'See Create: Copycat Expansion', href: '/projects/copycat-expansion/' },
-  { title: 'Existing-project support', description: 'Debugging, UI, optimisation and release preparation when your project needs another pair of hands.', proof: 'Tell me where your project needs help', href: '/contact/' },
-];
-const steps = [
-  { title: 'Brief', description: 'Share the idea, what exists already and what you need help with.' },
-  { title: 'Scope & quote', description: 'Agree the work, priorities, milestones and budget together.' },
-  { title: 'Build & review', description: 'Review playable progress and refine the agreed work.' },
+  { title: 'Game design & prototyping', href: '/game-design/', kind: 'pencil', className: 'design' },
+  { title: 'Game development', href: '/games/', kind: 'gear', className: 'development' },
+  { title: 'Creative tools & mods', href: '/mods/', kind: 'wrench', className: 'mods' },
 ];
 ---
-<SiteLayout title="Independent game development & mods" active="home" description="Independent game development, mods and hands-on project support by Storm Eckhart. Explore released games and mods, or discuss a quote shaped around your project.">
-  <section class="service-hero service-container" aria-labelledby="hero-title">
-    <div class="hero-copy"><h1 id="hero-title">From your next idea to something playable.</h1><p class="hero-description">Independent game development, mods and hands-on support. I help turn a clear brief into a build you can play.</p>
-      <div class="service-actions"><a class="service-button" href="/contact/">Discuss your project <Arrow /></a><a class="service-text-link" href="/#games-mods">Explore games & mods <Arrow /></a></div>
-      <p class="quote-note">A quote shaped around your scope, platforms and priorities.</p>
-      <p class="released-proof"><a class="service-text-link" href="/#games-mods">{gameCount} released games · {modCount} published mods <Arrow /></a><span>Personal projects you can explore and play.</span></p>
-    </div>
-    <GamesHeroArtwork />
-  </section>
-  <section class="services-section service-container" id="services" aria-labelledby="services-title"><h2 id="services-title">Build the part your<br class="desktop-break" /> project needs.</h2><div class="service-accent-line" aria-hidden="true"></div><div class="service-rows">{services.map(service => <div class="service-row"><h3>{service.title}</h3><div><p>{service.description}</p><a class="service-text-link service-proof-link" href={service.href}>{service.proof}<Arrow /></a></div></div>)}</div></section>
-  <Catalogue />
-  <section class="quote-section service-container" id="project-quote" aria-labelledby="quote-title"><h2 id="quote-title">Tell me what you want to make.</h2><p class="quote-introduction">A focused fix and a full game are different projects. We’ll define the scope, milestones and budget before work starts.</p><ol class="process-steps">{steps.map((step, index) => <li><span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.description}</p></li>)}</ol><div class="service-actions"><a class="service-button" href="/contact/">Start a conversation <Arrow /></a><a class="service-text-link contact-address" href="mailto:stormeckhart@simplyshapedgames.fr">stormeckhart@simplyshapedgames.fr</a></div></section>
+<SiteLayout title="Games and mods by Storm Eckhart" active="home" description="Games, Minecraft mods and original game design documents by Storm Eckhart. Browse the projects or get in touch about development and project support.">
+  <div class="playroom-home-page">
+    <section class="playroom-hero" aria-labelledby="hero-title">
+      <img class="playroom-workshop" src="/decor/playroom/workshop.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async" />
+      <div class="playroom-hero-inner">
+        <div class="playroom-introduction">
+          <h1 id="hero-title"><b class="playroom-word-games">Games</b> and <em class="playroom-hero-word">mods</em><span>by Storm Eckhart.</span></h1>
+          <p>I make games, Minecraft mods<br class="playroom-desktop-break" /> and game design documents.</p>
+          <a class="playroom-button" href="#games-mods">Browse projects <Arrow /></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="playroom-projects playroom-container" id="games-mods" aria-labelledby="work-title" data-work-catalogue data-active-filter="all">
+      <div class="playroom-section-title"><h2 id="work-title">Selected projects</h2><a href="#all-projects" class="playroom-all-projects">All projects <Arrow /></a></div>
+      <div class="playroom-featured-projects">
+        {featured.map(project => {
+          const art = projectArtwork(project.data, 1);
+          return <a href={`/projects/${project.id}/`} class:list={['playroom-featured-project', `playroom-project-${project.id}`]} data-work-item={project.data.category}>
+            <div class="playroom-featured-art">{art && <Image src={art} alt={`${project.data.title} original artwork`} width={art.width} height={art.height} widths={[320, 512].filter(width => width <= art.width && width <= art.height)} sizes="(max-width: 640px) 86vw, 43vw" format="webp" loading="lazy" decoding="async" />}</div>
+            <div class="playroom-featured-caption"><div><h3>{project.data.title}</h3><p>{project.id === 'pieceperfect' ? 'Unity · Android' : 'Minecraft mod'}</p></div><Arrow /></div>
+          </a>;
+        })}
+      </div>
+      <nav class="playroom-other-projects" aria-label="More projects"><span>Other projects:</span><a href="/projects/shapedash/">ShapeDash <Arrow /></a><a href="/projects/slide/">Slide <Arrow /></a><a href="/game-design/">Game design <Arrow /></a></nav>
+      <details class="playroom-project-index" id="all-projects">
+        <summary>Browse all {projects.length} projects <span aria-hidden="true">+</span></summary>
+        <div class="playroom-index-content">
+          <div class="work-filters playroom-filters" role="group" aria-label="Filter creations" hidden>{filters.map(filter => <button type="button" data-work-filter={filter.id} aria-pressed={filter.id === 'all' ? 'true' : 'false'}>{filter.title} <span class="filter-count">{filter.count}</span></button>)}</div>
+          <noscript><nav class="playroom-category-links" aria-label="Creation categories"><a href="/games/">Games</a><a href="/mods/">Mods</a><a href="/game-design/">Game design</a></nav></noscript>
+          <p class="visually-hidden" data-work-count role="status" aria-live="polite">{projects.length} projects shown</p>
+          <div class="playroom-project-list">{remaining.map(project => {
+            const document = project.data.document;
+            const art = document ? undefined : projectArtwork(project.data, 1);
+            return <a href={`/projects/${project.id}/`} data-work-item={project.data.category} class="playroom-project-link">
+              <span class:list={['playroom-index-thumbnail', { 'playroom-index-document': !!document }, `playroom-thumb-${project.id}`]} aria-hidden="true">
+                {document ? <img src={document.preview} width={document.width} height={document.height} alt="" loading="lazy" decoding="async" /> : art && <Image src={art} width={art.width} height={art.height} widths={[80, 160].filter(width => width <= art.width && width <= art.height)} sizes="(max-width: 540px) 60px, 76px" format="webp" alt="" loading="lazy" decoding="async" />}
+              </span>
+              <span class="playroom-index-label"><strong>{project.data.title}</strong><small>{document ? `Game design document · PDF · ${document.language}` : project.data.category === 'games' ? 'Android game' : 'Left 4 Dead 2 sound mod'}</small></span><Arrow />
+            </a>;
+          })}</div>
+          <p class="playroom-index-note">The two selected projects are displayed above. Game design documents are original concepts, not released games.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="playroom-services playroom-container" id="services" aria-labelledby="services-title">
+      <h2 id="services-title">Development &amp; design</h2>
+      <div class="playroom-service-links">{services.map(service => <a href={service.href} class:list={['playroom-service', `playroom-service-${service.className}`]}>
+        <span class:list={['playroom-service-icon', `playroom-service-icon-${service.kind}`]} aria-hidden="true"></span><span>{service.title}</span><Arrow />
+      </a>)}</div>
+    </section>
+
+    <section class="playroom-contact" id="project-quote" aria-labelledby="quote-title"><div class="playroom-contact-inner playroom-container"><div><h2 id="quote-title">Work with me</h2><p>Game development, mods and project support.</p></div><div class="playroom-contact-action"><a class="playroom-button" href="/contact/">Get in touch <Arrow /></a><div class="playroom-house" aria-hidden="true"></div></div></div></section>
+  </div>
 </SiteLayout>
+<script>
+  const catalogue = document.querySelector<HTMLElement>('.playroom-projects[data-work-catalogue]');
+  if (catalogue) {
+    const details = catalogue.querySelector<HTMLDetailsElement>('#all-projects');
+    const openIndex = () => { if (details) details.open = true; };
+    catalogue.querySelector<HTMLAnchorElement>('.playroom-all-projects')?.addEventListener('click', openIndex);
+    if (location.hash === '#all-projects') openIndex();
+    addEventListener('hashchange', () => { if (location.hash === '#all-projects') openIndex(); });
+    const controls = catalogue.querySelector<HTMLElement>('.work-filters[hidden]');
+    if (controls) {
+      controls.hidden = false;
+      const buttons = [...controls.querySelectorAll<HTMLButtonElement>('[data-work-filter]')];
+      const entries = [...catalogue.querySelectorAll<HTMLElement>('[data-work-item]')];
+      const status = catalogue.querySelector<HTMLElement>('[data-work-count]');
+      buttons.forEach(button => button.addEventListener('click', () => {
+        const filter = button.dataset.workFilter;
+        catalogue.dataset.activeFilter = filter;
+        let count = 0;
+        entries.forEach(entry => { entry.hidden = filter !== 'all' && entry.dataset.workItem !== filter; if (!entry.hidden) count++; });
+        buttons.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+        if (status) status.textContent = `${count} ${count === 1 ? 'project' : 'projects'} shown`;
+      }));
+    }
+  }
+</script>
+

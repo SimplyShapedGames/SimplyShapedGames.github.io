@@ -1,6 +1,8 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, relative, dirname, extname } from 'node:path';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { publicProjectIds, gameDesignProjectIds, documentHashes } from './site-contract.mjs';
 import { brandIcons, brandIconCopies } from '../src/lib/brand-icons.mjs';
 import { verifyPrivacy } from './verify-privacy.mjs';
 import { mergePagesRedirects } from './cloudflare-pages.mjs';
@@ -51,7 +53,7 @@ for (const file of htmlFiles) {
 // Every published Markdown record must have a page and be reachable from its category.
 const projectSources = (await publicGameProjects()).map(project => project.file);
 const home = await readHtml(resolve(root, 'index.html'));
-assert.deepEqual(homeCatalogueCounts(home), [5, 3, 2], 'Home must showcase the five approved games/mods, including both mods');
+assert.deepEqual(homeCatalogueCounts(home), [10, 3, 2, 5], 'Home must preserve the five games/mods and showcase all five GDDs');
 assert(home.includes('id="games-mods"') && home.includes('id="services"'), 'Home needs real showcase and services anchors');
 assert(home.includes('href="/contact/"'), 'Project enquiry CTA must lead to the real contact page');
 assert(home.includes('href="https://simplyshaped.fr/"') && home.includes('href="https://simplyshapedsites.fr/"'), 'Games site must link to its parent and sister activity');
@@ -59,7 +61,7 @@ const redirects = await verifyRedirects();
 assert.equal(await readFile(resolve(root, '_redirects'), 'utf8'), mergePagesRedirects(await readFile('public/_redirects', 'utf8'), await publicGamePosts()), 'Cloudflare output must preserve all original migrations plus the exact retained-game case aliases');
 await verifyPreservedGameSources();
 const actualProjectIds = (await readdir(resolve(root, 'projects'), { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
-assert.deepEqual(actualProjectIds, [...gameProjectIds].sort(), 'Only the five approved game/mod detail routes belong on this domain');
+assert.deepEqual(actualProjectIds, [...publicProjectIds].sort(), 'Only the approved games/mods and five design documents belong on this domain');
 const indexNowKey = '895587a45b4a41d2a0b4f8e2c126ffcc';
 assert.equal((await readFile(resolve(root, `${indexNowKey}.txt`), 'utf8')).trim(), indexNowKey, 'IndexNow ownership key is missing or invalid');
 for (const favicon of [brandIcons.svg, brandIcons.png96, brandIcons.ico, brandIcons.apple, brandIcons.manifest]) {
@@ -128,6 +130,20 @@ for (const source of projectSources) {
 }
 const journalHtml = await readHtml(resolve(root, 'journal/index.html'));
 const searchHtml = await readHtml(resolve(root, 'search/index.html'));
+const designHtml = await readHtml(resolve(root, 'game-design/index.html'));
+for (const id of gameDesignProjectIds) {
+  const href = `href="/projects/${id}/"`;
+  for (const html of [home, designHtml, searchHtml]) assert(html.includes(href), `${id}: document must be discoverable`);
+  const html = await readHtml(resolve(root, `projects/${id}/index.html`));
+  const pdf = `/documents/game-design/${id}.pdf`;
+  assert(html.includes(`href="${pdf}" download`), `${id}: missing original PDF download`);
+  assert(html.includes(`href="${pdf}" target="_blank"`), `${id}: missing PDF reader link`);
+  assert(html.includes('not a released game'), `${id}: concept status must be explicit`);
+  const bytes = await readFile(resolve(root, '.' + pdf));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), documentHashes.get(id), `${id}: PDF differs from the supplied original`);
+  assert(bytes.length < 25 * 1024 * 1024, `${id}: PDF exceeds hosting file limit`);
+  assert((await stat(resolve(root, `documents/game-design/${id}.webp`))).size < 500000, `${id}: preview should stay lightweight`);
+}
 for (const id of movedProjectIds) {
   for (const html of [home, searchHtml]) assert(!html.includes(`href="/projects/${id}/"`), `Non-game project ${id} still appears as local Games content`);
   assert(redirects.has(`/projects/${id}/`), `Moved project ${id} needs an explicit redirect`);
@@ -160,7 +176,7 @@ for (const post of posts) {
   assert(feed.includes(`/${id}/`), `${id} missing from RSS`);
   assert(journalHtml.includes(`href="/${id}/"`), `${id} missing from the game journal`);
 }
-assert.equal((searchHtml.match(/class="search-result"/g) || []).length, gameProjectIds.length + posts.length, 'Search must contain exactly the Games catalogue and retained journal');
+assert.equal((searchHtml.match(/class="search-result"/g) || []).length, publicProjectIds.length + posts.length, 'Search must contain exactly the full creations catalogue and retained journal');
 assert((await readHtml(resolve(root,'privacypolicy/index.html'))).includes('request-user-data-deletion'), 'Data deletion section is missing');
 assert((await readFile(resolve(root, 'robots.txt'), 'utf8')).includes('sitemap-index.xml'));
 await stat(resolve(root, 'sitemap-index.xml'));
@@ -169,12 +185,14 @@ await stat(resolve(root, '404.html'));
 for (const file of files.filter(file => extname(file) === '.css')) {
   for (const [,raw] of (await readFile(file, 'utf8')).matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
     if (/^(data:|https?:)/.test(raw)) continue;
-    const target = raw.startsWith('/') ? resolve(root, '.' + raw) : resolve(dirname(file), raw);
+    const assetPath = raw.split(/[?#]/)[0];
+    if (!assetPath) continue;
+    const target = assetPath.startsWith('/') ? resolve(root, '.' + assetPath) : resolve(dirname(file), assetPath);
     try { await stat(target); } catch { errors.push(`Missing stylesheet asset ${raw}`); }
   }
 }
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 await verifyPrivacy();
 await import('./verify-square-previews.mjs');
-console.log(`Verified ${projectCount} project pages, ${galleryCount} gallery images, ${posts.length} original posts, ${htmlFiles.length} HTML files and ${checkedLinks} local links/assets.`);
+console.log(`Verified ${projectCount} game/mod pages, ${gameDesignProjectIds.length} GDD pages and original PDFs, ${galleryCount} gallery images, ${posts.length} original posts, ${htmlFiles.length} HTML files and ${checkedLinks} local links/assets.`);
 console.log('Legacy URLs, RSS, privacy section, CNAME and app-ads.txt passed. External service availability and browser rendering are not covered by this static check.');

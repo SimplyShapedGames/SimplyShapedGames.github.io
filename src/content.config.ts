@@ -5,11 +5,18 @@ import { z } from 'astro/zod';
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
-    title: z.string(), category: z.enum(['games', 'mods', 'websites', 'design']),
+    title: z.string(), category: z.enum(['games', 'mods', 'game-design', 'websites', 'design']),
     status: z.enum(['Released', 'In development', 'Ongoing maintenance', 'Completed']),
     summary: z.string(), platforms: z.array(z.string()).default([]), technologies: z.array(z.string()).default([]),
     role: z.string(), cover: z.string().optional(), icon: z.string().optional(), imageNote: z.string().optional(),
     featured: z.boolean().default(false), order: z.number(),
+    document: z.object({
+      file: z.string().startsWith('/documents/game-design/').endsWith('.pdf'),
+      preview: z.string().startsWith('/documents/game-design/').endsWith('.webp'),
+      language: z.enum(['English', 'French']), pages: z.number().int().positive(),
+      size: z.string(), period: z.string().optional(),
+      width: z.number().positive(), height: z.number().positive(),
+    }).optional(),
     gallery: z.array(z.object({ image: z.string(), caption: z.string(), alt: z.string() })).default([]),
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
     related: z.array(z.string()).default([]), published: z.boolean().default(true),

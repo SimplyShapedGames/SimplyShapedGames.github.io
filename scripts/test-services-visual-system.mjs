@@ -6,38 +6,34 @@ import sharp from 'sharp';
 const source = async path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 const css = await source('src/styles/services-interactions.css');
 
-test('home displays the original Games identity and the exact approved PiecePerfect banner', async () => {
+test('approved Playroom home uses native plain copy and preserves original project artwork', async () => {
   const home = await source('src/pages/index.astro');
-  const hero = await source('src/components/GamesHeroArtwork.astro');
-  assert(home.includes('<GamesHeroArtwork />'));
-  assert(hero.includes("import originalLogo from '../../assets/img/SSGLogo.png'"));
-  const original = await readFile(new URL('../assets/img/SSGLogo.png', import.meta.url));
-  assert.equal(createHash('sha256').update(original).digest('hex'), '438ff3537a5e4875cc84330bfafbe7f970826efa81c9450c5a0de2fdbd45c5d9');
-  assert(hero.includes('src={originalLogo}'));
-  assert(hero.includes('aspect-ratio: 1;'));
-  assert(hero.includes('background: var(--poster-paper);'));
-  assert(hero.includes('--poster-paper: #222;') && hero.includes('--poster-ink: #fff;'), 'Day mode uses the shared charcoal poster with white lettering');
-  assert.match(hero, /:global\(:root\[data-theme=dark\]\) \.games-brand-poster\s*\{\s*--poster-paper: #fff;\s*--poster-ink: #000;\s*--poster-logo-filter: none;/, 'Night mode keeps the original black lettering on white');
-  assert(hero.includes('--poster-logo-filter: invert(1);'));
-  assert.match(hero, /\.original-games-logo\s*\{\s*filter: var\(--poster-logo-filter\);/, 'Invert only the monochrome logo, never the featured game image');
-  assert.match(hero, /\.original-games-logo\s*\{[\s\S]*mix-blend-mode: screen;/, 'The original opaque black logo blends with the shared charcoal day poster');
-  assert.match(hero, /:global\(:root\[data-theme=dark\]\) \.original-games-logo\s*\{\s*mix-blend-mode: normal;/, 'The dark-theme white poster keeps the original black logo intact');
-  assert(hero.includes('color: var(--poster-ink);'), 'The poster caption follows its own canvas, not the page theme');
-  assert(hero.includes("import piecePerfectBanner from '../../assets/img/Sprite_GameFeature2.png'"));
+  assert.match(home, /<h1 id="hero-title"><b class="playroom-word-games">Games<\/b> and <em class="playroom-hero-word">mods<\/em><span>by Storm Eckhart\.<\/span><\/h1>/);
+  assert(home.includes('I make games, Minecraft mods'));
+  assert(home.includes('and game design documents.'));
+  assert(home.includes('Browse projects <Arrow />'));
+  assert.doesNotMatch(home, /Small shapes|Big possibilities|extraordinary worlds|napkin sketch|ideas brought to life/i);
+  assert.match(home, /<img[^>]+class="playroom-workshop"[^>]+src="\/decor\/playroom\/workshop\.webp"[^>]+alt=""[^>]+fetchpriority="high"/);
+  assert.match(home, /<Image src=\{art\}/, 'Project artwork remains separate from the decorative workshop illustration');
+  assert(home.includes('const featuredIds = [\'pieceperfect\', \'copycat-expansion\']'));
+  assert(home.includes('const art = projectArtwork(project.data, 1)'));
+  assert(home.includes('href={`/projects/${project.id}/`}'));
+  assert.doesNotMatch(home, /ssg-concepts|plain-copy\.png|01-the-playroom\.png/, 'Do not ship the flattened concept board as the website');
+  const artSource = await source('src/lib/art.ts');
+  assert(artSource.includes("pieceperfectIcon from '../../assets/img/Sprite_GameLogo2.png'"));
+  assert(artSource.includes("copycat from '../assets/projects/copycat-expansion.png'"));
+  assert.match(await source('src/content/projects/pieceperfect.md'), /^icon: pieceperfectIcon$/m);
+  assert.match(await source('src/content/projects/copycat-expansion.md'), /^icon: copycat$/m);
+  for (const [path, hash] of [
+    ['assets/img/Sprite_GameLogo2.png', '06604e134780b2548af02d0ad6d11f9fd9e968157430938470c27dcd96ad4fc7'],
+    ['src/assets/projects/copycat-expansion.png', 'ce38026323e46f5630b287750d7c2ddc5fc3b5cbbcae6e5d86462961f93a3984'],
+  ]) assert.equal(createHash('sha256').update(await readFile(new URL('../' + path, import.meta.url))).digest('hex'), hash, `${path} retains original project art`);
   const banner = await readFile(new URL('../assets/img/Sprite_GameFeature2.png', import.meta.url));
-  assert.equal(createHash('sha256').update(banner).digest('hex'), '5451941bf5515f0ca08ca47508e972918358967078726b19aea87659510b8242', 'Reuse the exact approved banner, not the old artwork or the cropped store feature graphic');
+  assert.equal(createHash('sha256').update(banner).digest('hex'), '5451941bf5515f0ca08ca47508e972918358967078726b19aea87659510b8242');
   const metadata = await sharp(banner).metadata();
   assert.deepEqual([metadata.width, metadata.height], [1750, 899]);
-  assert(hero.includes('src={piecePerfectBanner}'));
-  assert.deepEqual([...hero.matchAll(/\bhref="([^"]+)"/g)].map(match => match[1]), ['/projects/pieceperfect/'], 'The hero preview opens the matching PiecePerfect detail page');
-  assert(hero.includes('alt="PiecePerfect: colourful puzzle pieces, a game board and a smiling robot companion"'));
-  assert(hero.includes('<strong>PiecePerfect</strong><span>Unity · Android</span>'));
-  assert(hero.includes('widths={[640, 1000, 1400, 1750]}'), 'Keep the responsive banner candidates within the native width');
-  assert.doesNotMatch(hero, /shapedash/i, 'No stale ShapeDash artwork, label, alt text or destination in the hero only');
-  assert(hero.includes('fetchpriority="high"'));
-  assert(hero.includes('height: auto;'));
-  assert(!hero.includes('object-fit: cover') && !hero.includes('overflow: hidden'), 'Do not crop the original logo or the game artwork');
-  assert(hero.includes('@media (prefers-reduced-motion: reduce)'));
+  const original = await readFile(new URL('../assets/img/SSGLogo.png', import.meta.url));
+  assert.equal(createHash('sha256').update(original).digest('hex'), '438ff3537a5e4875cc84330bfafbe7f970826efa81c9450c5a0de2fdbd45c5d9', 'Historical logo source remains intact');
 });
 
 test('About reuses the exact approved Sites portrait with responsive native proportions', async () => {
@@ -61,7 +57,7 @@ test('About reuses the exact approved Sites portrait with responsive native prop
     assert(portrait.includes(`/portraits/storm-eckhart-smiling-2026-${size}.webp ${size}w`));
   }
 });
-test('Games owns the requested blue pair in both themes', () => {
+test('legacy Games interaction foundation retains its original blue pair', () => {
   assert.match(css, /--primary: #3c82f6;/);
   assert.match(css, /--companion: #3068c5;/);
   assert.match(css, /--underlay: var\(--companion\)/);
@@ -80,13 +76,41 @@ test('small action text and link states retain AA contrast without changing the 
   assert.match(css, /width: 44px; height: 44px/);
 });
 
+test('active Playroom paper, links and filled actions retain AA text contrast in both themes', async () => {
+  const playroom = await source('src/styles/playroom.css');
+  const layout = await source('src/layouts/SiteLayout.astro');
+  assert(layout.indexOf("import '../styles/playroom.css'") > layout.indexOf("import '../styles/services-interactions.css'"), 'The approved design must override the legacy theme');
+  assert(layout.includes("'playroom-shell'"));
+  const luminance = hex => hex.replace('#', '').match(/../g).map(channel => parseInt(channel, 16) / 255).map(channel => channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4).reduce((sum, channel, index) => sum + channel * [.2126, .7152, .0722][index], 0);
+  const contrast = (a, b) => (Math.max(luminance(a), luminance(b)) + .05) / (Math.min(luminance(a), luminance(b)) + .05);
+  const light = playroom.slice(playroom.indexOf(':root {'), playroom.indexOf(':root[data-theme=dark]'));
+  const dark = playroom.slice(playroom.indexOf(':root[data-theme=dark]'), playroom.indexOf('html {'));
+  const color = (block, name) => {
+    const match = block.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6});`, 'i'));
+    assert(match, `The active theme declares ${name}`);
+    return match[1];
+  };
+  for (const [theme, block] of [['light', light], ['dark', dark]]) {
+    for (const foreground of ['ink', 'muted', 'link-ink']) {
+      for (const background of ['paper', 'surface']) assert(contrast(color(block, foreground), color(block, background)) >= 4.5, `${theme} ${foreground} on ${background}`);
+    }
+    assert(contrast(color(block, 'on-action'), color(block, 'action')) >= 4.5, `${theme} action text`);
+  }
+});
+
 test('service evidence and catalogue descriptions come from real released projects', async () => {
   const home = await source('src/pages/index.astro');
   const catalogue = await source('src/components/Catalogue.astro');
-  assert.match(home, /Personal projects you can explore and play/);
-  assert.match(home, /href: '\/projects\/copycat-expansion\/'/);
+  assert.match(home, /featuredIds = \['pieceperfect', 'copycat-expansion'\]/);
   assert.match(home, /href: '\/games\/'/);
+  assert.match(home, /href: '\/mods\/'/);
+  assert.match(home, /href: '\/game-design\/'/);
   assert.match(home, /projects.filter\(project => project.data.category === 'games'\).length/);
+  assert.match(home, /projects.filter\(project => project.data.category === 'mods'\).length/);
+  assert.match(home, /projects.filter\(project => project.data.category === 'game-design'\).length/);
+  assert(home.includes('Game design documents are original concepts, not released games.'));
+  assert(home.includes('href="/projects/shapedash/"') && home.includes('href="/projects/slide/"'));
+  assert(home.includes('data-work-filter={filter.id}') && home.includes('data-work-item={project.data.category}'));
   assert(catalogue.includes('{project.data.summary}'));
   assert(catalogue.includes('class="filter-count"'));
 });

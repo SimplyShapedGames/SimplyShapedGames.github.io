@@ -1,0 +1,16 @@
+---
+interface Props { href?: string; label?: string; prominent?: boolean; }
+const { href = '/support/', label = 'Source files on Patreon', prominent = false } = Astro.props;
+---
+<a class:list={['support-link', { 'support-link-prominent': prominent }]} href={href}>
+  <span class="patreon-mark" aria-hidden="true"><img src="/support/patreon-symbol.png" width="20" height="20" alt="" loading="lazy" /></span>
+  <span>{label}</span>
+</a>
+<style>
+  .support-link { display: inline-flex; align-items: center; gap: .55rem; line-height: 1.4; }
+  .patreon-mark { display: flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; background: #fff; border-radius: 5px; overflow: hidden; }
+  .patreon-mark img { flex: none; width: 48px; height: 27px; max-width: none; object-fit: contain; }
+  .support-link:hover { color: var(--blue); }
+  .support-link-prominent { min-height: 48px; padding: .85rem 1.15rem; border-radius: 9px; background: var(--ink); color: var(--paper); font-weight: 700; }
+  .support-link-prominent:hover { background: var(--blue); color: var(--paper); }
+</style>

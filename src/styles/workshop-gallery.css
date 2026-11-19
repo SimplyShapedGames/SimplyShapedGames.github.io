@@ -1,0 +1,64 @@
+/* The workshop gallery changes only the homepage; original media is contained. */
+.playful-home .work-section.workshop-gallery { padding-block: 100px 120px; border-top: 0; }
+.playful-home .workshop-gallery .workshop-gallery-eyebrow { color: var(--home-link); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 24px; }
+.playful-home .workshop-gallery h2 { font-size: clamp(40px, 4.5vw, 64px); line-height: 1.08; letter-spacing: -.025em; max-width: 850px; margin-bottom: 24px; }
+.playful-home .workshop-gallery .workshop-gallery-intro { max-width: 580px; color: var(--home-muted); font-size: 18px; line-height: 1.7; margin: 0 0 32px; }
+.playful-home .workshop-gallery .work-filters { margin-bottom: 48px; gap: 10px; }
+.playful-home .workshop-gallery .work-filters :is(button, a) { border: 1px solid var(--home-line); background: transparent; padding: 11px 20px; }
+.playful-home .workshop-gallery .work-filters button[aria-pressed=true] { background: var(--home-ink); color: var(--bg, #fff); border-color: var(--home-ink); }
+.playful-home .workshop-gallery .workshop-project-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px; align-items: stretch; }
+.playful-home .workshop-gallery .workshop-project { grid-column: span 2; border: 1px solid var(--home-line); border-radius: 24px; background: #fff; overflow: hidden; box-shadow: 0 6px 0 #10234406; transition: transform .2s ease, box-shadow .2s ease; }
+.playful-home .workshop-gallery .workshop-project:hover { transform: translateY(-4px); box-shadow: 0 16px 32px #10234412; }
+.playful-home .workshop-gallery .workshop-project:focus-visible { outline: 3px solid var(--home-link); outline-offset: 5px; }
+.playful-home .workshop-gallery .playful-project-art { margin: 0; border-radius: 0; aspect-ratio: 4 / 3; background: #eef3fc; padding: 20px; }
+.playful-home .workshop-gallery .playful-project-art img { min-height: 0; max-height: 100%; object-fit: contain; border-radius: 10px; }
+.playful-home .workshop-gallery .document-art { background: #eeeaf7; padding: 24px; }
+.playful-home .workshop-gallery .workshop-project-copy { display: flex; flex-direction: column; flex: 1; padding: 26px; }
+.playful-home .workshop-gallery .workshop-project-topline { display: flex; align-items: baseline; gap: 12px; justify-content: space-between; margin-bottom: 14px; }
+.playful-home .workshop-gallery .playful-project-meta { font-size: 12px; letter-spacing: .035em; font-weight: 800; margin: 0; }
+.playful-home .workshop-gallery .workshop-project-number { font-size: 12px; color: var(--home-muted); font-variant-numeric: tabular-nums; }
+.playful-home .workshop-gallery .playful-project h3 { font-size: 27px; margin-bottom: 16px; }
+.playful-home .workshop-gallery .playful-project-summary { font-size: 16px; line-height: 1.7; margin-bottom: 24px; }
+.playful-home .workshop-gallery .playful-project-link { font-size: 14px; padding-top: 18px; border-top: 1px solid var(--home-line); justify-content: space-between; }
+.playful-home .workshop-gallery[data-active-filter=all] .workshop-featured { grid-column: span 4; grid-row: span 2; background: #eaf2ff; }
+.playful-home .workshop-gallery .workshop-banner-art { aspect-ratio: auto; padding: 0; display: block; }
+.playful-home .workshop-gallery .workshop-banner-art img { height: auto; width: 100%; border-radius: 0; }
+.playful-home .workshop-gallery[data-active-filter=all] .workshop-featured .workshop-project-copy { padding: 40px; }
+.playful-home .workshop-gallery[data-active-filter=all] .workshop-featured h3 { font-size: clamp(32px, 3.2vw, 48px); }
+.playful-home .workshop-gallery[data-active-filter=all] .workshop-featured .playful-project-summary { max-width: 520px; font-size: 19px; }
+.playful-home .workshop-gallery[data-active-filter=all] .workshop-side-project .playful-project-art { aspect-ratio: auto; height: 176px; padding: 16px; }
+.playful-home .workshop-gallery[data-active-filter=all] .workshop-side-project .workshop-project-copy { padding: 22px; }
+.playful-home .workshop-gallery[data-active-filter=all] .workshop-side-project h3 { font-size: 23px; margin-bottom: 12px; }
+.playful-home .workshop-gallery[data-active-filter=all] .workshop-side-project .playful-project-summary { font-size: 14px; line-height: 1.55; margin-bottom: 16px; }
+:root[data-theme=dark] .playful-home .workshop-gallery .workshop-project { background: #192a43; }
+:root[data-theme=dark] .playful-home .workshop-gallery .workshop-featured { background: #203751; }
+:root[data-theme=dark] .playful-home .workshop-gallery .playful-project-art { background: #233751; }
+:root[data-theme=dark] .playful-home .workshop-gallery .document-art { background: #233751; }
+:root[data-theme=dark] .playful-home .workshop-gallery .work-filters button[aria-pressed=true] { background: #d9e8ff; color: #102344; border-color: #d9e8ff; }
+@media (max-width: 1000px) {
+  .playful-home .workshop-gallery .workshop-project-grid { gap: 20px; }
+  .playful-home .workshop-gallery .workshop-project-copy { padding: 22px; }
+  .playful-home .workshop-gallery[data-active-filter=all] .workshop-featured .workshop-project-copy { padding: 28px; }
+}
+@media (max-width: 760px) {
+  .playful-home .workshop-gallery .workshop-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .playful-home .workshop-gallery .workshop-project { grid-column: span 1; }
+  .playful-home .workshop-gallery[data-active-filter=all] .workshop-featured { grid-column: span 2; grid-row: auto; }
+  .playful-home .workshop-gallery .playful-project h3 { font-size: 23px; }
+  .playful-home .workshop-gallery .workshop-project-topline { flex-wrap: wrap; }
+}
+@media (max-width: 540px) {
+  .playful-home .work-section.workshop-gallery { padding-block: 72px 88px; }
+  .playful-home .workshop-gallery .workshop-project-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .playful-home .workshop-gallery[data-active-filter=all] .workshop-featured { grid-column: auto; }
+  .playful-home .workshop-gallery .workshop-project-copy, .playful-home .workshop-gallery[data-active-filter=all] .workshop-featured .workshop-project-copy { padding: 24px; }
+  .playful-home .workshop-gallery[data-active-filter=all] .workshop-side-project .playful-project-art { height: 220px; }
+  .playful-home .workshop-gallery[data-active-filter=all] .workshop-side-project .playful-project-summary { font-size: 16px; line-height: 1.7; }
+  .playful-home .workshop-gallery h2 { font-size: 40px; }
+  .playful-home .workshop-gallery .work-filters :is(button, a) { font-size: 14px; padding: 10px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playful-home .workshop-gallery .workshop-project { transition: none; }
+  .playful-home .workshop-gallery .workshop-project:hover { transform: none; }
+}
+

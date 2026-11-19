@@ -3,18 +3,18 @@
   "short_name": "SSG",
   "icons": [
     {
-      "src": "/brand/icons/ssg-blue-02836998b64e-192.png",
+      "src": "/brand/icons/ssg-navy-17b76935ac75-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/brand/icons/ssg-blue-02836998b64e-512.png",
+      "src": "/brand/icons/ssg-navy-17b76935ac75-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#fff5df",
+  "background_color": "#fff5df",
   "display": "standalone",
   "start_url": "/"
 }

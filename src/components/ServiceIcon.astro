@@ -1,0 +1,53 @@
+---
+interface Props { kind: number; }
+const { kind } = Astro.props;
+const id = `service-object-${kind}`;
+---
+<span class:list={['service-icon', { 'service-icon-yellow': kind === 1 || kind === 2 }]} aria-hidden="true">
+  <svg viewBox="0 0 140 140" fill="none">
+    <defs>
+      <linearGradient id={`${id}-blue`} x1="30" y1="30" x2="110" y2="110" gradientUnits="userSpaceOnUse"><stop stop-color="#a8dcff"/><stop offset=".23" stop-color="#559efb"/><stop offset=".65" stop-color="#2265d8"/><stop offset="1" stop-color="#073483"/></linearGradient>
+      <linearGradient id={`${id}-yellow`} x1="30" y1="20" x2="110" y2="115" gradientUnits="userSpaceOnUse"><stop stop-color="#fff6ad"/><stop offset=".38" stop-color="#ffe258"/><stop offset=".72" stop-color="#edb920"/><stop offset="1" stop-color="#b97e0c"/></linearGradient>
+      <linearGradient id={`${id}-metal`} x1="40" y1="20" x2="90" y2="110" gradientUnits="userSpaceOnUse"><stop stop-color="#f5fcff"/><stop offset=".3" stop-color="#bcd2e7"/><stop offset=".55" stop-color="#7394b6"/><stop offset="1" stop-color="#284b77"/></linearGradient>
+      <linearGradient id={`${id}-paper`} x1="25" y1="45" x2="100" y2="110" gradientUnits="userSpaceOnUse"><stop stop-color="#fffef4"/><stop offset=".8" stop-color="#f4e6c7"/><stop offset="1" stop-color="#b9a987"/></linearGradient>
+      <radialGradient id={`${id}-shadow`}><stop stop-color="#12366d" stop-opacity=".35"/><stop offset="1" stop-color="#12366d" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="71" cy="121" rx="60" ry="15" fill={`url(#${id}-shadow)`}/>
+    {kind === 0 && <>
+      <path d="M24 59Q28 45 42 45L99 40Q112 41 117 57L128 100Q132 118 117 121Q107 123 98 108L88 96L55 100L45 115Q31 132 20 119Q16 115 18 104Z" fill="#123970"/>
+      <path d="M20 54Q24 41 39 41L96 36Q109 37 114 53L125 96Q129 112 114 116Q105 118 95 104L85 92L52 96L42 110Q29 127 18 114Q14 110 16 99Z" fill={`url(#${id}-blue)`} stroke="#b0dfff" stroke-width="1.5"/>
+      <path d="M29 51Q34 45 44 46L87 41" stroke="#def3ff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      <path d="M38 58L49 57L50 66L60 65L61 75L51 76L52 86L41 87L40 77L30 78L29 68L39 67Z" fill="#103665" stroke="#74a5df"/>
+      <ellipse cx="93" cy="56" rx="5" ry="5.5" fill="#fff088"/><ellipse cx="108" cy="69" rx="5" ry="5.5" fill="#ffcc38"/><ellipse cx="80" cy="71" rx="5" ry="5.5" fill="#c8ecff"/><ellipse cx="95" cy="84" rx="5" ry="5.5" fill="#4fb5ec"/>
+      <path d="M63 83L73 82" stroke="#102f63" stroke-width="4" stroke-linecap="round"/>
+    </>}
+    {kind === 1 && <>
+      <path d="M18 83L57 68L87 85L48 102Z" fill="#fff097"/><path d="M18 83L48 102V127L18 108Z" fill="#eab62c"/><path d="M48 102L87 85V110L48 127Z" fill="#b7790b"/>
+      <g transform="rotate(35 65 70)">
+        <path d="M50 17C32 28 37 50 55 58V109A11 11 0 0 0 77 109V58C94 49 97 28 82 17V37L66 46L50 37Z" fill="#254b77" transform="translate(3 3)"/>
+        <path d="M50 17C32 28 37 50 55 58V109A11 11 0 0 0 77 109V58C94 49 97 28 82 17V37L66 46L50 37Z" fill={`url(#${id}-metal)`} stroke="#d7e9f8" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M59 63V102M44 28C40 39 45 49 55 53" stroke="#eff8ff" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="66" cy="108" r="4.5" fill="#294c70" stroke="#a8c7df" stroke-width="1.5"/>
+      </g>
+    </>}
+    {kind === 2 && <>
+      <path d="M19 56L102 44L122 58L39 71Z" fill="#76b6f9"/><path d="M39 71L122 58V112L39 127Z" fill={`url(#${id}-blue)`}/><path d="M19 56L39 71V127L19 110Z" fill="#173d78"/>
+      <path d="M19 56L102 44L122 58L39 71Z" stroke="#c1e4ff" stroke-width="1.5"/>
+      <path d="M43 55L53 53L58 57L48 59ZM86 49L96 47L101 51L91 53Z" fill="#173d78"/>
+      <path d="M48 55V32Q48 24 56 23L85 19Q93 18 93 26V49" stroke="#173d78" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M45 53V29Q45 21 53 20L82 16Q90 15 90 23V47" stroke={`url(#${id}-metal)`} stroke-width="8" stroke-linejoin="round"/>
+      <path d="M43 48V29Q43 23 50 22L81 18" stroke="#edf8ff" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M39 86L122 72" stroke="#102f64" stroke-width="3"/><path d="M39 89L122 75" stroke="#80b9f2" stroke-width="1"/>
+      <path d="M57 77L70 75V93L57 95Z" fill={`url(#${id}-yellow)`}/><path d="M96 70L108 68V86L96 88Z" fill={`url(#${id}-yellow)`}/>
+      <path d="M46 116L111 104" stroke="#4489dc" stroke-width="2"/>
+    </>}
+    {kind === 3 && <>
+      <path d="M17 44L56 35Q69 36 76 43L112 32L127 101L85 117Q74 110 66 111L28 121Z" fill="#17375e" stroke="#366894" stroke-width="3"/>
+      <path d="M20 40L57 31Q69 33 76 40L111 29L123 95L84 111Q74 104 65 105L30 115Z" fill={`url(#${id}-paper)`}/>
+      <path d="M76 40L84 111Q72 104 66 105L57 31Q70 33 76 40Z" fill="#cfbb93" opacity=".65"/>
+      <path d="M76 40L83 106" stroke="#967e59" stroke-width="2"/><path d="M35 97L46 73L65 90Z" stroke="#62819b" stroke-width="2"/><path d="M36 54L59 49M38 62L56 57M39 106L63 100" stroke="#9babae" stroke-width="2"/>
+      <path d="M94 47L107 63L86 69Z" fill="#70a9cd"/><path d="M96 59L113 78L86 86Z" fill="#387ba5"/><path d="M99 81L101 92" stroke="#82653f" stroke-width="4"/>
+      <path d="M31 119L64 109M88 113L123 99" stroke="#d6c5a2" stroke-width="2"/>
+    </>}
+  </svg>
+</span>

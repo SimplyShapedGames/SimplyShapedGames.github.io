@@ -1,0 +1,2 @@
+Flaticon Uicons3.3.1 RegularRounded: fi-rr-pencil,fi-rr-settings,fi-rr-wrench-alt. Official npm @flaticon/flaticon-uicons. Official WOFF outlines exported as SVG. https://www.flaticon.com/uicons/get-started/ Credit: Uicons by Flaticon https://www.flaticon.com/uicons
+Added fi-rr-house-chimney from the same official3.3.1 font on2026-10-29. Same license and existing visible attribution.

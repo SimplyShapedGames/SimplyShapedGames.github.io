@@ -17,6 +17,15 @@ export function normalizeSharedSource(source) {
   return source.replaceAll('\r\n', '\n').replace(/[\t ]+$/gm, '');
 }
 
+export function normalizedDocumentReference(source, site) {
+  if (!['SSG', 'SS'].includes(site)) throw new Error('Unsupported document site');
+  const normalized = normalizeSharedSource(source);
+  const prefix = site === 'SS' ? 'https://simplyshapedgames.fr' : '';
+  const files = [...normalized.matchAll(/^  file: (.+)$/gm)];
+  if (files.length !== 1 || !files[0][1].startsWith(prefix + '/documents/game-design/') || !/^\/documents\/game-design\/[a-z0-9-]+\.pdf$/.test(files[0][1].slice(prefix.length))) throw new Error(site + ': document must reference its original Games PDF');
+  return normalized.replace(files[0][0], '  file: ' + files[0][1].slice(prefix.length));
+}
+
 export function firstDifferentLine(left, right) {
   const a = normalizeSharedSource(left).split('\n');
   const b = normalizeSharedSource(right).split('\n');
@@ -33,7 +42,7 @@ export function gamePolicyTail(source) {
 }
 
 export function explicitPublicIds(source, variable) {
-  if (!['gameProjectIds', 'gamePostIds'].includes(variable)) throw new Error('Unsupported public list');
+  if (!['gameProjectIds', 'gameDesignProjectIds', 'gamePostIds'].includes(variable)) throw new Error('Unsupported public list');
   const body = source.match(new RegExp(`export\\s+const\\s+${variable}\\s*=\\s*\\[([^\\]]*)\\]`))?.[1];
   if (!body) throw new Error(`src/lib/catalogue.ts: missing explicit ${variable}`);
   const ids = [...body.matchAll(/(['"])([A-Za-z0-9][A-Za-z0-9-]*)\1/g)].map(match => match[2]);
@@ -185,7 +194,9 @@ export async function verifySharedReferences({ games, portfolio, sites }) {
   const counts = { projects: 0, posts: 0, artwork: 0, policies: 0, organizations: 0, families: 0 };
   const source = await readScoped(roots.SSG, 'src/lib/catalogue.ts', 'SSG', issues);
   if (source === null) return { issues, counts };
-  const projects = explicitPublicIds(source, 'gameProjectIds');
+  const documentIds = explicitPublicIds(source, 'gameDesignProjectIds');
+  const projects = [...explicitPublicIds(source, 'gameProjectIds'), ...documentIds];
+  if (new Set(projects).size !== projects.length) throw new Error('Game and document public IDs must be distinct');
   const posts = explicitPublicIds(source, 'gamePostIds');
   const maps = {};
   for (const label of ['SSG', 'SS']) {
@@ -200,7 +211,19 @@ export async function verifySharedReferences({ games, portfolio, sites }) {
       const right = await readScoped(roots.SS, path, 'SS', issues);
       if (left === null || right === null) continue;
       counts[kind]++;
-      const line = firstDifferentLine(left, right);
+      const isDocument = kind === 'projects' && documentIds.includes(id);
+      let line;
+      try { line = firstDifferentLine(isDocument ? normalizedDocumentReference(left, 'SSG') : left, isDocument ? normalizedDocumentReference(right, 'SS') : right); }
+      catch (error) { issues.push(id + ': ' + error.message); continue; }
+      if (isDocument) {
+        const previews = [left, right].map(text => normalizeSharedSource(text).match(/^  preview: (.+)$/m)?.[1]);
+        if (previews.some(path => !/^\/documents\/game-design\/[a-z0-9-]+\.webp$/.test(path ?? ''))) issues.push(id + ': invalid document preview path');
+        else {
+          const a = await readScoped(roots.SSG, 'public' + previews[0], 'SSG', issues, true);
+          const b = await readScoped(roots.SS, 'public' + previews[1], 'SS', issues, true);
+          if (a !== null && b !== null) { counts.artwork++; if (!sameArtworkBytes(a, b)) issues.push(id + ': original document cover bytes differ'); }
+        }
+      }
       if (line !== null) issues.push(`SSG:${path} ↔ SS:${path}: shared source differs at line ${line}`);
       if (!maps.SSG || !maps.SS) continue;
       let references;

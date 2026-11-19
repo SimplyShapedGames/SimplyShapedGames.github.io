@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import Arrow from './Arrow.astro';
+import piecePerfectBanner from '../../assets/img/Sprite_GameFeature2.png';
+import decorativeStage from '../../assets/decor/workshop-stage-3d.png';
+import '../styles/workshop-hero.css';
+---
+<figure class="playful-hero-art workshop-stage">
+  <Image class="workshop-stage-render" src={decorativeStage} alt="" aria-hidden="true" widths={[640, 1000, 1536]} sizes="(max-width: 950px) 100vw, 58vw" format="webp" loading="eager" />
+  <a href="/projects/pieceperfect/" class="playful-hero-link">
+    <Image src={piecePerfectBanner} alt="PiecePerfect: colourful puzzle pieces, a game board and a smiling robot companion" widths={[640, 1000, 1400, 1750]} sizes="(max-width: 950px) 90vw, 46vw" format="webp" loading="eager" fetchpriority="high" />
+    <span class="playful-hero-caption"><span><strong>PiecePerfect</strong><span>Unity · Android</span></span><span class="workshop-project-arrow"><Arrow /></span></span>
+  </a>
+</figure>
