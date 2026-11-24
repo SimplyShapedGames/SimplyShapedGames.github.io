@@ -8,16 +8,16 @@ const css = await source('src/styles/services-interactions.css');
 
 test('approved Playroom home uses native plain copy and preserves original project artwork', async () => {
   const home = await source('src/pages/index.astro');
-  assert.match(home, /<h1 id="hero-title"><b class="playroom-word-games">Games<\/b> and <em class="playroom-hero-word">mods<\/em><span>by Storm Eckhart\.<\/span><\/h1>/);
-  assert(home.includes('I make games, Minecraft mods'));
-  assert(home.includes('and game design documents.'));
-  assert(home.includes('Browse projects <Arrow />'));
+  assert.match(home, /<h1 id="hero-title"><b class="playroom-word-games">\{t\('Games'\)\}<\/b> \{t\('and'\)\} <em class="playroom-hero-word">\{t\('mods'\)\}<\/em><span>\{t\('by Storm Eckhart\.'\)\}<\/span><\/h1>/);
+  assert(home.includes("t('I make games, Minecraft mods')"));
+  assert(home.includes("t('and game design documents.')"));
+  assert(home.includes("{t('Browse projects')} <Arrow />"));
   assert.doesNotMatch(home, /Small shapes|Big possibilities|extraordinary worlds|napkin sketch|ideas brought to life/i);
   assert.match(home, /<img[^>]+class="playroom-workshop"[^>]+src="\/decor\/playroom\/workshop\.webp"[^>]+alt=""[^>]+fetchpriority="high"/);
   assert.match(home, /<Image src=\{art\}/, 'Project artwork remains separate from the decorative workshop illustration');
   assert(home.includes('const featuredIds = [\'pieceperfect\', \'copycat-expansion\']'));
   assert(home.includes('const art = projectArtwork(project.data, 1)'));
-  assert(home.includes('href={`/projects/${project.id}/`}'));
+  assert(home.includes('href={lp(`/projects/${project.id}/`)}'));
   assert.doesNotMatch(home, /ssg-concepts|plain-copy\.png|01-the-playroom\.png/, 'Do not ship the flattened concept board as the website');
   const artSource = await source('src/lib/art.ts');
   assert(artSource.includes("pieceperfectIcon from '../../assets/img/Sprite_GameLogo2.png'"));
@@ -40,7 +40,7 @@ test('About reuses the exact approved Sites portrait with responsive native prop
   const portrait = await source('src/components/StormPortrait.astro');
   const about = await source('src/pages/aboutme.astro');
   assert(about.includes('<StormPortrait accent="var(--primary)" />'));
-  assert(about.includes('<h2>It started<br /> with games.</h2>'), 'Keep a word separator when the mobile layout hides the line break');
+  assert(about.includes("<h2>{t('It started')}<br /> {t('with games.')}</h2>"), 'Keep a word separator when the mobile layout hides the line break');
   assert(about.includes('.story-layout > * { min-width: 0; }'), 'Portrait and prose must shrink below their intrinsic width');
   assert.match(about, /@media \(max-width: 900px\)\s*\{\s*\.story-layout \{ grid-template-columns: minmax\(0, 1fr\); \}/, 'The phone story grid must not use its contents as an automatic minimum width');
   assert(portrait.includes('alt="Storm Eckhart smiling outdoors, March 2026"'));
@@ -102,14 +102,14 @@ test('service evidence and catalogue descriptions come from real released projec
   const home = await source('src/pages/index.astro');
   const catalogue = await source('src/components/Catalogue.astro');
   assert.match(home, /featuredIds = \['pieceperfect', 'copycat-expansion'\]/);
-  assert.match(home, /href: '\/games\/'/);
-  assert.match(home, /href: '\/mods\/'/);
-  assert.match(home, /href: '\/game-design\/'/);
+  assert.match(home, /href: lp\('\/games\/'\)/);
+  assert.match(home, /href: lp\('\/mods\/'\)/);
+  assert.match(home, /href: lp\('\/game-design\/'\)/);
   assert.match(home, /projects.filter\(project => project.data.category === 'games'\).length/);
   assert.match(home, /projects.filter\(project => project.data.category === 'mods'\).length/);
   assert.match(home, /projects.filter\(project => project.data.category === 'game-design'\).length/);
   assert(home.includes('Game design documents are original concepts, not released games.'));
-  assert(home.includes('href="/projects/shapedash/"') && home.includes('href="/projects/slide/"'));
+  assert(home.includes("lp('/projects/shapedash/')") && home.includes("lp('/projects/slide/')"));
   assert(home.includes('data-work-filter={filter.id}') && home.includes('data-work-item={project.data.category}'));
   assert(catalogue.includes('{project.data.summary}'));
   assert(catalogue.includes('class="filter-count"'));
@@ -127,7 +127,7 @@ test('theme switch remains still and reduced-motion removes positional effects',
 test('shared interactions load after legacy styling and all pages expose the same CTA', async () => {
   const layout = await source('src/layouts/SiteLayout.astro');
   assert(layout.indexOf("import '../styles/services-interactions.css'") > layout.indexOf("import '../styles/brand-lockup.css'"));
-  assert.match(layout, /class="nav-contact" href="\/contact\/"/);
+  assert.match(layout, /class="nav-contact" href=\{lp\('\/contact\/'\)\}/);
   const arrow = await source('src/components/Arrow.astro');
   assert(arrow.includes('M7 17 17 7M7 7h10v10'));
 });

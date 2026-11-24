@@ -1,38 +1,42 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SupportLink from '../components/SupportLink.astro';
+import { langOf, makeT } from '../lib/i18n';
+const lang = langOf(Astro.url);
+const t = makeT(lang);
+const fr = lang === 'fr';
 const patreon = '/patreon/';
 ---
-<SiteLayout title="Project files" active="support" description="Source files and project files for SimplyShapedGames games and mods, on Patreon: a monthly membership or one-time packs.">
+<SiteLayout title={t('Project files')} active="support" description={t('Source files and project files for SimplyShapedGames games and mods, on Patreon: a monthly membership or one-time packs.')}>
   <article class="page-shell support-page">
     <header class="page-heading">
-      <p class="eyebrow">SimplyShapedGames · independent development</p>
-      <h1>Enjoy the work?<br /><span>Help it grow.</span></h1>
-      <p>Source files and project files for the games and mods I make as a solo developer.</p>
+      <p class="eyebrow">SimplyShapedGames · {t('independent development')}</p>
+      <h1>{t('Enjoy the work?')}<br /><span>{t('Help it grow.')}</span></h1>
+      <p>{t('Source files and project files for the games and mods I make as a solo developer.')}</p>
     </header>
     <div class="support-layout">
       <div class="support-copy">
-        <p>Your support helps me spend more time developing and maintaining my creations. The games and public mods stay free to play and download; the project files are entirely optional.</p>
-        <SupportLink href={patreon} label="Visit SimplyShapedGames on Patreon" prominent />
-        <p class="support-note">Paid options on Patreon, with the price and terms shown before you join or buy.</p>
+        <p>{t('Your support helps me spend more time developing and maintaining my creations. The games and public mods stay free to play and download; the project files are entirely optional.')}</p>
+        <SupportLink href={patreon} label={t('Visit SimplyShapedGames on Patreon')} prominent lang={lang} />
+        <p class="support-note">{t('Paid options on Patreon, with the price and terms shown before you join or buy.')}</p>
         <section class="support-details" aria-labelledby="support-options">
-          <h2 id="support-options">Pick what suits you.</h2>
-          <p><strong>Project Files · €7/month</strong><br />Selected original source folders and game design documents. Each download explains what's included and what you'll need separately.</p>
-          <p><strong>Or buy a one-time pack</strong></p>
+          <h2 id="support-options">{t('Pick what suits you.')}</h2>
+          <p><strong>{fr ? 'Project Files · 7 €/mois' : 'Project Files · €7/month'}</strong><br />{t("Selected original source folders and game design documents. Each download explains what's included and what you'll need separately.")}</p>
+          <p><strong>{t('Or buy a one-time pack')}</strong></p>
           <ul class="pack-list">
-            <li>Unity project · €4 each</li>
-            <li>Three mod source folders · €6</li>
-            <li>Five design documents · €5</li>
+            <li>{fr ? 'Projet Unity · 4 € chacun' : 'Unity project · €4 each'}</li>
+            <li>{fr ? 'Trois dossiers source de mods · 6 €' : 'Three mod source folders · €6'}</li>
+            <li>{fr ? 'Cinq documents de conception · 5 €' : 'Five design documents · €5'}</li>
           </ul>
-          <p>Posts follow real progress. There is no fixed release calendar, promised future project completion, custom work or individual technical support included.</p>
-          <p class="support-note">Check Patreon for current membership details and any applicable taxes or checkout charges.</p>
+          <p>{t('Posts follow real progress. There is no fixed release calendar, promised future project completion, custom work or individual technical support included.')}</p>
+          <p class="support-note">{t('Check Patreon for current membership details and any applicable taxes or checkout charges.')}</p>
         </section>
-        <p class="free-support">You can also help for free: share a project you enjoy or leave useful feedback on its project page. Thank you for playing.</p>
+        <p class="free-support">{t('You can also help for free: share a project you enjoy or leave useful feedback on its project page. Thank you for playing.')}</p>
       </div>
       <aside class="support-qr" aria-labelledby="scan-support">
-        <h2 id="scan-support">On your phone?</h2>
-        <a href={patreon} aria-label="Open SimplyShapedGames on Patreon"><img src="/support/patreon-qr.svg" width="240" height="240" alt="QR code linking to SimplyShapedGames on Patreon" /></a>
-        <p>Scan to view the Patreon page.</p>
+        <h2 id="scan-support">{t('On your phone?')}</h2>
+        <a href={patreon} aria-label={t('Open SimplyShapedGames on Patreon')}><img src="/support/patreon-qr.svg" width="240" height="240" alt={t('QR code linking to SimplyShapedGames on Patreon')} /></a>
+        <p>{t('Scan to view the Patreon page.')}</p>
         <a class="qr-fallback" href={patreon}>patreon.com/cw/SimplyShapedGames</a>
       </aside>
     </div>

@@ -1,32 +1,39 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import '../styles/workshop-subpages.css';
+import { langOf, localePath, makeT } from '../lib/i18n';
+const lang = langOf(Astro.url);
+const t = makeT(lang);
+const lp = (href: string) => localePath(href, lang);
+const fr = lang === 'fr';
 ---
-<SiteLayout title="Discuss your game or mod project" active="contact" description="Tell Storm Eckhart about your game, mod or existing-project needs. Discuss the scope, platforms, priorities and budget for a tailored development quote.">
+<SiteLayout title={t('Discuss your game or mod project')} active="contact" description={t('Tell Storm Eckhart about your game, mod or existing-project needs. Discuss the scope, platforms, priorities and budget for a tailored development quote.')}>
   <div class="service-container brief-page workshop-subpage">
-    <header class="service-page-heading workshop-page-heading"><div><p class="workshop-page-kicker">Let's build the next piece</p><h1>Tell me what you<br /> <span>want to make.</span></h1><p>A clear starting point is enough. We can work out the scope together.</p></div><div class="workshop-page-shapes" aria-hidden="true"><i></i><i></i><i></i></div></header>
+    <header class="service-page-heading workshop-page-heading"><div><p class="workshop-page-kicker">{t("Let's build the next piece")}</p><h1>{fr ? <>Dites-moi ce que<br /> <span>vous voulez créer.</span></> : <>Tell me what you<br /> <span>want to make.</span></>}</h1><p>{t('A clear starting point is enough. We can work out the scope together.')}</p></div><div class="workshop-page-shapes" aria-hidden="true"><i></i><i></i><i></i></div></header>
     <div class="brief-layout">
-      <div class="brief-introduction"><section class="workshop-contact-intro"><p class="workshop-page-kicker">01 — Your idea</p><h2>Let's start with a conversation.</h2><p>Send a short description by email, or use the brief below. A playable prototype, a mod feature, a focused fix and a design document can each be a starting point.</p><p>Include the target platform or game version, what exists already and the result you need. For a bug, add the steps to reproduce it. Share links or screenshots first; source access can be agreed when needed.</p><p>Your quote sets out the deliverables, review points, handover and budget. Timing and any additional work are agreed before they begin.</p><a class="service-text-link contact-address" href="mailto:stormeckhart@simplyshapedgames.fr">stormeckhart@simplyshapedgames.fr</a></section><section class="workshop-contact-aside"><h3>Need help with a released project?</h3><p>Include the game or mod name, your device or platform, and what happened. Screenshots or steps to reproduce the issue help.</p><a class="service-text-link" href="/privacypolicy/#request-user-data-deletion">Privacy &amp; data deletion requests</a></section><section class="workshop-contact-aside"><h3>Looking for a website?</h3><p>Visit <a class="inline-link" href="https://simplyshapedsites.fr/">SimplyShapedSites</a> for web development, or <a class="inline-link" href="https://simplyshaped.fr/">SimplyShaped</a> for my full portfolio.</p></section></div>
-      <div class="brief-builder"><p class="workshop-page-kicker">02 — The starting brief</p><h2>A few details to get started.</h2><p class="brief-explanation">This stays in your browser. It prepares a draft in your email app; nothing is sent by this website.</p>
+      <div class="brief-introduction"><section class="workshop-contact-intro"><p class="workshop-page-kicker">{fr ? '01 — Votre idée' : '01 — Your idea'}</p><h2>{t("Let's start with a conversation.")}</h2>{fr ? <><p>Envoyez une courte description par e-mail, ou utilisez le brief ci-dessous. Un prototype jouable, une fonctionnalité de mod, une correction ciblée ou un document de game design peuvent chacun servir de point de départ.</p><p>Indiquez la plateforme ou la version du jeu visée, ce qui existe déjà et le résultat dont vous avez besoin. Pour un bug, ajoutez les étapes pour le reproduire. Partagez d'abord des liens ou des captures d'écran ; l'accès au code source peut être convenu en cas de besoin.</p><p>Votre devis précise les livrables, les points de validation, la remise du travail et le budget. Les délais et tout travail supplémentaire sont convenus avant de commencer.</p></> : <><p>Send a short description by email, or use the brief below. A playable prototype, a mod feature, a focused fix and a design document can each be a starting point.</p><p>Include the target platform or game version, what exists already and the result you need. For a bug, add the steps to reproduce it. Share links or screenshots first; source access can be agreed when needed.</p><p>Your quote sets out the deliverables, review points, handover and budget. Timing and any additional work are agreed before they begin.</p></>}<a class="service-text-link contact-address" href="mailto:stormeckhart@simplyshapedgames.fr">stormeckhart@simplyshapedgames.fr</a></section><section class="workshop-contact-aside"><h3>{t('Need help with a released project?')}</h3><p>{t('Include the game or mod name, your device or platform, and what happened. Screenshots or steps to reproduce the issue help.')}</p><a class="service-text-link" href={lp('/privacypolicy/#request-user-data-deletion')}>{t('Privacy & data deletion requests')}</a></section><section class="workshop-contact-aside"><h3>{t('Looking for a website?')}</h3>{fr ? <p>Rendez-vous sur <a class="inline-link" href="https://simplyshapedsites.fr/">SimplyShapedSites</a> pour le développement web, ou sur <a class="inline-link" href="https://simplyshaped.fr/">SimplyShaped</a> pour mon portfolio complet.</p> : <p>Visit <a class="inline-link" href="https://simplyshapedsites.fr/">SimplyShapedSites</a> for web development, or <a class="inline-link" href="https://simplyshaped.fr/">SimplyShaped</a> for my full portfolio.</p>}</section></div>
+      <div class="brief-builder"><p class="workshop-page-kicker">{fr ? '02 — Le brief de départ' : '02 — The starting brief'}</p><h2>{t('A few details to get started.')}</h2><p class="brief-explanation">{t('This stays in your browser. It prepares a draft in your email app; nothing is sent by this website.')}</p>
         <form data-project-brief hidden>
-          <div class="brief-field"><label for="project-name">Project name <span>(optional)</span></label><input id="project-name" name="name" type="text" maxlength="120" autocomplete="off" /></div>
-          <div class="brief-field"><label for="project-type">What do you need?</label><select id="project-type" name="type"><option>Game development</option><option>Mods &amp; extensions</option><option>Existing-project support</option><option>Game design document</option><option>Help defining the project</option></select></div>
-          <div class="brief-field"><label for="project-scope">The idea and the help you need</label><textarea id="project-scope" name="scope" rows="5" maxlength="4000" required placeholder="What should it do? What exists already?"></textarea></div>
-          <div class="brief-field"><label for="project-platforms">Platforms or technology <span>(if known)</span></label><input id="project-platforms" name="platforms" type="text" maxlength="200" placeholder="For example: Android, Unity, Minecraft" /></div>
-          <div class="brief-pair"><div class="brief-field"><label for="project-timing">Timing <span>(optional)</span></label><input id="project-timing" name="timing" type="text" maxlength="120" placeholder="A target date, or flexible" /></div><div class="brief-field"><label for="project-budget">Budget range <span>(optional)</span></label><input id="project-budget" name="budget" type="text" maxlength="120" placeholder="A range, or to be discussed" /></div></div>
-          <button class="service-button" type="submit">Prepare email draft</button>
+          <div class="brief-field"><label for="project-name">{t('Project name')} <span>({t('optional')})</span></label><input id="project-name" name="name" type="text" maxlength="120" autocomplete="off" /></div>
+          <div class="brief-field"><label for="project-type">{t('What do you need?')}</label><select id="project-type" name="type"><option>{t('Game development')}</option><option>{t('Mods & extensions')}</option><option>{t('Existing-project support')}</option><option>{t('Game design document')}</option><option>{t('Help defining the project')}</option></select></div>
+          <div class="brief-field"><label for="project-scope">{t('The idea and the help you need')}</label><textarea id="project-scope" name="scope" rows="5" maxlength="4000" required placeholder={t('What should it do? What exists already?')}></textarea></div>
+          <div class="brief-field"><label for="project-platforms">{t('Platforms or technology')} <span>({t('if known')})</span></label><input id="project-platforms" name="platforms" type="text" maxlength="200" placeholder={t('For example: Android, Unity, Minecraft')} /></div>
+          <div class="brief-pair"><div class="brief-field"><label for="project-timing">{t('Timing')} <span>({t('optional')})</span></label><input id="project-timing" name="timing" type="text" maxlength="120" placeholder={t('A target date, or flexible')} /></div><div class="brief-field"><label for="project-budget">{t('Budget range')} <span>({t('optional')})</span></label><input id="project-budget" name="budget" type="text" maxlength="120" placeholder={t('A range, or to be discussed')} /></div></div>
+          <button class="service-button" type="submit">{t('Prepare email draft')}</button>
           <div class="draft-result" hidden>
             <p data-brief-status role="status" aria-live="polite"></p>
-            <div class="draft-actions"><a class="service-text-link" data-brief-email href="mailto:stormeckhart@simplyshapedgames.fr">Open email draft</a><button class="draft-copy" type="button" data-brief-copy>Copy full draft</button></div>
-            <div class="brief-field"><label for="project-draft">Your complete draft</label><p id="draft-copy-help">No email app, or a long brief? Copy this text into your usual email service. You can also select and copy it manually.</p><textarea id="project-draft" data-brief-text readonly rows="10" aria-describedby="draft-copy-help"></textarea></div>
+            <div class="draft-actions"><a class="service-text-link" data-brief-email href="mailto:stormeckhart@simplyshapedgames.fr">{t('Open email draft')}</a><button class="draft-copy" type="button" data-brief-copy>{t('Copy full draft')}</button></div>
+            <div class="brief-field"><label for="project-draft">{t('Your complete draft')}</label><p id="draft-copy-help">{t('No email app, or a long brief? Copy this text into your usual email service. You can also select and copy it manually.')}</p><textarea id="project-draft" data-brief-text readonly rows="10" aria-describedby="draft-copy-help"></textarea></div>
           </div>
         </form>
-        <noscript><p>The brief builder needs JavaScript. You can email the details directly using the address on this page.</p></noscript>
+        <noscript><p>{t('The brief builder needs JavaScript. You can email the details directly using the address on this page.')}</p></noscript>
       </div>
     </div>
   </div>
 </SiteLayout>
 <script>
+  const french = document.documentElement?.lang === 'fr';
+  const text = (en: string, fr: string) => french ? fr : en;
   const form = document.querySelector<HTMLFormElement>('[data-project-brief]');
   if (form) {
     form.hidden = false;
@@ -37,11 +44,11 @@ import '../styles/workshop-subpages.css';
     copy.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(draftText.value);
-        status.textContent = 'Draft copied. Paste it into your email service and send it there. No message has been sent.';
+        status.textContent = text('Draft copied. Paste it into your email service and send it there. No message has been sent.', "Brouillon copié. Collez-le dans votre service de messagerie et envoyez-le depuis là. Aucun message n'a été envoyé.");
       } catch {
         draftText.focus();
         draftText.select();
-        status.textContent = 'Automatic copying is unavailable. Your draft is selected; copy it manually and paste it into your email service. No message has been sent.';
+        status.textContent = text('Automatic copying is unavailable. Your draft is selected; copy it manually and paste it into your email service. No message has been sent.', "La copie automatique n'est pas disponible. Votre brouillon est sélectionné ; copiez-le à la main et collez-le dans votre service de messagerie. Aucun message n'a été envoyé.");
       }
     });
     form.addEventListener('input', () => {
@@ -53,12 +60,14 @@ import '../styles/workshop-subpages.css';
       if (!form.reportValidity()) return;
       const value = (id: string) => (form.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('#' + id)?.value || '').trim();
       const name = value('project-name');
-      const body = ['Hello Storm,', '', 'I would like to discuss a project.', '', 'Project: ' + (name || 'To be defined'), 'Type: ' + value('project-type'), '', value('project-scope'), '', 'Platforms / technology: ' + (value('project-platforms') || 'To be discussed'), 'Timing: ' + (value('project-timing') || 'Flexible / to be discussed'), 'Budget: ' + (value('project-budget') || 'To be discussed')].join('\n');
-      const subject = name ? 'Project enquiry: ' + name : 'Game or mod project enquiry';
+      const body = french
+        ? ['Bonjour Storm,', '', "Je voudrais discuter d'un projet.", '', 'Projet : ' + (name || 'À définir'), 'Type : ' + value('project-type'), '', value('project-scope'), '', 'Plateformes / technologie : ' + (value('project-platforms') || 'À discuter'), 'Délais : ' + (value('project-timing') || 'Flexibles / à discuter'), 'Budget : ' + (value('project-budget') || 'À discuter')].join('\n')
+        : ['Hello Storm,', '', 'I would like to discuss a project.', '', 'Project: ' + (name || 'To be defined'), 'Type: ' + value('project-type'), '', value('project-scope'), '', 'Platforms / technology: ' + (value('project-platforms') || 'To be discussed'), 'Timing: ' + (value('project-timing') || 'Flexible / to be discussed'), 'Budget: ' + (value('project-budget') || 'To be discussed')].join('\n');
+      const subject = name ? text('Project enquiry: ', 'Demande de projet : ') + name : text('Game or mod project enquiry', 'Demande de projet de jeu ou de mod');
       const mail = form.querySelector<HTMLAnchorElement>('[data-brief-email]')!;
       mail.href = 'mailto:stormeckhart@simplyshapedgames.fr?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      draftText.value = 'To: stormeckhart@simplyshapedgames.fr\nSubject: ' + subject + '\n\n' + body;
-      status.textContent = 'Your draft is ready. Open it in your email app, or copy the complete text below. Review and send it there. No message has been sent.';
+      draftText.value = text('To: ', 'À : ') + 'stormeckhart@simplyshapedgames.fr\n' + text('Subject: ', 'Objet : ') + subject + '\n\n' + body;
+      status.textContent = text('Your draft is ready. Open it in your email app, or copy the complete text below. Review and send it there. No message has been sent.', "Votre brouillon est prêt. Ouvrez-le dans votre application de messagerie, ou copiez le texte complet ci-dessous. Relisez-le et envoyez-le depuis là. Aucun message n'a été envoyé.");
       result.hidden = false;
     });
   }

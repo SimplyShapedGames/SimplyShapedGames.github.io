@@ -1,0 +1,5 @@
+---
+import Page, { getStaticPaths as sharedPaths } from '../[...legacy].astro';
+export const getStaticPaths = async () => (await sharedPaths()).filter((entry: any) => entry.params.legacy === entry.props.id);
+---
+<Page {...Astro.props} />

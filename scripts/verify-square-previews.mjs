@@ -41,7 +41,7 @@ for (const [name, stem, size] of [['PiecePerfect', 'Sprite_GameLogo2', 512], ['C
 }
 for (const category of ['games', 'mods']) {
   const html = await readFile(resolve(root, `${category}/index.html`), 'utf8');
-  const expected = category === 'games' ? 3 : 2;
+  const expected = category === 'games' ? 4 : 2;
   assert.equal((html.match(/<img\b[^>]*\bclass="[^"]*\bsquare-preview\b/g) || []).length, expected, `${category}: retain every released project's square category preview`);
 }
 assert(previews > 0, 'No square previews were generated');

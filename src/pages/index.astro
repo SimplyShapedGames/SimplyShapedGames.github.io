@@ -4,76 +4,81 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Arrow from '../components/Arrow.astro';
 import { allProjects } from '../lib/catalogue';
 import { projectArtwork } from '../lib/art';
+import { documentLanguage, langOf, localePath, makeT } from '../lib/i18n';
+import { isBrowserGame } from '../lib/catalogue';
 import '../styles/playroom-home.css';
 
-const projects = await allProjects();
+const lang = langOf(Astro.url);
+const t = makeT(lang);
+const lp = (href: string) => localePath(href, lang);
+const projects = await allProjects(lang);
 const featuredIds = ['pieceperfect', 'copycat-expansion'];
 const featured = featuredIds.map(id => projects.find(project => project.id === id)).filter((project): project is typeof projects[number] => !!project);
 const remaining = projects.filter(project => !featuredIds.includes(project.id));
 const gameCount = projects.filter(project => project.data.category === 'games').length;
 const modCount = projects.filter(project => project.data.category === 'mods').length;
 const documentCount = projects.filter(project => project.data.category === 'game-design').length;
-const filters = [{ id: 'all', title: 'All', count: projects.length }, { id: 'games', title: 'Games', count: gameCount }, { id: 'mods', title: 'Mods', count: modCount }, { id: 'game-design', title: 'Game design', count: documentCount }];
+const filters = [{ id: 'all', title: t('All'), count: projects.length }, { id: 'games', title: t('Games'), count: gameCount }, { id: 'mods', title: t('Mods'), count: modCount }, { id: 'game-design', title: t('Game design'), count: documentCount }];
 const services = [
-  { title: 'Game design & prototyping', href: '/game-design/', kind: 'pencil', className: 'design' },
-  { title: 'Game development', href: '/games/', kind: 'gear', className: 'development' },
-  { title: 'Creative tools & mods', href: '/mods/', kind: 'wrench', className: 'mods' },
+  { title: t('Game design & prototyping'), href: lp('/game-design/'), kind: 'pencil', className: 'design' },
+  { title: t('Game development'), href: lp('/games/'), kind: 'gear', className: 'development' },
+  { title: t('Creative tools & mods'), href: lp('/mods/'), kind: 'wrench', className: 'mods' },
 ];
 ---
-<SiteLayout title="Games and mods by Storm Eckhart" active="home" description="Games, Minecraft mods and original game design documents by Storm Eckhart. Browse the projects or get in touch about development and project support.">
+<SiteLayout title={t('Games and mods by Storm Eckhart')} active="home" description={t('Games, Minecraft mods and original game design documents by Storm Eckhart. Browse the projects or get in touch about development and project support.')}>
   <div class="playroom-home-page">
     <section class="playroom-hero" aria-labelledby="hero-title">
       <img class="playroom-workshop" src="/decor/playroom/workshop.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async" />
       <div class="playroom-hero-inner">
         <div class="playroom-introduction">
-          <h1 id="hero-title"><b class="playroom-word-games">Games</b> and <em class="playroom-hero-word">mods</em><span>by Storm Eckhart.</span></h1>
-          <p>I make games, Minecraft mods<br class="playroom-desktop-break" /> and game design documents.</p>
-          <a class="playroom-button" href="#games-mods">Browse projects <Arrow /></a>
+          <h1 id="hero-title"><b class="playroom-word-games">{t('Games')}</b> {t('and')} <em class="playroom-hero-word">{t('mods')}</em><span>{t('by Storm Eckhart.')}</span></h1>
+          <p>{t('I make games, Minecraft mods')}<br class="playroom-desktop-break" /> {t('and game design documents.')}</p>
+          <a class="playroom-button" href="#games-mods">{t('Browse projects')} <Arrow /></a>
         </div>
       </div>
     </section>
 
     <section class="playroom-projects playroom-container" id="games-mods" aria-labelledby="work-title" data-work-catalogue data-active-filter="all">
-      <div class="playroom-section-title"><h2 id="work-title">Selected projects</h2><a href="#all-projects" class="playroom-all-projects">All projects <Arrow /></a></div>
+      <div class="playroom-section-title"><h2 id="work-title">{t('Selected projects')}</h2><a href="#all-projects" class="playroom-all-projects">{t('All projects')} <Arrow /></a></div>
       <div class="playroom-featured-projects">
         {featured.map(project => {
           const art = projectArtwork(project.data, 1);
-          return <a href={`/projects/${project.id}/`} class:list={['playroom-featured-project', `playroom-project-${project.id}`]} data-work-item={project.data.category}>
-            <div class="playroom-featured-art">{art && <Image src={art} alt={`${project.data.title} original artwork`} width={art.width} height={art.height} widths={[320, 512].filter(width => width <= art.width && width <= art.height)} sizes="(max-width: 640px) 86vw, 43vw" format="webp" loading="lazy" decoding="async" />}</div>
-            <div class="playroom-featured-caption"><div><h3>{project.data.title}</h3><p>{project.id === 'pieceperfect' ? 'Unity · Android' : 'Minecraft mod'}</p></div><Arrow /></div>
+          return <a href={lp(`/projects/${project.id}/`)} class:list={['playroom-featured-project', `playroom-project-${project.id}`]} data-work-item={project.data.category}>
+            <div class="playroom-featured-art">{art && <Image src={art} alt={`${project.data.title} ${t('original artwork')}`} width={art.width} height={art.height} widths={[320, 512].filter(width => width <= art.width && width <= art.height)} sizes="(max-width: 640px) 86vw, 43vw" format="webp" loading="lazy" decoding="async" />}</div>
+            <div class="playroom-featured-caption"><div><h3>{project.data.title}</h3><p>{project.id === 'pieceperfect' ? 'Unity · Android' : t('Minecraft mod')}</p></div><Arrow /></div>
           </a>;
         })}
       </div>
-      <nav class="playroom-other-projects" aria-label="More projects"><span>Other projects:</span><a href="/projects/shapedash/">ShapeDash <Arrow /></a><a href="/projects/slide/">Slide <Arrow /></a><a href="/game-design/">Game design <Arrow /></a></nav>
+      <nav class="playroom-other-projects" aria-label={t('More projects')}><span>{t('Other projects:')}</span><a href={lp('/projects/shapedash/')}>ShapeDash <Arrow /></a><a href={lp('/projects/slide/')}>Slide <Arrow /></a><a href={lp('/projects/hallow-in-your-walls/')}>Hallow-In your Walls <Arrow /></a><a href={lp('/game-design/')}>{t('Game design')} <Arrow /></a></nav>
       <details class="playroom-project-index" id="all-projects">
-        <summary>Browse all {projects.length} projects <span aria-hidden="true">+</span></summary>
+        <summary>{lang === 'fr' ? `Voir les ${projects.length} projets` : `Browse all ${projects.length} projects`} <span aria-hidden="true">+</span></summary>
         <div class="playroom-index-content">
-          <div class="work-filters playroom-filters" role="group" aria-label="Filter creations" hidden>{filters.map(filter => <button type="button" data-work-filter={filter.id} aria-pressed={filter.id === 'all' ? 'true' : 'false'}>{filter.title} <span class="filter-count">{filter.count}</span></button>)}</div>
-          <noscript><nav class="playroom-category-links" aria-label="Creation categories"><a href="/games/">Games</a><a href="/mods/">Mods</a><a href="/game-design/">Game design</a></nav></noscript>
-          <p class="visually-hidden" data-work-count role="status" aria-live="polite">{projects.length} projects shown</p>
+          <div class="work-filters playroom-filters" role="group" aria-label={t('Filter creations')} hidden>{filters.map(filter => <button type="button" data-work-filter={filter.id} aria-pressed={filter.id === 'all' ? 'true' : 'false'}>{filter.title} <span class="filter-count">{filter.count}</span></button>)}</div>
+          <noscript><nav class="playroom-category-links" aria-label={t('Creation categories')}><a href={lp('/games/')}>{t('Games')}</a><a href={lp('/mods/')}>{t('Mods')}</a><a href={lp('/game-design/')}>{t('Game design')}</a></nav></noscript>
+          <p class="visually-hidden" data-work-count role="status" aria-live="polite">{lang === 'fr' ? `${projects.length} projets affichés` : `${projects.length} projects shown`}</p>
           <div class="playroom-project-list">{remaining.map(project => {
             const document = project.data.document;
             const art = document ? undefined : projectArtwork(project.data, 1);
-            return <a href={`/projects/${project.id}/`} data-work-item={project.data.category} class="playroom-project-link">
+            return <a href={lp(`/projects/${project.id}/`)} data-work-item={project.data.category} class="playroom-project-link">
               <span class:list={['playroom-index-thumbnail', { 'playroom-index-document': !!document }, `playroom-thumb-${project.id}`]} aria-hidden="true">
                 {document ? <img src={document.preview} width={document.width} height={document.height} alt="" loading="lazy" decoding="async" /> : art && <Image src={art} width={art.width} height={art.height} widths={[80, 160].filter(width => width <= art.width && width <= art.height)} sizes="(max-width: 540px) 60px, 76px" format="webp" alt="" loading="lazy" decoding="async" />}
               </span>
-              <span class="playroom-index-label"><strong>{project.data.title}</strong><small>{document ? `Game design document · PDF · ${document.language}` : project.data.category === 'games' ? 'Android game' : 'Left 4 Dead 2 sound mod'}</small></span><Arrow />
+              <span class="playroom-index-label"><strong>{project.data.title}</strong><small>{document ? `${t('Game design document')} · PDF · ${documentLanguage(lang, document.language)}` : project.data.category === 'games' ? (isBrowserGame(project.data.platforms) ? t('Browser game') : t('Android game')) : t('Left 4 Dead 2 sound mod')}</small></span><Arrow />
             </a>;
           })}</div>
-          <p class="playroom-index-note">The two selected projects are displayed above. Game design documents are original concepts, not released games.</p>
+          <p class="playroom-index-note">{t('The two selected projects are displayed above. Game design documents are original concepts, not released games.')}</p>
         </div>
       </details>
     </section>
 
     <section class="playroom-services playroom-container" id="services" aria-labelledby="services-title">
-      <h2 id="services-title">Development &amp; design</h2>
+      <h2 id="services-title">{t('Development & design')}</h2>
       <div class="playroom-service-links">{services.map(service => <a href={service.href} class:list={['playroom-service', `playroom-service-${service.className}`]}>
         <span class:list={['playroom-service-icon', `playroom-service-icon-${service.kind}`]} aria-hidden="true"></span><span>{service.title}</span><Arrow />
       </a>)}</div>
     </section>
 
-    <section class="playroom-contact" id="project-quote" aria-labelledby="quote-title"><div class="playroom-contact-inner playroom-container"><div><h2 id="quote-title">Work with me</h2><p>Game development, mods and project support.</p></div><div class="playroom-contact-action"><a class="playroom-button" href="/contact/">Get in touch <Arrow /></a><div class="playroom-house" aria-hidden="true"></div></div></div></section>
+    <section class="playroom-contact" id="project-quote" aria-labelledby="quote-title"><div class="playroom-contact-inner playroom-container"><div><h2 id="quote-title">{t('Work with me')}</h2><p>{t('Game development, mods and project support.')}</p></div><div class="playroom-contact-action"><a class="playroom-button" href={lp('/contact/')}>{t('Get in touch')} <Arrow /></a><div class="playroom-house" aria-hidden="true"></div></div></div></section>
   </div>
 </SiteLayout>
 <script>
@@ -96,7 +101,7 @@ const services = [
         let count = 0;
         entries.forEach(entry => { entry.hidden = filter !== 'all' && entry.dataset.workItem !== filter; if (!entry.hidden) count++; });
         buttons.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
-        if (status) status.textContent = `${count} ${count === 1 ? 'project' : 'projects'} shown`;
+        if (status) status.textContent = document.documentElement?.lang === 'fr' ? `${count} ${count === 1 ? 'projet affiché' : 'projets affichés'}` : `${count} ${count === 1 ? 'project' : 'projects'} shown`;
       }));
     }
   }

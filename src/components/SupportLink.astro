@@ -1,6 +1,9 @@
 ---
-interface Props { href?: string; label?: string; prominent?: boolean; }
-const { href = '/support/', label = 'Source files on Patreon', prominent = false } = Astro.props;
+import { localePath, makeT, type Lang } from '../lib/i18n';
+interface Props { href?: string; label?: string; prominent?: boolean; lang?: Lang; }
+const { href: rawHref = '/support/', label: rawLabel, prominent = false, lang = 'en' } = Astro.props;
+const href = localePath(rawHref, lang);
+const label = rawLabel ?? makeT(lang)('Source files on Patreon');
 ---
 <a class:list={['support-link', { 'support-link-prominent': prominent }]} href={href}>
   <span class="patreon-mark" aria-hidden="true"><img src="/support/patreon-symbol.png" width="20" height="20" alt="" loading="lazy" /></span>

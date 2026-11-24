@@ -2,7 +2,10 @@
 import Arrow from '../components/Arrow.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { allPosts, postUrl, postDate, formatDate } from '../lib/catalogue';
-const posts = await allPosts();
+import { langOf, localePath, makeT } from '../lib/i18n';
+const lang = langOf(Astro.url);
+const t = makeT(lang);
+const posts = await allPosts(lang);
 const tags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
 ---
-<SiteLayout title="Journal tags" active="journal"><div class="page-shell"><a href="/journal/" class="back-link">← Back to the journal</a><header class="page-heading"><p class="eyebrow">Browse the journal</p><h1>Tags<span class="blue-text">.</span></h1></header>{tags.map(tag => <section class="tag-group" id={tag}><h2>#{tag}</h2>{posts.filter(p=>p.data.tags.includes(tag)).map(post => <a class="journal-line" href={postUrl(post.id)}><time datetime={postDate(post.id).toISOString()}>{formatDate(postDate(post.id))}</time><span>{post.data.title}</span><Arrow /></a>)}</section>)}</div></SiteLayout>
+<SiteLayout title={t('Journal tags')} active="journal"><div class="page-shell"><a href={localePath('/journal/', lang)} class="back-link">← {t('Back to the journal')}</a><header class="page-heading"><p class="eyebrow">{t('Browse the journal')}</p><h1>{t('Tags')}<span class="blue-text">.</span></h1></header>{tags.map(tag => <section class="tag-group" id={tag}><h2>#{tag}</h2>{posts.filter(p=>p.data.tags.includes(tag)).map(post => <a class="journal-line" href={postUrl(post.id, lang)}><time datetime={postDate(post.id).toISOString()}>{formatDate(postDate(post.id), lang)}</time><span>{post.data.title}</span><Arrow /></a>)}</section>)}</div></SiteLayout>

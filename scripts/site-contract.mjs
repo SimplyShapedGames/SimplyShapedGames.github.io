@@ -2,7 +2,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
-export const gameProjectIds = ['shapedash', 'pieceperfect', 'slide', 'copycat-expansion', 'the-witch-who-laughs'];
+export const gameProjectIds = ['shapedash', 'pieceperfect', 'slide', 'hallow-in-your-walls', 'copycat-expansion', 'the-witch-who-laughs'];
 export const gameDesignProjectIds = ['void-voyagers', 'aliens-against-peasants', 'too-cheesy-for-me', 'space-snail-apocalypse', 'dragons-the-three-kingdoms'];
 export const publicProjectIds = [...gameProjectIds, ...gameDesignProjectIds];
 export const documentHashes = new Map([
@@ -34,7 +34,7 @@ export async function publicGameProjects() {
     if (!['games', 'mods'].includes(category)) continue;
     result.push({ file, source, id: file.replace(/\.md$/, ''), category, status: source.match(/^status: (.+)$/m)?.[1].trim(), gallery: (source.match(/^  - image: /gm) || []).length });
   }
-  assert.deepEqual(result.map(item => item.id).sort(), [...gameProjectIds].sort(), 'Published Games catalogue must contain exactly the five approved games/mods');
+  assert.deepEqual(result.map(item => item.id).sort(), [...gameProjectIds].sort(), 'Published Games catalogue must contain exactly the six approved games/mods');
   return result;
 }
 

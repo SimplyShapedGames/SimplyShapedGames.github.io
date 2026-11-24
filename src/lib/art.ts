@@ -20,7 +20,12 @@ import gymboreeWebsite from '../assets/projects/gymboree-website.png';
 import ssgWebsite from '../assets/projects/ssg-website.png';
 import gymboreeWebsiteSquare from '../assets/projects/gymboree-website-square.png';
 import ssgWebsiteSquare from '../assets/projects/ssg-website-square.png';
-export const artwork: Record<string, ImageMetadata> = { shapedash, shapedashBanner, pieceperfect, slide, pieceperfectIcon, slideIcon, copycat, witch, witchIcon, sticker, copycatMaterials, copycatSnow, gymboreeReopening, gymboreeReopeningFlyer, gymboreeReopeningFlyerBanner, gymboreeReopeningFlyerSquare, witchPlayback, gymboreeWebsite, ssgWebsite, gymboreeWebsiteSquare, ssgWebsiteSquare };
+import hallowCover from '../assets/projects/hallow-in-your-walls-cover.jpg';
+import hallowIcon from '../assets/projects/hallow-in-your-walls-icon.jpg';
+import hallowSoloDay from '../assets/projects/gallery/hallow-solo-day.jpg';
+import hallowThreePlayers from '../assets/projects/gallery/hallow-three-players.jpg';
+import hallowNight from '../assets/projects/gallery/hallow-night.jpg';
+export const artwork: Record<string, ImageMetadata> = { shapedash, shapedashBanner, pieceperfect, slide, pieceperfectIcon, slideIcon, copycat, witch, witchIcon, sticker, copycatMaterials, copycatSnow, gymboreeReopening, gymboreeReopeningFlyer, gymboreeReopeningFlyerBanner, gymboreeReopeningFlyerSquare, witchPlayback, gymboreeWebsite, ssgWebsite, gymboreeWebsiteSquare, ssgWebsiteSquare, hallowCover, hallowIcon, hallowSoloDay, hallowThreePlayers, hallowNight };
 
 const legacyArtwork: Record<string, ImageMetadata> = {
   '/assets/img/GameLogo_ShapeDash.png': shapedash,

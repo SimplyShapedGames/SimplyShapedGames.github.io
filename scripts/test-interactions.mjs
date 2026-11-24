@@ -162,8 +162,8 @@ test('Games About identifies the founder, history and connected activities', asy
   assert.doesNotMatch(about, /collage-artwork/, 'The wider parent-portfolio collage must not be passed off as a Games-only showcase');
 });
 
-test('the split preserves the five public games/mods, six game posts, game policy and advertising file', async () => {
-  assert.equal((await publicGameProjects()).length, 5);
+test('the split preserves the six public games/mods, six game posts, game policy and advertising file', async () => {
+  assert.equal((await publicGameProjects()).length, 6);
   assert.equal((await publicGamePosts()).length, 6);
   await verifyPreservedGameSources();
   assert.equal((await verifyRedirects()).size, 30);
@@ -238,13 +238,13 @@ test('search supports bookmarked queries and explicit URL updates', () => {
 
 const transpileClient = body => ts.transpileModule(body, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
 
-test('work filters show all ten creations or the exact category subset with accessible state', async () => {
+test('work filters show all eleven creations or the exact category subset with accessible state', async () => {
   const source = await readFile('src/components/Catalogue.astro', 'utf8');
   const script = transpileClient(source.match(/<script>([\s\S]*?)<\/script>/)[1]);
   const controls = element(), status = element();
   const buttons = ['all', 'games', 'mods', 'game-design'].map(workFilter => ({ ...element(), dataset: { workFilter } }));
   controls.querySelectorAll = () => buttons;
-  const entries = ['games', 'games', 'games', 'mods', 'mods', ...Array(5).fill('game-design')].map(workItem => ({ ...element(), hidden: false, dataset: { workItem } }));
+  const entries = ['games', 'games', 'games', 'games', 'mods', 'mods', ...Array(5).fill('game-design')].map(workItem => ({ ...element(), hidden: false, dataset: { workItem } }));
   const groups = ['games', 'mods', 'game-design'].map(workGroup => ({ ...element(), hidden: false, dataset: { workGroup } }));
   const catalogue = {
     dataset: { activeFilter: 'all' },
@@ -253,7 +253,7 @@ test('work filters show all ten creations or the exact category subset with acce
   };
   runInNewContext(script, { document: { querySelectorAll: () => [catalogue] } });
   assert.equal(controls.hidden, false);
-  for (const [filter, expected] of [['mods', 2], ['games', 3], ['game-design', 5], ['all', 10]]) {
+  for (const [filter, expected] of [['mods', 2], ['games', 4], ['game-design', 5], ['all', 11]]) {
     const clicked = buttons.find(button => button.dataset.workFilter === filter);
     clicked.events.click();
     assert.equal(catalogue.dataset.activeFilter, filter);
@@ -263,7 +263,7 @@ test('work filters show all ten creations or the exact category subset with acce
     assert.equal(status.textContent, `${expected} projects shown`);
     assert(buttons.every(button => button.attributes['aria-pressed'] === String(button === clicked)));
   }
-  assert(source.includes('<noscript>') && source.includes('href="/games/"') && source.includes('href="/mods/"'), 'No-JavaScript category navigation must remain available');
+  assert(source.includes('<noscript>') && source.includes("lp('/games/')") && source.includes("lp('/mods/')"), 'No-JavaScript category navigation must remain available');
 });
 
 async function briefContext(values = {}, valid = true, clipboard) {

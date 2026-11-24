@@ -1,23 +1,31 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getEntry, render } from 'astro:content';
+import { langOf, makeT } from '../lib/i18n';
+const lang = langOf(Astro.url);
+const t = makeT(lang);
 const policy = await getEntry('pages', 'privacypolicy');
 if (!policy) throw new Error('The original privacy policy is missing.');
 const { Content } = await render(policy);
 ---
-<SiteLayout title="Privacy Policy" active="privacy" description="SimplyShapedGames website privacy, the original mobile-game policy and data deletion contact.">
+<SiteLayout title={t('Privacy Policy')} active="privacy" description={t('SimplyShapedGames website privacy, the original mobile-game policy and data deletion contact.')}>
   <article class="page-shell policy-page">
-    <header class="page-heading"><p class="eyebrow">SimplyShapedGames</p><h1>Privacy policy<span class="blue-text">.</span></h1></header>
+    <header class="page-heading"><p class="eyebrow">SimplyShapedGames</p><h1>{t('Privacy policy')}<span class="blue-text">.</span></h1></header>
     <div class="prose policy-content">
-      <section aria-labelledby="website-privacy-heading">
+      {lang === 'fr' ? <section aria-labelledby="website-privacy-heading">
+        <h2 id="website-privacy-heading">Ce site web</h2>
+        <p>Le site de services SimplyShapedGames est hébergé et diffusé par Cloudflare. Pour diffuser et sécuriser les pages, Cloudflare peut traiter des informations techniques sur les requêtes, comme votre adresse IP, la date et l'heure de la requête, l'adresse demandée et des données de routage. Son traitement et ses transferts internationaux sont décrits dans la <a href="https://www.cloudflare.com/privacypolicy/">politique de confidentialité de Cloudflare</a>. GitHub héberge le code source du site ; il n'est pas l'hébergeur public de cette version.</p>
+        <p>Vous pouvez naviguer sans compte. Ce site n'utilise aucun outil de publicité ni de mesure d'audience. La recherche et le constructeur de brief facultatif fonctionnent dans votre navigateur. Votre préférence de thème clair ou sombre et votre choix de langue sont enregistrés dans le stockage local de votre navigateur. Le site sert ses propres images et polices.</p>
+        <p>Le constructeur de brief ne fait que préparer un brouillon d'e-mail. Il n'envoie pas le formulaire à un serveur, n'envoie pas d'e-mail et ne conserve pas le brief chez SimplyShapedGames. C'est vous qui choisissez d'ouvrir le brouillon, de le relire et de l'envoyer avec votre propre application de messagerie. Si vous écrivez à Storm, il reçoit les informations que vous choisissez d'envoyer afin de répondre à votre demande. Pour toute question sur la confidentialité du site, écrivez à <a href="mailto:stormeckhart@simplyshapedgames.fr">stormeckhart@simplyshapedgames.fr</a>. Les liens externes vers des projets, des boutiques et des réseaux sociaux ont leurs propres politiques de confidentialité.</p>
+      </section> : <section aria-labelledby="website-privacy-heading">
         <h2 id="website-privacy-heading">This website</h2>
         <p>The SimplyShapedGames services website is hosted and delivered by Cloudflare. To deliver and secure the pages, Cloudflare may process technical request information such as your IP address, request date and time, requested URL and routing data. Its processing and international transfers are described in <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>. GitHub maintains the website source; it is not the public host for this version.</p>
-        <p>You can browse without an account. This website has no advertising or audience-measurement tool. Search and the optional project brief builder run in your browser. Your light/dark theme preference is saved in local storage. The site serves its own images and fonts.</p>
+        <p>You can browse without an account. This website has no advertising or audience-measurement tool. Search and the optional project brief builder run in your browser. Your light/dark theme preference and your language choice are saved in local storage. The site serves its own images and fonts.</p>
         <p>The brief builder only prepares an email draft. It does not submit the form to a server, send an email or store the brief with SimplyShapedGames. You choose whether to open the draft, review it and send it using your own email application. If you write to Storm, he receives the information you choose to send so he can answer your enquiry. For website privacy questions, email <a href="mailto:stormeckhart@simplyshapedgames.fr">stormeckhart@simplyshapedgames.fr</a>. External project, store and social links have their own privacy policies.</p>
-      </section>
+      </section>}
       <section aria-labelledby="mobile-game-policy-heading">
-        <h2 id="mobile-game-policy-heading">SimplyShapedGames mobile-game policy</h2>
-        <p>The original game-service policy follows unchanged. It applies to the mobile games, separately from the services website described above.</p>
+        <h2 id="mobile-game-policy-heading">{t('SimplyShapedGames mobile-game policy')}</h2>
+        <p>{t('The original game-service policy follows unchanged. It applies to the mobile games, separately from the services website described above.')}{lang === 'fr' ? ' Elle est conservée dans sa version originale en anglais, telle qu\'elle a été publiée.' : ''}</p>
         <Content />
       </section>
     </div>

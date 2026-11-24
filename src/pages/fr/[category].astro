@@ -1,0 +1,5 @@
+---
+import Page, { getStaticPaths as sharedPaths } from '../[category].astro';
+export const getStaticPaths = sharedPaths;
+---
+<Page {...Astro.props} />

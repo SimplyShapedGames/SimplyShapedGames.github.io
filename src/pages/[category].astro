@@ -2,7 +2,11 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Catalogue from '../components/Catalogue.astro';
 import { categories } from '../lib/catalogue';
-export function getStaticPaths() { return categories.filter(c => c.id !== 'all').map(category => ({ params: { category: category.id }, props: { category } })); }
-const { category } = Astro.props;
+import { langOf, makeT } from '../lib/i18n';
+export function getStaticPaths() { return categories.filter(c => c.id !== 'all').map(category => ({ params: { category: category.id }, props: { id: category.id } })); }
+const lang = langOf(Astro.url);
+const t = makeT(lang);
+const category = categories.find(c => c.id === Astro.props.id)!;
+const titles: Record<string, string> = { games: t('Games'), mods: t('Mods'), 'game-design': t('Game Design Documents') };
 ---
-<SiteLayout title={category.title} active="work" description={category.id === 'games' ? 'Play ShapeDash, PiecePerfect and Slide, independent Android games by SimplyShapedGames.' : category.id === 'game-design' ? 'Read five original game design documents by Storm Eckhart: concepts, gameplay systems, worlds and level design, available as PDFs.' : 'Explore Minecraft and Left 4 Dead 2 mods by SimplyShapedGames.'}><Catalogue category={category.id} standalone /></SiteLayout>
+<SiteLayout title={titles[category.id]} active="work" description={category.id === 'games' ? t('Play ShapeDash, PiecePerfect, Slide and Hallow-In your Walls, independent games by SimplyShapedGames.') : category.id === 'game-design' ? t('Read five original game design documents by Storm Eckhart: concepts, gameplay systems, worlds and level design, available as PDFs.') : t('Explore Minecraft and Left 4 Dead 2 mods by SimplyShapedGames.')}><Catalogue category={category.id} standalone /></SiteLayout>
