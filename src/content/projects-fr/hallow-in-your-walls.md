@@ -27,9 +27,6 @@ gallery:
   - image: hallowBedroom
     caption: "La chambre de l'enfant au crépuscule."
     alt: "Une chambre d'enfant au crépuscule avec un papier peint d'étoiles et de lunes, un ours en peluche sur un petit lit et un ballon par terre."
-  - image: hallowShopAisle
-    caption: "Dépensez votre argent à l'épicerie du coin."
-    alt: "L'épicerie du coin : une allée de rayons de snacks sur un sol en damier rouge et crème, avec le commerçant derrière son comptoir."
   - image: hallowShopTraps
     caption: "Pièges et astuces en vente sur l'étagère."
     alt: "Une étagère de la boutique sous une enseigne TRAPS, avec quelques objets à vendre dont un à 65, et le commerçant en arrière-plan."

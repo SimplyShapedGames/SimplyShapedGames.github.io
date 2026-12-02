@@ -27,9 +27,6 @@ gallery:
   - image: hallowBedroom
     caption: "The child's bedroom at dusk."
     alt: "A child's bedroom at dusk with star and moon wallpaper, a teddy bear on a small bed and a ball on the floor."
-  - image: hallowShopAisle
-    caption: "Spend your money at the corner shop."
-    alt: "The corner shop: an aisle of snack shelves on a red and cream checkered floor, with a shopkeeper at the counter."
   - image: hallowShopTraps
     caption: "Traps and tricks for sale on the shelf."
     alt: "A shop shelf under a TRAPS sign with a few items for sale, one with a price tag of 65, and the shopkeeper in the background."
