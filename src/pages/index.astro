@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Arrow from '../components/Arrow.astro';
+import PlayroomWorld from '../components/PlayroomWorld.astro';
 import { allProjects } from '../lib/catalogue';
 import { projectArtwork } from '../lib/art';
 import { documentLanguage, langOf, localePath, makeT } from '../lib/i18n';
@@ -28,7 +29,7 @@ const services = [
 <SiteLayout title={t('Games and mods by Storm Eckhart')} active="home" description={t('Games, Minecraft mods and original game design documents by Storm Eckhart. Browse the projects or get in touch about development and project support.')}>
   <div class="playroom-home-page">
     <section class="playroom-hero" aria-labelledby="hero-title">
-      <img class="playroom-workshop" src="/decor/playroom/workshop.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async" />
+      <PlayroomWorld />
       <div class="playroom-hero-inner">
         <div class="playroom-introduction">
           <h1 id="hero-title"><b class="playroom-word-games">{t('Games')}</b> {t('and')} <em class="playroom-hero-word">{t('mods')}</em><span>{t('by Storm Eckhart.')}</span></h1>

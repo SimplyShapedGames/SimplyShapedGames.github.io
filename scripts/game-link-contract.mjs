@@ -9,6 +9,7 @@ export const googlePlayLinks = Object.freeze({
 export const retainedModLinks = Object.freeze({
   'copycat-expansion': 'https://www.curseforge.com/minecraft/mc-mods/create-copycat-expansion',
   'the-witch-who-laughs': 'https://steamcommunity.com/sharedfiles/filedetails/?id=3559560048',
+  'one-hit-survivors': 'https://steamcommunity.com/sharedfiles/filedetails/?id=3849388254',
 });
 
 // User-requested video-promotion removal applies only to the Games website.

@@ -163,7 +163,7 @@ test('Games About identifies the founder, history and connected activities', asy
 });
 
 test('the split preserves the six public games/mods, six game posts, game policy and advertising file', async () => {
-  assert.equal((await publicGameProjects()).length, 6);
+  assert.equal((await publicGameProjects()).length, 7);
   assert.equal((await publicGamePosts()).length, 6);
   await verifyPreservedGameSources();
   assert.equal((await verifyRedirects()).size, 30);

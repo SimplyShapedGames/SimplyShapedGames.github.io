@@ -8,6 +8,8 @@ import slideIcon from '../../assets/img/GameLogo_Slide.png';
 import copycat from '../assets/projects/copycat-expansion.png';
 import witch from '../assets/projects/witch-who-laughs-approved.png';
 import witchIcon from '../assets/projects/witch-who-laughs-icon.jpg';
+import oneHitCover from '../assets/projects/one-hit-survivors-cover.jpg';
+import oneHitIcon from '../assets/projects/one-hit-survivors-icon.jpg';
 import sticker from '../assets/projects/geneva-window-sticker.png';
 import copycatMaterials from '../assets/projects/gallery/copycat-materials.png';
 import copycatSnow from '../assets/projects/gallery/copycat-snow.png';
@@ -22,10 +24,15 @@ import gymboreeWebsiteSquare from '../assets/projects/gymboree-website-square.pn
 import ssgWebsiteSquare from '../assets/projects/ssg-website-square.png';
 import hallowCover from '../assets/projects/hallow-in-your-walls-cover.jpg';
 import hallowIcon from '../assets/projects/hallow-in-your-walls-icon.jpg';
-import hallowSoloDay from '../assets/projects/gallery/hallow-solo-day.jpg';
-import hallowThreePlayers from '../assets/projects/gallery/hallow-three-players.jpg';
-import hallowNight from '../assets/projects/gallery/hallow-night.jpg';
-export const artwork: Record<string, ImageMetadata> = { shapedash, shapedashBanner, pieceperfect, slide, pieceperfectIcon, slideIcon, copycat, witch, witchIcon, sticker, copycatMaterials, copycatSnow, gymboreeReopening, gymboreeReopeningFlyer, gymboreeReopeningFlyerBanner, gymboreeReopeningFlyerSquare, witchPlayback, gymboreeWebsite, ssgWebsite, gymboreeWebsiteSquare, ssgWebsiteSquare, hallowCover, hallowIcon, hallowSoloDay, hallowThreePlayers, hallowNight };
+import hallowHunterPorch from '../assets/projects/gallery/hallow-hunter-porch.jpg';
+import hallowHunterWindow from '../assets/projects/gallery/hallow-hunter-window.jpg';
+import hallowKitchen from '../assets/projects/gallery/hallow-kitchen.jpg';
+import hallowBedroom from '../assets/projects/gallery/hallow-bedroom.jpg';
+import hallowShopAisle from '../assets/projects/gallery/hallow-shop-aisle.jpg';
+import hallowShopTraps from '../assets/projects/gallery/hallow-shop-traps.jpg';
+import hallowFridge from '../assets/projects/gallery/hallow-fridge.jpg';
+import hallowCoopFour from '../assets/projects/gallery/hallow-coop-four.jpg';
+export const artwork: Record<string, ImageMetadata> = { shapedash, shapedashBanner, pieceperfect, slide, pieceperfectIcon, slideIcon, copycat, witch, witchIcon, oneHitCover, oneHitIcon, sticker, copycatMaterials, copycatSnow, gymboreeReopening, gymboreeReopeningFlyer, gymboreeReopeningFlyerBanner, gymboreeReopeningFlyerSquare, witchPlayback, gymboreeWebsite, ssgWebsite, gymboreeWebsiteSquare, ssgWebsiteSquare, hallowCover, hallowIcon, hallowHunterPorch, hallowHunterWindow, hallowKitchen, hallowBedroom, hallowShopAisle, hallowShopTraps, hallowFridge, hallowCoopFour };
 
 const legacyArtwork: Record<string, ImageMetadata> = {
   '/assets/img/GameLogo_ShapeDash.png': shapedash,

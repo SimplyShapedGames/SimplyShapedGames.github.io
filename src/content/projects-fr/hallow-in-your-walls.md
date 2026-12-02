@@ -15,15 +15,30 @@ links:
   - label: "Jouer sur itch.io"
     url: https://simplyshapedgames.itch.io/hallow-in-your-walls
 gallery:
-  - image: hallowSoloDay
-    caption: "En solo dans le salon, de jour."
-    alt: "Vue à la première personne d'un salon rétro en plein jour, avec l'argent de la boutique, le jour et l'horloge dans le coin."
-  - image: hallowThreePlayers
-    caption: "Coopération locale à trois joueurs sur un seul écran."
-    alt: "Un écran partagé avec le joueur 1 sur toute la moitié haute et les joueurs 2 et 3 côte à côte en dessous, dans la même maison."
-  - image: hallowNight
-    caption: "La même pièce, la nuit."
-    alt: "Le salon la nuit, dans le noir, avec une lampe et le grésillement de la télévision encore allumés."
+  - image: hallowHunterPorch
+    caption: "Au crépuscule, le chasseur se tient près du porche."
+    alt: "La maison au crépuscule vue du jardin, avec une fenêtre éclairée et une grande silhouette à capuche près du porche."
+  - image: hallowHunterWindow
+    caption: "La nuit tombe et le chasseur entre par une fenêtre brisée."
+    alt: "Vue à la première personne, de nuit : une silhouette à capuche passe par une fenêtre brisée au-dessus d'une table et d'une chaise, dans une lumière rouge et orange."
+  - image: hallowKitchen
+    caption: "La cuisine de jour : une bonne cachette."
+    alt: "Une cuisine en plein jour avec un papier peint à cerises, des plans de travail sombres et une chaise en bois, et une porte vers la pièce suivante."
+  - image: hallowBedroom
+    caption: "La chambre de l'enfant au crépuscule."
+    alt: "Une chambre d'enfant au crépuscule avec un papier peint d'étoiles et de lunes, un ours en peluche sur un petit lit et un ballon par terre."
+  - image: hallowShopAisle
+    caption: "Dépensez votre argent à l'épicerie du coin."
+    alt: "L'épicerie du coin : une allée de rayons de snacks sur un sol en damier rouge et crème, avec le commerçant derrière son comptoir."
+  - image: hallowShopTraps
+    caption: "Pièges et astuces en vente sur l'étagère."
+    alt: "Une étagère de la boutique sous une enseigne TRAPS, avec quelques objets à vendre dont un à 65, et le commerçant en arrière-plan."
+  - image: hallowFridge
+    caption: "Maintenez pour vous cacher dans le frigo."
+    alt: "Un frigo de cuisine à la porte ouverte et entouré d'un contour blanc, avec l'invite à maintenir pour se cacher dedans."
+  - image: hallowCoopFour
+    caption: "Quatre joueurs, écran partagé, quatre pièces."
+    alt: "Un écran partagé à quatre joueurs en grille 2x2, chacun dans une pièce différente de la maison."
 related: [slide, pieceperfect]
 ---
 ## Tenez la maison jusqu'à la troisième aube.
@@ -32,11 +47,11 @@ Hallow-In your Walls est un jeu d'horreur à la première personne où il faut p
 
 ## Trois façons de jouer
 
-Jouez en solo, ou partagez un seul écran en coopération locale à deux, trois ou quatre joueurs. À deux, les écrans sont superposés. À trois, le joueur 1 occupe toute la moitié haute et les joueurs 2 et 3 se partagent la moitié basse. À quatre, c'est une grille de 2 sur 2. Le joueur 1 joue au clavier et à la souris, et chacun des autres joueurs a besoin d'une manette. La coopération en ligne accueille jusqu'à quatre joueurs avec un code d'invitation.
+Jouez en solo, ou partagez un seul écran en coopération locale à deux, trois ou quatre joueurs. À deux, les écrans sont superposés. À trois, le joueur 1 occupe toute la moitié haute et les joueurs 2 et 3 se partagent la moitié basse. À quatre, c'est une grille de 2 sur 2. Le joueur 1 peut jouer au clavier et à la souris ou à la manette, et chacun des autres joueurs a besoin d'une manette. La coopération en ligne accueille jusqu'à quatre joueurs avec un code d'invitation.
 
 ## Créé pour une jam, maintenant dans votre navigateur
 
-Le jeu a été créé pour la GoedWare Game Jam Halloween Part 3, qui s'est déroulée du 30 octobre au 3 novembre 2026. L'écran partagé et la coopération en ligne sont arrivés après la jam, et le jeu se joue maintenant dans le navigateur sur itch.io, sans rien installer. Il est pensé pour un ordinateur de bureau avec un clavier, dans une version récente de Chrome ou d'Edge. Le jeu en ligne demande une connexion internet, et l'écran partagé à quatre est exigeant : un PC de milieu de gamme ou mieux est conseillé pour ce mode.
+Le jeu a été créé pour la GoedWare Game Jam Halloween Part 3, qui s'est déroulée du 30 octobre au 3 novembre 2026. L'écran partagé et la coopération en ligne sont arrivés après la jam, et le jeu se joue maintenant dans le navigateur sur itch.io, sans rien installer. Il se joue sur un ordinateur de bureau, dans une version récente de Chrome ou d'Edge, au clavier et à la souris ou à la manette. Le jeu en ligne demande une connexion internet, et l'écran partagé à quatre est exigeant : un PC de milieu de gamme ou mieux est conseillé pour ce mode.
 
 ## Crédits
 

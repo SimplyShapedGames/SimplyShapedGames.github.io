@@ -1,0 +1,14 @@
+---
+import { langOf, localePath, makeT } from '../lib/i18n';
+const lang = langOf(Astro.url);
+const t = makeT(lang);
+const labels = { pieceperfect: 'PiecePerfect', shapedash: 'ShapeDash', 'hallow-in-your-walls': 'Hallow-In your Walls', slide: 'Slide', 'copycat-expansion': 'Copycat Expansion', 'the-witch-who-laughs': 'The Witch Who Laughs', 'game-design': t('Game design') };
+const links = Object.fromEntries(Object.keys(labels).map(id => [id, localePath(id === 'game-design' ? '/game-design/' : `/projects/${id}/`, lang)]));
+---
+<div class="playroom-world" data-world data-labels={JSON.stringify(labels)} data-links={JSON.stringify(links)} aria-hidden="true">
+  <img class="playroom-world-poster playroom-world-day" src="/decor/playroom/world-hero.webp" alt="" width="3200" height="1312" fetchpriority="high" decoding="async" />
+  <img class="playroom-world-poster playroom-world-night" src="/decor/playroom/world-hero-night.webp" alt="" width="3200" height="1312" loading="lazy" decoding="async" />
+  <canvas class="playroom-world-canvas"></canvas>
+</div>
+<div class="world-tip" aria-hidden="true"></div>
+<!-- Unity still render of the islands; the old three.js live scene is switched off. -->

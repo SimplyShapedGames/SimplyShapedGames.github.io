@@ -11,7 +11,7 @@ export const categoryLabel = (category: keyof typeof categoryLabels, lang: Lang 
 // The platform line shown on cards: browser games are not Android games.
 export const isBrowserGame = (platforms: string[]) => platforms.some(platform => /browser|web|navigateur/i.test(platform));
 // Explicit public catalogue: the parent portfolio owns website and design work.
-export const gameProjectIds = ['shapedash', 'pieceperfect', 'slide', 'hallow-in-your-walls', 'copycat-expansion', 'the-witch-who-laughs'] as const;
+export const gameProjectIds = ['shapedash', 'pieceperfect', 'slide', 'hallow-in-your-walls', 'copycat-expansion', 'the-witch-who-laughs', 'one-hit-survivors'] as const;
 export const gameDesignProjectIds = ['void-voyagers', 'aliens-against-peasants', 'too-cheesy-for-me', 'space-snail-apocalypse', 'dragons-the-three-kingdoms'] as const;
 const publicProjectIds: readonly string[] = [...gameProjectIds, ...gameDesignProjectIds];
 export const gamePostIds = ['2020-06-16-SSG-Published-Slide', '2025-08-31-SSG-The-Witch-Who-Laughs', '2026-03-18-SSG-Published-PiecePerfect', '2026-08-17-SSG-Published-ShapeDash', '2026-09-01-SSG-Copycat-Expansion', '2026-09-02-SSG-Witch-Audio-Update'] as const;

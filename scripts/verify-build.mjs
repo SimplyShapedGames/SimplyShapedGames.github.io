@@ -53,7 +53,7 @@ for (const file of htmlFiles) {
 // Every published Markdown record must have a page and be reachable from its category.
 const projectSources = (await publicGameProjects()).map(project => project.file);
 const home = await readHtml(resolve(root, 'index.html'));
-assert.deepEqual(homeCatalogueCounts(home), [11, 4, 2, 5], 'Home must preserve the six games/mods and list all five GDDs');
+assert.deepEqual(homeCatalogueCounts(home), [12, 4, 3, 5], 'Home must preserve the seven games/mods and list all five GDDs');
 assert(home.includes('id="games-mods"') && home.includes('id="services"'), 'Home needs real showcase and services anchors');
 assert(home.includes('href="/contact/"'), 'Project enquiry CTA must lead to the real contact page');
 assert(home.includes('href="https://simplyshaped.fr/"') && home.includes('href="https://simplyshapedsites.fr/"'), 'Games site must link to its parent and sister activity');
