@@ -4,7 +4,7 @@ import SquarePreview from './SquarePreview.astro';
 import type { CollectionEntry } from 'astro:content';
 import { projectArtwork } from '../lib/art';
 import { langOf, localePath, makeT } from '../lib/i18n';
-interface Props { project: CollectionEntry<'projects'>; }
+interface Props { project: CollectionEntry<'projects'> | CollectionEntry<'projectsFr'>; }
 const { project: { data, id } } = Astro.props;
 const lang = langOf(Astro.url);
 const t = makeT(lang);
