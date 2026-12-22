@@ -24,7 +24,7 @@ const homeProjects = [...projects].sort((a, b) => {
 });
 ---
 <section class:list={['work-section', 'service-container', { 'standalone-work': standalone, 'workshop-gallery': !standalone }]} id="games-mods" aria-labelledby="work-title" data-work-catalogue data-active-filter="all">
-  {!standalone && <p class="workshop-gallery-eyebrow">{t('01 — Selected creations')}</p>}
+  {!standalone && <p class="workshop-gallery-eyebrow">{t('01 · Selected creations')}</p>}
   <Heading id="work-title">{standalone ? heading : t('A few worlds I’ve helped shape.')}</Heading>
   {!standalone && <p class="workshop-gallery-intro">{t('Small games. New possibilities. Worlds still on paper. Explore the work, and the thinking behind it.')}</p>}
   {category === 'game-design' && <p class="gdd-lead">{t('From an idea to a playable system: explore original concepts, worlds, gameplay and level design by Storm Eckhart. These are design documents, not released games.')}</p>}
@@ -44,7 +44,7 @@ const homeProjects = [...projects].sort((a, b) => {
     const art = doc ? undefined : projectArtwork(project.data, featured ? 1750 / 899 : 1);
     return <a class:list={['playful-project', 'workshop-project', { 'workshop-featured': featured, 'workshop-side-project': index === 1 || index === 2 }]} href={lp(`/projects/${project.id}/`)} data-work-item={project.data.category}>
       <div class:list={['playful-project-art', { 'document-art': !!doc, 'workshop-banner-art': featured }]}>
-        {doc ? <img src={doc.preview} width={doc.width} height={doc.height} alt={`${project.data.title} — ${t('original document cover')}`} loading="lazy" decoding="async" /> : art && (featured ? <Image src={art} alt={t('PiecePerfect original game artwork')} widths={[640, 1000, 1400]} sizes="(max-width: 760px) 90vw, 60vw" format="webp" loading="lazy" /> : <SquarePreview src={art} alt={`${project.data.title} ${t('icon')}`} sizes="(max-width: 640px) 88vw, (max-width: 950px) 42vw, 28vw" />)}
+        {doc ? <img src={doc.preview} width={doc.width} height={doc.height} alt={`${project.data.title}, ${t('original document cover')}`} loading="lazy" decoding="async" /> : art && (featured ? <Image src={art} alt={t('PiecePerfect original game artwork')} widths={[640, 1000, 1400]} sizes="(max-width: 760px) 90vw, 60vw" format="webp" loading="lazy" /> : <SquarePreview src={art} alt={`${project.data.title} ${t('icon')}`} sizes="(max-width: 640px) 88vw, (max-width: 950px) 42vw, 28vw" />)}
       </div>
       <div class="workshop-project-copy">
         <div class="workshop-project-topline"><p class="playful-project-meta">{doc ? `${t('Game design')} · PDF · ${documentLanguage(lang, doc.language)}` : project.data.category === 'games' ? `${t(gameKind(project.data.platforms))} · ${project.data.technologies.join(' · ')}` : project.id === 'copycat-expansion' ? `${t('Mod')} · Minecraft` : `${t('Mod')} · Left 4 Dead 2`}</p><span class="workshop-project-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span></div>
@@ -69,7 +69,7 @@ const homeProjects = [...projects].sort((a, b) => {
       const doc = project.data.document;
       if (!doc) throw new Error(`${project.id} needs its original PDF and preview`);
       return <a class="gdd-card" href={lp(`/projects/${project.id}/`)} data-work-item="game-design">
-        <div class="gdd-cover"><img src={doc.preview} width={doc.width} height={doc.height} alt={`${project.data.title} — ${t('original document cover')}`} loading="lazy" decoding="async" /><span>PDF · {doc.pages} {t('pages')}</span></div>
+        <div class="gdd-cover"><img src={doc.preview} width={doc.width} height={doc.height} alt={`${project.data.title}, ${t('original document cover')}`} loading="lazy" decoding="async" /><span>PDF · {doc.pages} {t('pages')}</span></div>
         <div class="gdd-copy"><p class="gdd-meta">{documentLanguage(lang, doc.language)}{doc.period && ` · ${doc.period}`}</p><div class="work-card-title"><h3>{project.data.title}</h3><Arrow /></div><p>{project.data.summary}</p><span class="gdd-read">{t('Explore the document')} →</span></div>
       </a>;
     })}</div>

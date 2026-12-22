@@ -9,7 +9,7 @@ tags: [indiegame, publishing]
 related_projects: [shapedash]
 ---
 
-The opening ahead is coming closer. You're in the right lane—but are you the right shape?
+The opening ahead is coming closer. You're in the right lane, but are you the right shape?
 
 **ShapeDash** brings those two decisions together in a colourful 3D arcade runner. Move between lanes, change form and line yourself up with the obstacle ahead. Finding the route matters, but so does being able to fit through it.
 

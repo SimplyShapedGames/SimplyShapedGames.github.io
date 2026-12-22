@@ -9,7 +9,7 @@ tags: [indiegame, publishing]
 related_projects: [slide]
 ---
 
-A shape, a maze and an exit. **Slide – Simple Yet Fun** is the first game I've released as SimplyShapedGames, and it starts with that small set of ingredients.
+A shape, a maze and an exit. **Slide - Simple Yet Fun** is the first game I've released as SimplyShapedGames, and it starts with that small set of ingredients.
 
 You swipe to move through the maze, working out which route will get you to the finish. The uncluttered geometric style puts the walls, the openings and your next move in focus.
 

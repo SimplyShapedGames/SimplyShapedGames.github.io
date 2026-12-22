@@ -16,4 +16,4 @@ This is an audio-focused change. The idea is to make an encounter you already kn
 
 You can find the mod, installation information and release notes on its [Steam Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3559560048).
 
-Thanks for listening—and watch where you step.
+Thanks for listening, and watch where you step.

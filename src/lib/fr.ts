@@ -5,7 +5,7 @@ export const fr: Record<string, string> = {
   'Worlds to change.': 'Des mondes à transformer.',
   'Game Design Documents.': 'Documents de game design.',
   'Creations': 'Créations',
-  '01 — Selected creations': '01 — Créations choisies',
+  '01 · Selected creations': '01 · Créations choisies',
   'A few worlds I’ve helped shape.': 'Quelques mondes que j’ai aidé à façonner.',
   'Small games. New possibilities. Worlds still on paper. Explore the work, and the thinking behind it.': 'De petits jeux. De nouvelles possibilités. Des mondes encore sur le papier. Explorez le travail, et la réflexion qui le sous-tend.',
   'From an idea to a playable system: explore original concepts, worlds, gameplay and level design by Storm Eckhart. These are design documents, not released games.': 'De l’idée au système jouable : explorez des concepts originaux, des mondes, du gameplay et du level design signés Storm Eckhart. Ce sont des documents de conception, pas des jeux publiés.',
@@ -207,7 +207,7 @@ export const fr: Record<string, string> = {
   'Keep exploring': 'Continuez à explorer',
   'All games & mods': 'Tous les jeux et mods',
   'Have something you want to build?': 'Vous avez quelque chose à construire ?',
-  'A game, a mod or help with an existing project — let\'s discuss the scope.': 'Un jeu, un mod ou de l’aide sur un projet existant : discutons du périmètre.',
+  'A game, a mod or help with an existing project. Let\'s discuss the scope.': 'Un jeu, un mod ou de l’aide sur un projet existant : discutons du périmètre.',
   'Discuss your project': 'Parlons de votre projet',
   // status and category words
   'Released': 'Publié',

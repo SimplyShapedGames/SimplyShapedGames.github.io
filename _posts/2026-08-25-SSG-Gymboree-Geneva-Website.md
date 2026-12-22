@@ -14,6 +14,6 @@ I've been working on **Gymboree Geneva's existing WordPress website**, across it
 
 The aim was straightforward: help families find the right information without getting stuck on a broken route or a mismatched page.
 
-This is maintenance and targeted development within Gymboree's existing brand and website—not a claim to have designed the original site. My contribution here is specific to Geneva.
+This is maintenance and targeted development within Gymboree's existing brand and website, not a claim to have designed the original site. My contribution here is specific to Geneva.
 
 [See the project](/projects/gymboree-geneva/) or visit the [English](https://gymboreeclasses-dach.com/geneva/) and [French](https://gymboreeclasses-dach.com/fr/geneve/) pages.

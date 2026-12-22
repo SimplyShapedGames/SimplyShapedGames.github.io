@@ -13,10 +13,10 @@ order: 6
 gallery:
   - image: gymboreeReopening
     alt: French Gymboree reopening campaign artwork in orange with a children's play photograph
-    caption: Related print work — landscape artwork from the reopening campaign. Not a website screenshot or a current offer.
+    caption: "Related print work: landscape artwork from the reopening campaign. Not a website screenshot or a current offer."
   - image: sticker
     alt: The final panoramic orange Gymboree Geneva window sticker design
-    caption: Related print work — the final Geneva window-sticker adaptation.
+    caption: "Related print work: the final Geneva window-sticker adaptation."
 links:
   - label: Visit the English website
     url: https://gymboreeclasses-dach.com/geneva/
@@ -26,7 +26,7 @@ related: [geneva-window-sticker, gymboree-reopening-flyer]
 ---
 ## Keeping the details in good shape.
 
-Work on Gymboree Geneva's existing WordPress website covers its English and French pages. The contribution is ongoing content care, responsive presentation and targeted technical improvements—not original authorship of the whole site.
+Work on Gymboree Geneva's existing WordPress website covers its English and French pages. The contribution is ongoing content care, responsive presentation and targeted technical improvements, not original authorship of the whole site.
 
 ## Small details that make a site work
 

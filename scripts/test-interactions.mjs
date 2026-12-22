@@ -39,7 +39,7 @@ test('showcase regression catches links, copy and embeds without blocking social
   assert.doesNotThrow(() => assertNoShowcaseMedia([
     '<a href="https://www.youtube.com/channel/UCxrhpSKWBs58F1VbKxD07hg">YouTube</a>',
     ...Object.values(googlePlayLinks), ...Object.values(retainedModLinks),
-    'Thanks for listening—and watch where you step.',
+    'Thanks for listening, and watch where you step.',
   ].join('\n'), 'allowed links'));
 });
 
