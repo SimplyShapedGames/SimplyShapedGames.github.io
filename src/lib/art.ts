@@ -31,7 +31,12 @@ import hallowBedroom from '../assets/projects/gallery/hallow-bedroom.jpg';
 import hallowShopTraps from '../assets/projects/gallery/hallow-shop-traps.jpg';
 import hallowFridge from '../assets/projects/gallery/hallow-fridge.jpg';
 import hallowCoopFour from '../assets/projects/gallery/hallow-coop-four.jpg';
-export const artwork: Record<string, ImageMetadata> = { shapedash, shapedashBanner, pieceperfect, slide, pieceperfectIcon, slideIcon, copycat, witch, witchIcon, oneHitCover, oneHitIcon, sticker, copycatMaterials, copycatSnow, gymboreeReopening, gymboreeReopeningFlyer, gymboreeReopeningFlyerBanner, gymboreeReopeningFlyerSquare, witchPlayback, gymboreeWebsite, ssgWebsite, gymboreeWebsiteSquare, ssgWebsiteSquare, hallowCover, hallowIcon, hallowHunterPorch, hallowHunterWindow, hallowKitchen, hallowBedroom, hallowShopTraps, hallowFridge, hallowCoopFour };
+import hallowShopCounter from '../assets/projects/gallery/hallow-shop-counter.jpg';
+import hallowLivingRoom from '../assets/projects/gallery/hallow-living-room.jpg';
+import hallowBathroom from '../assets/projects/gallery/hallow-bathroom.jpg';
+import hallowParentsBedroom from '../assets/projects/gallery/hallow-parents-bedroom.jpg';
+import hallowHunterNight from '../assets/projects/gallery/hallow-hunter-night.jpg';
+export const artwork: Record<string, ImageMetadata> = { shapedash, shapedashBanner, pieceperfect, slide, pieceperfectIcon, slideIcon, copycat, witch, witchIcon, oneHitCover, oneHitIcon, sticker, copycatMaterials, copycatSnow, gymboreeReopening, gymboreeReopeningFlyer, gymboreeReopeningFlyerBanner, gymboreeReopeningFlyerSquare, witchPlayback, gymboreeWebsite, ssgWebsite, gymboreeWebsiteSquare, ssgWebsiteSquare, hallowCover, hallowIcon, hallowHunterPorch, hallowHunterWindow, hallowKitchen, hallowBedroom, hallowShopTraps, hallowFridge, hallowCoopFour, hallowShopCounter, hallowLivingRoom, hallowBathroom, hallowParentsBedroom, hallowHunterNight };
 
 const legacyArtwork: Record<string, ImageMetadata> = {
   '/assets/img/GameLogo_ShapeDash.png': shapedash,

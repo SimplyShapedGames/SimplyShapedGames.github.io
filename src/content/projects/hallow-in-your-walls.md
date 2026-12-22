@@ -16,31 +16,48 @@ links:
     url: https://simplyshapedgames.itch.io/hallow-in-your-walls
 gallery:
   - image: hallowHunterPorch
-    caption: "At dusk, the hunter stands by the porch."
-    alt: "The house at dusk from the garden, with a lit window and a tall hooded figure standing at the porch."
+    caption: "At dusk, the hunter stands in front of the house."
+    alt: "The house at dusk from the garden, with a lit window and a tall hooded figure standing in front of it."
   - image: hallowHunterWindow
     caption: "Night falls and the hunter breaks in through a window."
-    alt: "A first-person view at night: a hooded figure reaches in through a broken window above a table and chair, lit in red and orange."
+    alt: "A first-person view at night: a hooded figure reaches in through a broken window beside a table and chair, lit in red and orange."
+  - image: hallowHunterNight
+    caption: "Just after midnight, the hunter crosses the living room."
+    alt: "A dark living room lit in red at night, with a tall hooded figure crossing in front of an old television."
+  - image: hallowShopTraps
+    caption: "A $50 voodoo doll as a lure, and beer to slow the hunter down."
+    alt: "A shop shelf with a small voodoo doll outlined in white above a price tag of 50, and a pack of green cans on the shelf below."
+  - image: hallowShopCounter
+    caption: "The shopkeeper behind the counter."
+    alt: "An elderly shopkeeper stands behind a dark wooden counter with a small lamp, stacked sweets and shelves of goods."
+  - image: hallowLivingRoom
+    caption: "The living room by day, and the front door the hunter may come through."
+    alt: "A daylit living room with patterned green wallpaper, an old television, a red cabinet, a rug and the front door."
   - image: hallowKitchen
     caption: "The kitchen by day: a good place to hide."
     alt: "A kitchen in daylight with cherry wallpaper, dark counters and a wooden chair, and a doorway leading to the next room."
   - image: hallowBedroom
-    caption: "The child's bedroom at dusk."
-    alt: "A child's bedroom at dusk with star and moon wallpaper, a teddy bear on a small bed and a ball on the floor."
-  - image: hallowShopTraps
-    caption: "Traps and tricks for sale on the shelf."
-    alt: "A shop shelf under a TRAPS sign with a few items for sale, one with a price tag of 65, and the shopkeeper in the background."
+    caption: "The child's bedroom: two windows to worry about."
+    alt: "A child's bedroom with star and moon wallpaper, two windows, a teddy bear on a small bed and a ball on the floor."
+  - image: hallowParentsBedroom
+    caption: "The parents' bedroom, seen from the bathroom."
+    alt: "A bedroom with pink flowered wallpaper, a bed, a lit bedside lamp and a window, seen through a doorway."
+  - image: hallowBathroom
+    caption: "The bathroom: run the water and the hunter can hear it."
+    alt: "A bathroom with pale blue tiles, a pink washbasin, a bathtub with bottles on its rim and a tiled floor."
   - image: hallowFridge
     caption: "Hold to hide inside the fridge."
-    alt: "A kitchen fridge with its door open and outlined in white, with a prompt to hold to hide inside it."
+    alt: "A closed kitchen fridge outlined in white, with a prompt to hold to hide inside it."
   - image: hallowCoopFour
-    caption: "Four players, split screen, four rooms."
-    alt: "A four-player split screen in a 2x2 grid, each player in a different room of the house."
+    caption: "Four players, one split screen."
+    alt: "A four-player split screen in a 2x2 grid, with players in different parts of the house."
 related: [slide, pieceperfect]
 ---
 ## Hold the house until the third dawn.
 
 Hallow-In your Walls is a first-person horror game about getting a house ready for the night. By day you visit the shop, buy a trap and carry it home, then choose where to set it. When the sun goes down, a hooded hunter comes looking for the children, and you have to hold the house until the third dawn.
+
+Noise matters: a meter follows the sounds you make, and the hunter can only hear you once fully inside the house. Back in the shop, there are comics you can pick up and read.
 
 ## Three ways to play
 
@@ -57,3 +74,5 @@ Made by Storm Eckhart (developer), Merwan Hammarlebiod (artist) and Ewann Roux (
 AI assisted with code; the team directed the game's design and development.
 
 "Instant Camera" by Nick Slough, via Poly Pizza, is licensed CC BY 3.0. "Voodoo Doll" by Sophie, via Sketchfab, is licensed CC BY 4.0, with the texture edited by the team. The cross icon is by AdhieM on Flaticon.
+
+Also licensed CC BY 4.0: "Tap" by Astro-_-; "Bath mixer" by Artkalsin; "Rigged Water Stream" by CivilCookie7892; "Tub - Household Props Challenge - Day 30" by Pixel-bit; "game ready Old floor lamp (lowpoly)" by Sergi Trojanski; "Cigarettes - low poly" by lucamuller2004; "PSX Style Smoking Pack" by wooolvie; "Cigars and Cigarettes" by FrodoUndead; "PSX Lighter" by IIShazlyII; "Lighter PSX" by Bonvikt; "PS1 Style Lightet Fluid" by spatka; "Low-poly Whiskey Bottle" by beasty-pro. The smoking, lighter and bottle models have reduced textures. The water texture from "running faucet" by Steve A Johnson (Flickr) is licensed CC BY 2.0. The shop uses the PSX Market Pack by 3d0o0 (itch.io). Interface icons are from Lucide (ISC licence), with parts from Feather (MIT). The old cartoons and comics used in the game are in the public domain.
