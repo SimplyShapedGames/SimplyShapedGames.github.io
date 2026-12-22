@@ -8,7 +8,7 @@ technologies: [Unity]
 role: "Conception et développement du jeu"
 cover: hallowCover
 icon: hallowIcon
-imageNote: "L'écran-titre, avec la maison la nuit et le chasseur à la fenêtre éclairée."
+imageNote: "Le chasseur regarde par la fenêtre éclairée de la chambre."
 featured: false
 order: 3.5
 links:

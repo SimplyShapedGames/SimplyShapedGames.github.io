@@ -8,7 +8,7 @@ technologies: [Unity]
 role: Game design and development
 cover: hallowCover
 icon: hallowIcon
-imageNote: The title screen, with the house at night and the hunter at the lit window.
+imageNote: The hunter looks in through the lit bedroom window.
 featured: false
 order: 3.5
 links:
