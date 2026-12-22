@@ -3,7 +3,7 @@ title: ShapeDash
 category: games
 status: Released
 summary: A colourful 3D arcade runner. Change lanes, switch shapes and find the right form to pass each obstacle.
-platforms: [Android]
+platforms: [Android, Browser]
 technologies: [Unity]
 role: Game design and development
 cover: shapedashBanner
@@ -14,6 +14,10 @@ order: 1
 links:
   - label: Google Play
     url: https://play.google.com/store/apps/details?id=com.SimplyShapedGames.ShapeDash
+  - label: Play on Y8
+    url: https://y8.com/games/shape_dash
+  - label: Play on Playgama
+    url: https://playgama.com/game/shapedash
 related: [pieceperfect, slide]
 ---
 ## Find your shape. Find your way.
@@ -26,8 +30,8 @@ The run brings two decisions together: where to move and which shape to use. Shi
 
 Colourful 3D artwork carries the same circle-and-square visual language that runs through SimplyShapedGames' other creations.
 
-## Play on Android
+## Play on Android or in your browser
 
 Built in Unity and released for Android, it is the third mobile game from SimplyShapedGames.
 
-The Google Play link above leads to the game's store page. The featured image is promotional artwork, not a gameplay screenshot.
+It also runs in your browser on Y8 and Playgama. The links above lead to the game's pages. The featured image is promotional artwork, not a gameplay screenshot.

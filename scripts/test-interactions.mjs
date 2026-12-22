@@ -8,14 +8,14 @@ import { createHash } from 'node:crypto';
 import './test-favicons.mjs';
 import './test-witch-still.mjs';
 import { publicGameProjects, publicGamePosts, verifyRedirects, verifyPreservedGameSources, preservedGameSourceDigest } from './site-contract.mjs';
-import { assertNoShowcaseMedia, assertGameStoreActions, googlePlayLinks, retainedModLinks } from './game-link-contract.mjs';
+import { assertNoShowcaseMedia, assertGameStoreActions, googlePlayLinks, gameActionLinks, retainedModLinks } from './game-link-contract.mjs';
 
 test('published Games projects and retained journal remove video promotions but preserve their store links', async () => {
   for (const { id, source } of await publicGameProjects()) {
     assertNoShowcaseMedia(source, id);
     if (googlePlayLinks[id]) {
       const actions = [...source.matchAll(/^\s+url: (.+)$/gm)].map(match => match[1].trim());
-      assert.deepEqual(actions, [googlePlayLinks[id]], `${id}: retain only its original Google Play action`);
+      assert.deepEqual(actions, gameActionLinks(id), `${id}: retain Google Play and the published web versions only`);
       assert.match(source, /- label: Google Play\r?\n/);
     }
     if (retainedModLinks[id]) assert(source.includes(retainedModLinks[id]), `${id}: retain its mod-download link`);
@@ -45,10 +45,19 @@ test('showcase regression catches links, copy and embeds without blocking social
 
 test('built game action regression rejects lost stores and extra showcase actions', () => {
   for (const [id, url] of Object.entries(googlePlayLinks)) {
-    const action = `<a class="button-link" href="${url}">Google Play <svg></svg></a>`;
+    const action = gameActionLinks(id).map(href => `<a class="button-link" href="${href}">${href === url ? 'Google Play' : 'Play'} <svg></svg></a>`).join('');
     assert.doesNotThrow(() => assertGameStoreActions(`<div class="project-actions">${action}</div>`, id));
     assert.throws(() => assertGameStoreActions('<div class="project-actions"></div>', id), assert.AssertionError);
     assert.throws(() => assertGameStoreActions(`<div class="project-actions">${action}<a href="https://example.com/video">Watch</a></div>`, id), assert.AssertionError);
+  }
+});
+
+test('a missing web version is rejected and French pages name the browser in French', async () => {
+  for (const id of Object.keys(googlePlayLinks)) {
+    const onlyStore = `<div class="project-actions"><a href="${googlePlayLinks[id]}">Google Play</a></div>`;
+    assert.throws(() => assertGameStoreActions(onlyStore, id), assert.AssertionError);
+    assert.match(await readFile(`src/content/projects/${id}.md`, 'utf8'), /^platforms: \[Android, Browser\]/m);
+    assert.match(await readFile(`src/content/projects-fr/${id}.md`, 'utf8'), /^platforms: \[Android, Navigateur\]/m);
   }
 });
 

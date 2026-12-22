@@ -20,6 +20,7 @@ export const fr: Record<string, string> = {
   'icon': 'icône',
   'Browser game': 'Jeu dans le navigateur',
   'Android game': 'Jeu Android',
+  'Android and browser game': 'Jeu Android et navigateur',
   'Mod': 'Mod',
   'Explore the document': 'Explorer le document',
   'Explore project': 'Explorer le projet',

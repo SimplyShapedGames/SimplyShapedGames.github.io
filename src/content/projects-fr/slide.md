@@ -3,7 +3,7 @@ title: Slide
 category: games
 status: Released
 summary: "Parcourez des labyrinthes géométriques d'un glissement du doigt, trouvez la route vers la sortie et débloquez de nouvelles façons de jouer."
-platforms: [Android]
+platforms: [Android, Navigateur]
 technologies: [Unity]
 role: "Conception et développement du jeu"
 cover: slide
@@ -13,6 +13,10 @@ order: 3
 links:
   - label: Google Play
     url: https://play.google.com/store/apps/details?id=com.SimplyShapedGames.Slide_
+  - label: Jouer sur Y8
+    url: https://y8.com/games/slide_by_simplyshapedgames
+  - label: Jouer sur itch.io
+    url: https://simplyshapedgames.itch.io/slide
 related: [shapedash, pieceperfect]
 ---
 ## Simple et amusant.
@@ -29,4 +33,4 @@ La progression débloque des skins, des traînées, des effets et des formes de 
 
 ## La première sortie de SimplyShapedGames
 
-Conçu avec Unity, Slide est disponible sur Android.
+Conçu avec Unity, Slide est disponible sur Android et se joue aussi dans le navigateur sur Y8 et itch.io.

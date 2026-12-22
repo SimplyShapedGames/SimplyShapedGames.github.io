@@ -1,5 +1,5 @@
 ---
-import { allProjects, isBrowserGame, type Category } from '../lib/catalogue';
+import { allProjects, gameKind, type Category } from '../lib/catalogue';
 import { documentLanguage, langOf, localePath, makeT } from '../lib/i18n';
 import { projectArtwork } from '../lib/art';
 import SquarePreview from './SquarePreview.astro';
@@ -47,7 +47,7 @@ const homeProjects = [...projects].sort((a, b) => {
         {doc ? <img src={doc.preview} width={doc.width} height={doc.height} alt={`${project.data.title} — ${t('original document cover')}`} loading="lazy" decoding="async" /> : art && (featured ? <Image src={art} alt={t('PiecePerfect original game artwork')} widths={[640, 1000, 1400]} sizes="(max-width: 760px) 90vw, 60vw" format="webp" loading="lazy" /> : <SquarePreview src={art} alt={`${project.data.title} ${t('icon')}`} sizes="(max-width: 640px) 88vw, (max-width: 950px) 42vw, 28vw" />)}
       </div>
       <div class="workshop-project-copy">
-        <div class="workshop-project-topline"><p class="playful-project-meta">{doc ? `${t('Game design')} · PDF · ${documentLanguage(lang, doc.language)}` : project.data.category === 'games' ? `${isBrowserGame(project.data.platforms) ? t('Browser game') : t('Android game')} · ${project.data.technologies.join(' · ')}` : project.id === 'copycat-expansion' ? `${t('Mod')} · Minecraft` : `${t('Mod')} · Left 4 Dead 2`}</p><span class="workshop-project-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span></div>
+        <div class="workshop-project-topline"><p class="playful-project-meta">{doc ? `${t('Game design')} · PDF · ${documentLanguage(lang, doc.language)}` : project.data.category === 'games' ? `${t(gameKind(project.data.platforms))} · ${project.data.technologies.join(' · ')}` : project.id === 'copycat-expansion' ? `${t('Mod')} · Minecraft` : `${t('Mod')} · Left 4 Dead 2`}</p><span class="workshop-project-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span></div>
         <h3>{project.data.title}</h3>
         <p class="playful-project-summary">{project.data.summary}</p>
         <span class="playful-project-link">{doc ? t('Explore the document') : t('Explore project')} <Arrow /></span>
@@ -59,7 +59,7 @@ const homeProjects = [...projects].sort((a, b) => {
     if (!art || art.width !== art.height) throw new Error(`${project.id} needs a square catalogue icon`);
     return <a class="work-game" href={lp(`/projects/${project.id}/`)} data-work-item="games">
       <div class="work-game-art"><SquarePreview src={art} alt={`${project.data.title} ${t('icon')}`} sizes="(max-width: 640px) 88vw, (max-width: 900px) 42vw, 28vw" /></div>
-      <div class="work-card-title"><h3>{project.data.title}</h3><Arrow /></div><p class="work-platform">{isBrowserGame(project.data.platforms) ? t('Browser game') : t('Android game')} · {project.data.technologies.join(' · ')}</p><p class="work-summary">{project.data.summary}</p>
+      <div class="work-card-title"><h3>{project.data.title}</h3><Arrow /></div><p class="work-platform">{t(gameKind(project.data.platforms))} · {project.data.technologies.join(' · ')}</p><p class="work-summary">{project.data.summary}</p>
     </a>;
   })}</div>}
   {standalone && documents.length > 0 && <section class="work-documents" data-work-group="game-design" aria-labelledby="gdd-title">

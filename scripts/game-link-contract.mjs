@@ -6,6 +6,14 @@ export const googlePlayLinks = Object.freeze({
   slide: 'https://play.google.com/store/apps/details?id=com.SimplyShapedGames.Slide_',
 });
 
+// Web versions published on game portals (checked live on 22 December 2026).
+export const browserGameLinks = Object.freeze({
+  shapedash: ['https://y8.com/games/shape_dash', 'https://playgama.com/game/shapedash'],
+  pieceperfect: ['https://y8.com/games/pieceperfect', 'https://playgama.com/game/pieceperfect'],
+  slide: ['https://y8.com/games/slide_by_simplyshapedgames', 'https://simplyshapedgames.itch.io/slide'],
+});
+export const gameActionLinks = id => [googlePlayLinks[id], ...browserGameLinks[id]];
+
 export const retainedModLinks = Object.freeze({
   'copycat-expansion': 'https://www.curseforge.com/minecraft/mc-mods/create-copycat-expansion',
   'the-witch-who-laughs': 'https://steamcommunity.com/sharedfiles/filedetails/?id=3559560048',
@@ -21,11 +29,11 @@ export function assertNoShowcaseMedia(content, context) {
 }
 
 export function assertGameStoreActions(html, id) {
-  const expected = googlePlayLinks[id];
-  if (!expected) return;
+  if (!googlePlayLinks[id]) return;
+  const expected = gameActionLinks(id);
   const actions = html.match(/<div\b[^>]*\bclass="project-actions"[^>]*>([\s\S]*?)<\/div>/)?.[1];
   assert(actions, `${id}: the game detail page needs its Google Play action`);
   const hrefs = [...actions.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match => match[1].replaceAll('&amp;', '&'));
-  assert.deepEqual(hrefs, [expected], `${id}: Google Play must be the only game-detail external action`);
+  assert.deepEqual(hrefs, expected, `${id}: game detail actions are Google Play, then the published web versions`);
   assert.match(actions, />\s*Google Play\b/, `${id}: preserve the visible Google Play label`);
 }

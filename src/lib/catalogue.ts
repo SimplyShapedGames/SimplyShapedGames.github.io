@@ -8,8 +8,12 @@ export const categories = [
 export type Category = typeof categories[number]['id'];
 export const categoryLabels = { games: 'Game', mods: 'Mod', 'game-design': 'Game Design Document', websites: 'Website', design: 'Design' };
 export const categoryLabel = (category: keyof typeof categoryLabels, lang: Lang = 'en') => makeT(lang)(categoryLabels[category]);
-// The platform line shown on cards: browser games are not Android games.
-export const isBrowserGame = (platforms: string[]) => platforms.some(platform => /browser|web|navigateur/i.test(platform));
+// The platform line shown on cards: Android, browser, or both.
+export const gameKind = (platforms: string[]) => {
+  const browser = platforms.some(platform => /browser|web|navigateur/i.test(platform));
+  if (!browser) return 'Android game';
+  return platforms.includes('Android') ? 'Android and browser game' : 'Browser game';
+};
 // Explicit public catalogue: the parent portfolio owns website and design work.
 export const gameProjectIds = ['shapedash', 'pieceperfect', 'slide', 'hallow-in-your-walls', 'copycat-expansion', 'the-witch-who-laughs', 'one-hit-survivors'] as const;
 export const gameDesignProjectIds = ['void-voyagers', 'aliens-against-peasants', 'too-cheesy-for-me', 'space-snail-apocalypse', 'dragons-the-three-kingdoms'] as const;

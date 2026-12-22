@@ -3,7 +3,7 @@ title: PiecePerfect
 category: games
 status: Released
 summary: "Disposez des pièces sur une grille, associez leurs couleurs et résolvez chaque plateau avec un robot compagnon qui réagit à votre jeu."
-platforms: [Android]
+platforms: [Android, Navigateur]
 technologies: [Unity]
 role: "Conception et développement du jeu"
 cover: pieceperfect
@@ -13,6 +13,10 @@ order: 2
 links:
   - label: Google Play
     url: https://play.google.com/store/apps/details?id=com.SimplyShapedGames.PiecePerfect
+  - label: Jouer sur Y8
+    url: https://y8.com/games/pieceperfect
+  - label: Jouer sur Playgama
+    url: https://playgama.com/game/pieceperfect
 related: [shapedash, slide]
 ---
 ## Un petit morceau de jeu.
@@ -29,4 +33,4 @@ Votre robot compagnon réagit pendant que vous jouez. Quand un plateau demande u
 
 Conçu avec Unity pour Android, PiecePerfect est le deuxième jeu mobile publié par SimplyShapedGames.
 
-Retrouvez-le sur Google Play grâce au lien ci-dessus.
+Retrouvez-le sur Google Play, ou jouez-y dans votre navigateur sur Y8 et Playgama, grâce aux liens ci-dessus.

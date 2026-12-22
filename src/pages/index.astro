@@ -6,7 +6,7 @@ import PlayroomWorld from '../components/PlayroomWorld.astro';
 import { allProjects } from '../lib/catalogue';
 import { projectArtwork } from '../lib/art';
 import { documentLanguage, langOf, localePath, makeT } from '../lib/i18n';
-import { isBrowserGame } from '../lib/catalogue';
+import { gameKind } from '../lib/catalogue';
 import '../styles/playroom-home.css';
 
 const lang = langOf(Astro.url);
@@ -46,7 +46,7 @@ const services = [
           const art = projectArtwork(project.data, 1);
           return <a href={lp(`/projects/${project.id}/`)} class:list={['playroom-featured-project', `playroom-project-${project.id}`]} data-work-item={project.data.category}>
             <div class="playroom-featured-art">{art && <Image src={art} alt={`${project.data.title} ${t('original artwork')}`} width={art.width} height={art.height} widths={[320, 512].filter(width => width <= art.width && width <= art.height)} sizes="(max-width: 640px) 86vw, 43vw" format="webp" loading="lazy" decoding="async" />}</div>
-            <div class="playroom-featured-caption"><div><h3>{project.data.title}</h3><p>{project.id === 'pieceperfect' ? 'Unity · Android' : t('Minecraft mod')}</p></div><Arrow /></div>
+            <div class="playroom-featured-caption"><div><h3>{project.data.title}</h3><p>{project.id === 'pieceperfect' ? `Unity · ${project.data.platforms.join(' · ')}` : t('Minecraft mod')}</p></div><Arrow /></div>
           </a>;
         })}
       </div>
@@ -64,7 +64,7 @@ const services = [
               <span class:list={['playroom-index-thumbnail', { 'playroom-index-document': !!document }, `playroom-thumb-${project.id}`]} aria-hidden="true">
                 {document ? <img src={document.preview} width={document.width} height={document.height} alt="" loading="lazy" decoding="async" /> : art && <Image src={art} width={art.width} height={art.height} widths={[80, 160].filter(width => width <= art.width && width <= art.height)} sizes="(max-width: 540px) 60px, 76px" format="webp" alt="" loading="lazy" decoding="async" />}
               </span>
-              <span class="playroom-index-label"><strong>{project.data.title}</strong><small>{document ? `${t('Game design document')} · PDF · ${documentLanguage(lang, document.language)}` : project.data.category === 'games' ? (isBrowserGame(project.data.platforms) ? t('Browser game') : t('Android game')) : t('Left 4 Dead 2 sound mod')}</small></span><Arrow />
+              <span class="playroom-index-label"><strong>{project.data.title}</strong><small>{document ? `${t('Game design document')} · PDF · ${documentLanguage(lang, document.language)}` : project.data.category === 'games' ? (t(gameKind(project.data.platforms))) : t('Left 4 Dead 2 sound mod')}</small></span><Arrow />
             </a>;
           })}</div>
           <p class="playroom-index-note">{t('The two selected projects are displayed above. Game design documents are original concepts, not released games.')}</p>
