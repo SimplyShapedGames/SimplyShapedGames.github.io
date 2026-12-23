@@ -6,8 +6,8 @@ const labels = { pieceperfect: 'PiecePerfect', shapedash: 'ShapeDash', 'hallow-i
 const links = Object.fromEntries(Object.keys(labels).map(id => [id, localePath(id === 'game-design' ? '/game-design/' : `/projects/${id}/`, lang)]));
 ---
 <div class="playroom-world" data-world data-labels={JSON.stringify(labels)} data-links={JSON.stringify(links)} aria-hidden="true">
-  <img class="playroom-world-poster playroom-world-day" src="/decor/playroom/world-hero.webp" alt="" width="3200" height="1312" fetchpriority="high" decoding="async" />
-  <img class="playroom-world-poster playroom-world-night" src="/decor/playroom/world-hero-night.webp" alt="" width="3200" height="1312" loading="lazy" decoding="async" />
+  <img class="playroom-world-poster playroom-world-day" src="/decor/playroom/world-hero.webp?v=20261223" alt="" width="3200" height="1312" fetchpriority="high" decoding="async" />
+  <img class="playroom-world-poster playroom-world-night" src="/decor/playroom/world-hero-night.webp?v=20261223" alt="" width="3200" height="1312" loading="lazy" decoding="async" />
   <canvas class="playroom-world-canvas"></canvas>
 </div>
 <div class="world-tip" aria-hidden="true"></div>
