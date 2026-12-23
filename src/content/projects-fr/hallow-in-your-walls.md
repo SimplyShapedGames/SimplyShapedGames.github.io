@@ -15,42 +15,18 @@ links:
   - label: "Jouer sur itch.io"
     url: https://simplyshapedgames.itch.io/hallow-in-your-walls
 gallery:
-  - image: hallowHunterPorch
-    caption: "Au crépuscule, le chasseur se tient devant la maison."
-    alt: "La maison au crépuscule vue du jardin, avec une fenêtre éclairée et une grande silhouette à capuche devant elle."
-  - image: hallowHunterWindow
-    caption: "La nuit tombe et le chasseur entre par une fenêtre brisée."
-    alt: "Vue à la première personne, de nuit : une silhouette à capuche passe par une fenêtre brisée à côté d'une table et d'une chaise, dans une lumière rouge et orange."
-  - image: hallowHunterNight
-    caption: "Juste après minuit, le chasseur traverse le salon."
-    alt: "Un salon sombre baigné de rouge, la nuit, avec une grande silhouette à capuche qui passe devant une vieille télévision."
-  - image: hallowShopTraps
-    caption: "Une poupée vaudou à 50 $ comme appât, et de la bière pour ralentir le chasseur."
-    alt: "Une étagère de la boutique avec une petite poupée vaudou entourée de blanc au-dessus d'une étiquette à 50, et un pack de canettes vertes sur l'étagère du dessous."
-  - image: hallowShopCounter
-    caption: "Le commerçant derrière son comptoir."
-    alt: "Un commerçant âgé derrière un comptoir en bois sombre, avec une petite lampe, des friandises empilées et des rayons garnis."
-  - image: hallowLivingRoom
-    caption: "Le salon de jour, avec la porte d'entrée par laquelle le chasseur peut arriver."
-    alt: "Un salon en plein jour avec un papier peint vert à motifs, une vieille télévision, un meuble rouge, un tapis et la porte d'entrée."
-  - image: hallowKitchen
-    caption: "La cuisine de jour : une bonne cachette."
-    alt: "Une cuisine en plein jour avec un papier peint à cerises, des plans de travail sombres et une chaise en bois, et une porte vers la pièce suivante."
-  - image: hallowBedroom
-    caption: "La chambre de l'enfant : deux fenêtres à surveiller."
-    alt: "Une chambre d'enfant avec un papier peint d'étoiles et de lunes, deux fenêtres, un ours en peluche sur un petit lit et un ballon par terre."
-  - image: hallowParentsBedroom
-    caption: "La chambre des parents, vue depuis la salle de bain."
-    alt: "Une chambre au papier peint rose à fleurs, avec un lit, une lampe de chevet allumée et une fenêtre, vue par l'embrasure d'une porte."
-  - image: hallowBathroom
-    caption: "La salle de bain : si l'eau coule, le chasseur peut l'entendre."
-    alt: "Une salle de bain au carrelage bleu pâle, avec un lavabo rose, une baignoire avec des flacons sur le rebord et un sol carrelé."
-  - image: hallowFridge
-    caption: "Maintenez pour vous cacher dans le frigo."
-    alt: "Un frigo de cuisine fermé, entouré d'un contour blanc, avec l'invite à maintenir pour se cacher dedans."
-  - image: hallowCoopFour
-    caption: "Quatre joueurs sur un écran partagé."
-    alt: "Un écran partagé à quatre joueurs en grille 2x2, avec des joueurs dans différents coins de la maison."
+  - image: hallowKitchenWindow
+    caption: "La nuit, le chasseur attend à la fenêtre de la cuisine."
+    alt: "Une cuisine sombre, de nuit, avec un papier peint à cerises : le chasseur encapuchonné se tient derrière la porte vitrée, à côté d'une citrouille sculptée et allumée."
+  - image: hallowSplitScreen
+    caption: "Écran partagé à deux : le piège photo éblouit le chasseur."
+    alt: "Un écran partagé à deux joueurs, l'un au-dessus de l'autre, montrant le chasseur sonné, des étoiles autour de la tête, dans un salon éclairé par une lampe."
+  - image: hallowDrunkHunter
+    caption: "Le piège à bière laisse le chasseur ivre."
+    alt: "Le chasseur, teinté de vert vif, titube dans un salon sombre derrière un pack de canettes posé au sol."
+  - image: hallowBearTrap
+    caption: "Pris dans le piège à ours."
+    alt: "Le chasseur, un pied dans un piège à ours, dans une pièce baignée de lumière rouge."
 related: [slide, pieceperfect]
 ---
 ## Tenez la maison jusqu'à la troisième aube.

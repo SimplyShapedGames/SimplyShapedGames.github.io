@@ -15,42 +15,18 @@ links:
   - label: Play on itch.io
     url: https://simplyshapedgames.itch.io/hallow-in-your-walls
 gallery:
-  - image: hallowHunterPorch
-    caption: "At dusk, the hunter stands in front of the house."
-    alt: "The house at dusk from the garden, with a lit window and a tall hooded figure standing in front of it."
-  - image: hallowHunterWindow
-    caption: "Night falls and the hunter breaks in through a window."
-    alt: "A first-person view at night: a hooded figure reaches in through a broken window beside a table and chair, lit in red and orange."
-  - image: hallowHunterNight
-    caption: "Just after midnight, the hunter crosses the living room."
-    alt: "A dark living room lit in red at night, with a tall hooded figure crossing in front of an old television."
-  - image: hallowShopTraps
-    caption: "A $50 voodoo doll as a lure, and beer to slow the hunter down."
-    alt: "A shop shelf with a small voodoo doll outlined in white above a price tag of 50, and a pack of green cans on the shelf below."
-  - image: hallowShopCounter
-    caption: "The shopkeeper behind the counter."
-    alt: "An elderly shopkeeper stands behind a dark wooden counter with a small lamp, stacked sweets and shelves of goods."
-  - image: hallowLivingRoom
-    caption: "The living room by day, and the front door the hunter may come through."
-    alt: "A daylit living room with patterned green wallpaper, an old television, a red cabinet, a rug and the front door."
-  - image: hallowKitchen
-    caption: "The kitchen by day: a good place to hide."
-    alt: "A kitchen in daylight with cherry wallpaper, dark counters and a wooden chair, and a doorway leading to the next room."
-  - image: hallowBedroom
-    caption: "The child's bedroom: two windows to worry about."
-    alt: "A child's bedroom with star and moon wallpaper, two windows, a teddy bear on a small bed and a ball on the floor."
-  - image: hallowParentsBedroom
-    caption: "The parents' bedroom, seen from the bathroom."
-    alt: "A bedroom with pink flowered wallpaper, a bed, a lit bedside lamp and a window, seen through a doorway."
-  - image: hallowBathroom
-    caption: "The bathroom: run the water and the hunter can hear it."
-    alt: "A bathroom with pale blue tiles, a pink washbasin, a bathtub with bottles on its rim and a tiled floor."
-  - image: hallowFridge
-    caption: "Hold to hide inside the fridge."
-    alt: "A closed kitchen fridge outlined in white, with a prompt to hold to hide inside it."
-  - image: hallowCoopFour
-    caption: "Four players, one split screen."
-    alt: "A four-player split screen in a 2x2 grid, with players in different parts of the house."
+  - image: hallowKitchenWindow
+    caption: "At night, the hunter waits at the kitchen window."
+    alt: "A dark kitchen at night with cherry wallpaper: the hooded hunter stands outside the glass door, beside a lit carved pumpkin."
+  - image: hallowSplitScreen
+    caption: "Two-player split screen: the camera trap flashes the hunter."
+    alt: "A two-player split screen, stacked top and bottom, showing the hunter dazed with stars around the head in a lamp-lit living room."
+  - image: hallowDrunkHunter
+    caption: "The beer trap leaves the hunter drunk."
+    alt: "The hunter, tinted bright green, staggers in a dark living room behind a pack of cans on the floor."
+  - image: hallowBearTrap
+    caption: "Caught in the bear trap."
+    alt: "The hunter stands with one foot in a bear trap, in a room washed in red light."
 related: [slide, pieceperfect]
 ---
 ## Hold the house until the third dawn.
