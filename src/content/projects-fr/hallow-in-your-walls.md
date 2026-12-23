@@ -17,16 +17,16 @@ links:
 gallery:
   - image: hallowKitchenWindow
     caption: "La nuit, le chasseur attend à la fenêtre de la cuisine."
-    alt: "Une cuisine sombre, de nuit, avec un papier peint à cerises : le chasseur encapuchonné se tient derrière la porte vitrée, à côté d'une citrouille sculptée et allumée."
+    alt: "Une cuisine sombre, de nuit, avec un papier peint à cerises : le chasseur encapuchonné se tient derrière la fenêtre, à côté d'une citrouille sculptée et allumée."
   - image: hallowSplitScreen
     caption: "Écran partagé à deux : le piège photo éblouit le chasseur."
-    alt: "Un écran partagé à deux joueurs, l'un au-dessus de l'autre, montrant le chasseur sonné, des étoiles autour de la tête, dans un salon éclairé par une lampe."
+    alt: "Un écran partagé à deux joueurs, l'un au-dessus de l'autre, montrant le chasseur sonné, des étoiles autour de la tête, dans un salon éclairé par une lampe, avec un enfant dans la vue du bas."
   - image: hallowDrunkHunter
     caption: "Le piège à bière laisse le chasseur ivre."
     alt: "Le chasseur, teinté de vert vif, titube dans un salon sombre derrière un pack de canettes posé au sol."
   - image: hallowBearTrap
     caption: "Pris dans le piège à ours."
-    alt: "Le chasseur, un pied dans un piège à ours, dans une pièce baignée de lumière rouge."
+    alt: "Le chasseur, pris dans un piège à ours, dans une pièce baignée de lumière rouge."
 related: [slide, pieceperfect]
 ---
 ## Tenez la maison jusqu'à la troisième aube.

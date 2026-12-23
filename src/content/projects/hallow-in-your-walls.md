@@ -17,16 +17,16 @@ links:
 gallery:
   - image: hallowKitchenWindow
     caption: "At night, the hunter waits at the kitchen window."
-    alt: "A dark kitchen at night with cherry wallpaper: the hooded hunter stands outside the glass door, beside a lit carved pumpkin."
+    alt: "A dark kitchen at night with cherry wallpaper: the hooded hunter stands outside the window, beside a lit carved pumpkin."
   - image: hallowSplitScreen
     caption: "Two-player split screen: the camera trap flashes the hunter."
-    alt: "A two-player split screen, stacked top and bottom, showing the hunter dazed with stars around the head in a lamp-lit living room."
+    alt: "A two-player split screen, stacked top and bottom, showing the hunter dazed with stars around the head in a lamp-lit living room, with a child in the lower view."
   - image: hallowDrunkHunter
     caption: "The beer trap leaves the hunter drunk."
     alt: "The hunter, tinted bright green, staggers in a dark living room behind a pack of cans on the floor."
   - image: hallowBearTrap
     caption: "Caught in the bear trap."
-    alt: "The hunter stands with one foot in a bear trap, in a room washed in red light."
+    alt: "The hunter stands caught in a bear trap, in a room washed in red light."
 related: [slide, pieceperfect]
 ---
 ## Hold the house until the third dawn.
