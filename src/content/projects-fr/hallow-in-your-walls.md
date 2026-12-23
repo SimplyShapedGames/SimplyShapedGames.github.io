@@ -14,6 +14,8 @@ order: 3.5
 links:
   - label: "Jouer sur itch.io"
     url: https://simplyshapedgames.itch.io/hallow-in-your-walls
+  - label: "Jouer sur Y8"
+    url: https://y8.com/games/hallow-in_your_walls
 gallery:
   - image: hallowKitchenWindow
     caption: "La nuit, le chasseur attend à la fenêtre de la cuisine."
@@ -41,7 +43,7 @@ Jouez en solo, ou partagez un seul écran en coopération locale à deux, trois 
 
 ## Créé pour une jam, maintenant dans votre navigateur
 
-Le jeu a été créé pour la GoedWare Game Jam Halloween Part 3, qui s'est déroulée du 30 octobre au 3 novembre 2026. L'écran partagé et la coopération en ligne sont arrivés après la jam, et le jeu se joue maintenant dans le navigateur sur itch.io, sans rien installer. Il se joue sur un ordinateur de bureau, dans une version récente de Chrome ou d'Edge, au clavier et à la souris ou à la manette. Le jeu en ligne demande une connexion internet, et l'écran partagé à quatre est exigeant : un PC de milieu de gamme ou mieux est conseillé pour ce mode.
+Le jeu a été créé pour la GoedWare Game Jam Halloween Part 3, qui s'est déroulée du 30 octobre au 3 novembre 2026. L'écran partagé et la coopération en ligne sont arrivés après la jam, et le jeu se joue maintenant dans le navigateur sur itch.io et sur Y8, sans rien installer. Il se joue sur un ordinateur de bureau, dans une version récente de Chrome ou d'Edge, au clavier et à la souris ou à la manette. Le jeu en ligne demande une connexion internet, et l'écran partagé à quatre est exigeant : un PC de milieu de gamme ou mieux est conseillé pour ce mode.
 
 ## Crédits
 
