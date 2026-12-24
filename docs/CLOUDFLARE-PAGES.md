@@ -83,3 +83,16 @@ Dashboard Direct Upload accepts a folder or ZIP. Direct Upload cannot later be s
 The established Games contact is `stormeckhart@simplyshapedgames.fr`; its syntax and mailto behavior do not prove inbox operation. Preserve this domain's own mail records, not a copy of SSS's records. SSS's known forwarding uses Squarespace/Mailgun, not Cloudflare Email Routing, and its actual receipt remained unconfirmed in the related task. Do not advertise new aliases or claim mail testing from configuration alone.
 
 These source/build checks do not establish account ownership, actual Cloudflare deployment behavior, browser sign-off or email delivery. No account IDs or API secrets are included. Public-hosting completion requires the checks above on the actual custom domain.
+
+## Later changes to headers and robots.txt (December 2026)
+
+The sections above describe the September 2026 cutover. Since then:
+
+- `public/_headers` also sends `Strict-Transport-Security: max-age=31536000` and a short `Content-Security-Policy` (`base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'`) on every response. The policy has no `script-src` or `style-src`, so the inline scripts and styles keep working.
+- `/_astro/*` is cached for one year as `immutable`, because Astro puts a content hash in every file name there. Navigation routes still revalidate and nested artwork keeps the default caching.
+- Fonts, icons, the web manifest, both RSS feeds, `CNAME` and `.nojekyll` get an explicit `Content-Type`. Check these on a preview deployment after the next upload: `curl -sI` on one `.woff2` file, `/favicon.ico`, `/feed.xml` and `/fr/feed.xml`.
+- `scripts/cloudflare-pages.mjs verify` and its test enforce all of the above.
+
+The live `https://simplyshapedgames.fr/robots.txt` is longer than `public/robots.txt` (about 2.7 KB against 80 bytes). Cloudflare's managed robots.txt setting puts its own block in front of the file from this repository: a `Content-Signal` line and `Disallow: /` rules for AI crawlers such as GPTBot, ClaudeBot, CCBot, Google-Extended, GoogleOther, Baiduspider and PetalBot. This difference is expected. To change those extra rules, use the Cloudflare dashboard, not this repository.
+
+Cloudflare's Email Address Obfuscation also rewrites e-mail links in the live HTML. Every address in the pages is wrapped in `<!--email_off-->` and `<!--/email_off-->` so it stays readable without JavaScript, and `scripts/verify-build.mjs` fails on an address outside such a block. After an upload, check that the live contact page does not contain `/cdn-cgi/l/email-protection`.

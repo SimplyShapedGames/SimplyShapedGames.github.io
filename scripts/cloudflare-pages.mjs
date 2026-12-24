@@ -6,6 +6,9 @@ import { fileURLToPath } from 'node:url';
 
 export const limits = { files: 1000, fileBytes: 25 * 1024 * 1024 };
 export const navigationCacheRules = ['/', '/:page', '/:page/', '/projects/:project', '/projects/:project/', '/*/index.html'];
+// Astro content-hashes every file name under /_astro/, so those files never change at the same address.
+export const immutableCacheRules = ['/_astro/*'];
+export const contentTypeRules = { '/*.woff2': 'font/woff2', '/*.ico': 'image/x-icon', '/*.webmanifest': 'application/manifest+json', '/feed.xml': 'application/xml; charset=utf-8', '/fr/feed.xml': 'application/xml; charset=utf-8', '/CNAME': 'text/plain; charset=utf-8', '/.nojekyll': 'text/plain; charset=utf-8' };
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const digest = data => createHash('sha256').update(data).digest('hex');
 
@@ -81,6 +84,8 @@ export function verifyPagesHosting(files) {
     'Referrer-Policy: strict-origin-when-cross-origin',
     'X-Frame-Options: DENY',
     'Permissions-Policy: camera=(), microphone=(), geolocation=()',
+    'Strict-Transport-Security: max-age=31536000',
+    "Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'",
   ]) assert(globalBlock.includes(header), `Missing Cloudflare security header: ${header}`);
   assert(!/X-Robots-Tag/i.test(globalBlock), 'Custom-domain pages must not inherit global noindex');
   assert(!/Cache-Control/i.test(globalBlock), 'Do not override hashed asset caching globally');
@@ -94,15 +99,21 @@ export function verifyPagesHosting(files) {
   for (const rule of navigationCacheRules) {
     assert(headerBlock(rule).includes('Cache-Control: no-cache, must-revalidate'), `Missing browser revalidation rule for ${rule}`);
   }
-  // These six non-overlapping path patterns follow Cloudflare's documented
-  // placeholder/splat syntax. No broader cache override may catch hashed assets.
+  for (const rule of immutableCacheRules) {
+    assert(headerBlock(rule).includes('Cache-Control: public, max-age=31536000, immutable'), `Missing long-lived cache rule for ${rule}`);
+  }
+  for (const [rule, type] of Object.entries(contentTypeRules)) {
+    assert(headerBlock(rule).includes(`Content-Type: ${type}`), `Missing explicit Content-Type rule for ${rule}`);
+  }
+  // The six navigation patterns do not overlap and follow Cloudflare's documented
+  // placeholder/splat syntax. The only other cache rule covers the hashed files.
   const cacheRuleOwners = headerLines.flatMap((line, index) => {
     if (!/^[ \t]+Cache-Control:/i.test(line)) return [];
     let owner = index - 1;
     while (owner >= 0 && /^[ \t]+/.test(headerLines[owner])) owner--;
     return [headerLines[owner]];
   });
-  assert.deepEqual(cacheRuleOwners, navigationCacheRules, 'Keep cache overrides limited to the intended navigation/root routes');
+  assert.deepEqual(cacheRuleOwners, [...navigationCacheRules, ...immutableCacheRules], 'Keep cache overrides limited to the intended navigation/root routes and the hashed /_astro/ files');
   for (const rule of ['https://:project.pages.dev/*', 'https://:version.:project.pages.dev/*', '/404.html', '/404']) {
     const start = headers.indexOf(`${rule}\n`);
     const block = start >= 0 ? headers.slice(start + rule.length + 1).split(/\n\s*\n/)[0] : '';

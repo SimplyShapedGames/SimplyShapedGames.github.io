@@ -1,13 +1,15 @@
-# Static Cloudflare Pages headers, matching the SSS public artifact.
+# Static Cloudflare Pages headers.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'
 
-# Match SSS's explicit browser revalidation for navigation/root files.
-# Add Astro's trailing-slash and nested project/index.html forms.
-# Fingerprinted /_astro/* and nested artwork keep Pages' default caching.
+# Explicit browser revalidation for navigation/root files, including
+# Astro's trailing-slash and nested project/index.html forms.
+# Nested artwork keeps Pages' default caching.
 /
   Cache-Control: no-cache, must-revalidate
 
@@ -25,6 +27,33 @@
 
 /*/index.html
   Cache-Control: no-cache, must-revalidate
+
+# Astro puts a content hash in every /_astro/ file name, so a changed file
+# always gets a new address and the old one can be cached for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Explicit types for files that were served without a Content-Type header.
+/*.woff2
+  Content-Type: font/woff2
+
+/*.ico
+  Content-Type: image/x-icon
+
+/*.webmanifest
+  Content-Type: application/manifest+json
+
+/feed.xml
+  Content-Type: application/xml; charset=utf-8
+
+/fr/feed.xml
+  Content-Type: application/xml; charset=utf-8
+
+/CNAME
+  Content-Type: text/plain; charset=utf-8
+
+/.nojekyll
+  Content-Type: text/plain; charset=utf-8
 
 # Project-neutral patterns also cover hashed and branch preview addresses.
 # These rules do not match simplyshapedgames.fr; the custom domain stays indexable.

@@ -51,7 +51,7 @@ test('Pages headers cover production previews and branch previews without noinde
   verifyPagesHosting(records({ '_headers': sourceHeaders.replaceAll('\n', '\r\n') }));
 });
 
-test('navigation revalidates while fingerprinted and nested artwork keep default caching', () => {
+test('navigation revalidates, fingerprinted files are cached for a year and nested artwork keeps default caching', () => {
   const rules = ['/', '/:page', '/:page/', '/projects/:project', '/projects/:project/', '/*/index.html'];
   const matches = (rule, path) => new RegExp('^' + rule
     .replace(/[.+?^$()|[\]{}\\]/g, '\\$&')
@@ -71,7 +71,15 @@ test('navigation revalidates while fingerprinted and nested artwork keep default
     assert.throws(() => verifyPagesHosting(records({ '_headers': changed })), /Missing browser revalidation/);
   }
   assert.throws(() => verifyPagesHosting(records({ '_headers': sourceHeaders.replace('/*\n', '/*\n  Cache-Control: no-cache\n') })), /hashed asset caching globally/);
+  assert.throws(() => verifyPagesHosting(records({ '_headers': sourceHeaders + '\n/assets/*\n  Cache-Control: no-cache\n' })), /cache overrides limited/);
   assert.throws(() => verifyPagesHosting(records({ '_headers': sourceHeaders + '\n/_astro/*\n  Cache-Control: no-cache\n' })), /cache overrides limited/);
+  assert.throws(() => verifyPagesHosting(records({ '_headers': sourceHeaders.replace('Cache-Control: public, max-age=31536000, immutable', 'Cache-Control: public, max-age=3600') })), /Missing long-lived cache rule/);
+  assert.throws(() => verifyPagesHosting(records({ '_headers': sourceHeaders.replace('  Content-Type: font/woff2\n', '  Content-Type: application/octet-stream\n') })), /Missing explicit Content-Type rule for \/\*\.woff2/);
+});
+
+test('transport security and the content security policy are sent on every response', () => {
+  assert.throws(() => verifyPagesHosting(records({ '_headers': sourceHeaders.replace('  Strict-Transport-Security: max-age=31536000\n', '') })), /Strict-Transport-Security/);
+  assert.throws(() => verifyPagesHosting(records({ '_headers': sourceHeaders.replace("form-action 'self'", "form-action *") })), /Content-Security-Policy/);
 });
 
 test('case-only journal URLs redirect to the canonical route on every build platform', () => {
