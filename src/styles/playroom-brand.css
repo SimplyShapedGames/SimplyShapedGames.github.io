@@ -26,8 +26,8 @@ body.playroom-shell :is(.site-header .brand.brand-lockup,.site-footer .footer-id
   height:1.345em;
   background:currentColor;
   color:inherit;
-  -webkit-mask:url('/brand/brand-lockup-mark.svg') center/contain no-repeat;
-  mask:url('/brand/brand-lockup-mark.svg') center/contain no-repeat;
+  -webkit-mask:url('/brand/brand-lockup-mark.svg?v=20261223') center/contain no-repeat;
+  mask:url('/brand/brand-lockup-mark.svg?v=20261223') center/contain no-repeat;
 }
 body.playroom-shell :is(.site-header .brand.brand-lockup,.site-footer .footer-identity.brand-lockup) .brand-wordmark{
   display:flex;

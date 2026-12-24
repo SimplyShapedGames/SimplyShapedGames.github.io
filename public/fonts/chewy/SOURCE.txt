@@ -1,3 +1,4 @@
 Chewy-Regular.woff2 is a subset of Chewy Regular (Google Fonts, Apache License 2.0, see LICENSE.txt), converted to WOFF2 with fontTools. This file was changed from the original: unused characters were removed.
 Characters kept: Basic Latin, Latin-1 Supplement, the French letters OE, oe and Y with diaeresis, curly quotes, the ellipsis and the euro sign. Outlines, metrics and kerning of the kept characters are unchanged.
 The complete original file is src/assets/fonts/chewy/Chewy-Regular.ttf. Use it to make a new subset if another character is needed.
+If the subset changes, update the character list of the headings check in scripts/verify-build.mjs, and raise the ?v= date of the font address in src/styles/playroom.css and in the preload link of src/layouts/SiteLayout.astro.
