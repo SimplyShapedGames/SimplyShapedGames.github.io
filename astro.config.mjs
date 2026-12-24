@@ -1,10 +1,19 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { mergePagesRedirects } from './scripts/cloudflare-pages.mjs';
 import { publicGamePosts, verifyRedirects } from './scripts/site-contract.mjs';
 
 // Keep the legacy URLs for advertising verification and shared article images.
+// Only these files of assets/img/ are public: the five images the journal posts
+// link to by their old address, and the old logo address.
+const legacyImages = ['GameLogo_ShapeDash.png', 'GameLogo_Slide.png', 'GamePanel_Slide.png', 'Sprite_GameFeature2.png', 'Sprite_GameLogo2.png', 'SSGLogo.png'];
+async function copyLegacyImages(target) {
+  // Start from an empty folder so an image dropped from the list cannot linger from an earlier run.
+  await rm(new URL('assets/img/', target), { recursive: true, force: true });
+  await mkdir(new URL('assets/img/', target), { recursive: true });
+  for (const file of legacyImages) await cp(new URL(`./assets/img/${file}`, import.meta.url), new URL(`assets/img/${file}`, target));
+}
 function preservePublicFiles() {
   return {
     name: 'ssg-preserve-public-files',
@@ -12,15 +21,13 @@ function preservePublicFiles() {
       'astro:config:setup': async () => {
         // The same legacy asset URLs must also work in the local preview.
         const publicDir = new URL('./public/', import.meta.url);
-        await mkdir(new URL('assets/img/', publicDir), { recursive: true });
-        await cp(new URL('./assets/img/', import.meta.url), new URL('assets/img/', publicDir), { recursive: true });
+        await copyLegacyImages(publicDir);
         for (const file of ['app-ads.txt', 'CNAME']) {
           await cp(new URL(`./${file}`, import.meta.url), new URL(file, publicDir));
         }
       },
       'astro:build:done': async ({ dir }) => {
-        await mkdir(new URL('assets/img/', dir), { recursive: true });
-        await cp(new URL('./assets/img/', import.meta.url), new URL('assets/img/', dir), { recursive: true });
+        await copyLegacyImages(dir);
         for (const file of ['app-ads.txt', 'CNAME']) {
           await cp(new URL(`./${file}`, import.meta.url), new URL(file, dir));
         }

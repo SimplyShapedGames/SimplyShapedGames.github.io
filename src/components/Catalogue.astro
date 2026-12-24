@@ -3,8 +3,6 @@ import { allProjects, categoryLabel, gameKind, type Category } from '../lib/cata
 import { documentLanguage, langOf, localePath, makeT } from '../lib/i18n';
 import { projectArtwork } from '../lib/art';
 import SquarePreview from './SquarePreview.astro';
-import { Image } from 'astro:assets';
-import '../styles/workshop-gallery.css';
 import Arrow from './Arrow.astro';
 interface Props { category?: Category; standalone?: boolean; }
 const { category = 'all', standalone = false } = Astro.props;
@@ -17,16 +15,9 @@ const mods = projects.filter(p => p.data.category === 'mods');
 const documents = projects.filter(p => p.data.category === 'game-design');
 const heading = category === 'games' ? t('Games to play.') : category === 'mods' ? t('Worlds to change.') : category === 'game-design' ? t('Game Design Documents.') : t('Creations');
 const Heading = standalone ? 'h1' : 'h2';
-const featuredIds = ['pieceperfect', 'copycat-expansion', 'void-voyagers'];
-const homeProjects = [...projects].sort((a, b) => {
-  const rank = (id: string) => featuredIds.includes(id) ? featuredIds.indexOf(id) : featuredIds.length;
-  return rank(a.id) - rank(b.id);
-});
 ---
-<section class:list={['work-section', 'service-container', { 'standalone-work': standalone, 'workshop-gallery': !standalone }]} id="games-mods" aria-labelledby="work-title" data-work-catalogue data-active-filter="all">
-  {!standalone && <p class="workshop-gallery-eyebrow">{t('01 · Selected creations')}</p>}
-  <Heading id="work-title">{standalone ? heading : t('A few worlds I’ve helped shape.')}</Heading>
-  {!standalone && <p class="workshop-gallery-intro">{t('Small games. New possibilities. Worlds still on paper. Explore the work, and the thinking behind it.')}</p>}
+<section class:list={['work-section', 'service-container', { 'standalone-work': standalone }]} id="games-mods" aria-labelledby="work-title" data-work-catalogue data-active-filter="all">
+  <Heading id="work-title">{heading}</Heading>
   {category === 'game-design' && <p class="gdd-lead">{t('From an idea to a playable system: explore original concepts, worlds, gameplay and level design by Storm Eckhart. These are design documents, not released games.')}</p>}
   {category === 'all' ? <>
     <div class="work-filters" role="group" aria-label={t('Filter creations')} hidden>
@@ -38,22 +29,6 @@ const homeProjects = [...projects].sort((a, b) => {
     <noscript><nav class="work-filters" aria-label={t('Creation categories')}><a href={lp('/#games-mods')} aria-current="page">{t('All')}</a><a href={lp('/games/')}>{t('Games')}</a><a href={lp('/mods/')}>{t('Mods')}</a><a href={lp('/game-design/')}>{t('Game design')}</a></nav></noscript>
   </> : <nav class="work-filters" aria-label={t('Creation categories')}><a href={lp('/#games-mods')}>{t('All')}</a><a href={lp('/games/')} aria-current={category === 'games' ? 'page' : undefined}>{t('Games')}</a><a href={lp('/mods/')} aria-current={category === 'mods' ? 'page' : undefined}>{t('Mods')}</a><a href={lp('/game-design/')} aria-current={category === 'game-design' ? 'page' : undefined}>{t('Game design')}</a></nav>}
   <p class="visually-hidden" data-work-count role="status" aria-live="polite">{lang === 'fr' ? `${projects.length} projets affichés` : `${projects.length} projects shown`}</p>
-  {!standalone && <div class="playful-creations workshop-project-grid">{homeProjects.map((project, index) => {
-    const doc = project.data.document;
-    const featured = project.id === 'pieceperfect';
-    const art = doc ? undefined : projectArtwork(project.data, featured ? 1750 / 899 : 1);
-    return <a class:list={['playful-project', 'workshop-project', { 'workshop-featured': featured, 'workshop-side-project': index === 1 || index === 2 }]} href={lp(`/projects/${project.id}/`)} data-work-item={project.data.category}>
-      <div class:list={['playful-project-art', { 'document-art': !!doc, 'workshop-banner-art': featured }]}>
-        {doc ? <img src={doc.preview} width={doc.width} height={doc.height} alt={`${project.data.title}, ${t('original document cover')}`} loading="lazy" decoding="async" /> : art && (featured ? <Image src={art} alt={t('PiecePerfect original game artwork')} widths={[640, 1000, 1400]} sizes="(max-width: 760px) 90vw, 60vw" format="webp" loading="lazy" /> : <SquarePreview src={art} alt={`${project.data.title} ${t('icon')}`} sizes="(max-width: 640px) 88vw, (max-width: 950px) 42vw, 28vw" />)}
-      </div>
-      <div class="workshop-project-copy">
-        <div class="workshop-project-topline"><p class="playful-project-meta">{doc ? `${t('Game design')} · PDF · ${documentLanguage(lang, doc.language)}` : project.data.category === 'games' ? `${t(gameKind(project.data.platforms))} · ${project.data.technologies.join(' · ')}` : project.id === 'copycat-expansion' ? `${t('Mod')} · Minecraft` : `${t('Mod')} · Left 4 Dead 2`}</p><span class="workshop-project-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span></div>
-        <h3>{project.data.title}</h3>
-        <p class="playful-project-summary">{project.data.summary}</p>
-        <span class="playful-project-link">{doc ? t('Explore the document') : t('Explore project')} <Arrow /></span>
-      </div>
-    </a>;
-  })}</div>}
   {standalone && games.length > 0 && <div class="work-games" data-work-group="games">{games.map(project => {
     const art = projectArtwork(project.data, 1);
     if (!art || art.width !== art.height) throw new Error(`${project.id} needs a square catalogue icon`);
