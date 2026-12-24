@@ -5,7 +5,8 @@ import { createHash } from 'node:crypto';
 import { publicProjectIds, gameDesignProjectIds, documentHashes } from './site-contract.mjs';
 import { brandIcons, brandIconCopies } from '../src/lib/brand-icons.mjs';
 import { verifyPrivacy } from './verify-privacy.mjs';
-import { mergePagesRedirects } from './cloudflare-pages.mjs';
+import sharp from 'sharp';
+import { aliasedPages, mergePagesRedirects, versionedFolders } from './cloudflare-pages.mjs';
 import { imageMetadata } from './image-metadata.mjs';
 import { gameProjectIds, movedProjectIds, movedPostIds, publicGameProjects, publicGamePosts, homeCatalogueCounts, verifyRedirects, verifyPreservedGameSources } from './site-contract.mjs';
 import { assertNoShowcaseMedia, assertGameStoreActions, retainedModLinks } from './game-link-contract.mjs';
@@ -20,6 +21,7 @@ const walk = async directory => (await Promise.all((await readdir(directory, { w
 const files = await walk(root);
 const htmlFiles = files.filter(file => file.endsWith('.html'));
 const decode = text => text.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+const shareMeta = (html, property) => decode(html.match(new RegExp(`<meta property="${property}" content="([^"]*)"`))?.[1] ?? '');
 const readHtml = async file => { if (!htmlCache.has(file)) htmlCache.set(file, await readFile(file, 'utf8')); return htmlCache.get(file); };
 let checkedLinks = 0;
 // A link may point at an address that Cloudflare redirects (a short link or a moved page) instead of a file.
@@ -69,7 +71,13 @@ const home = await readHtml(resolve(root, 'index.html'));
 assert.deepEqual(homeCatalogueCounts(home), [12, 4, 3, 5], 'Home must preserve the seven games/mods and list all five GDDs');
 assert(home.includes('id="games-mods"') && home.includes('id="services"'), 'Home needs real showcase and services anchors');
 assert(home.includes('href="/contact/"'), 'Project enquiry CTA must lead to the real contact page');
-assert(home.includes('href="https://simplyshaped.fr/"') && home.includes('href="https://simplyshapedsites.fr/"'), 'Games site must link to its parent and sister activity');
+assert(home.includes('href="https://simplyshaped.fr/"') && home.includes('href="https://simplyshapedsites.fr/en"'), 'Games site must link to its parent and sister activity');
+// Each reader is sent to the sister site in the same language: English pages to its English home, French pages to its French one.
+for (const file of htmlFiles) {
+  const french = relative(root, file).replaceAll('\\', '/').startsWith('fr/');
+  const links = [...(await readHtml(file)).matchAll(/href="(https:\/\/simplyshapedsites\.fr[^"]*)"/g)].map(match => match[1]);
+  assert(links.length > 0 && links.every(link => link === (french ? 'https://simplyshapedsites.fr/' : 'https://simplyshapedsites.fr/en')), `${relative(root, file)}: links to SimplyShapedSites must use its ${french ? 'French' : 'English'} address`);
+}
 const redirects = await verifyRedirects();
 assert.equal(await readFile(resolve(root, '_redirects'), 'utf8'), mergePagesRedirects(await readFile('public/_redirects', 'utf8'), await publicGamePosts()), 'Cloudflare output must preserve all original migrations plus the exact retained-game case aliases and short links');
 await verifyPreservedGameSources();
@@ -170,6 +178,15 @@ for (const id of gameDesignProjectIds) {
   assert.equal(createHash('sha256').update(bytes).digest('hex'), documentHashes.get(id), `${id}: PDF differs from the supplied original`);
   assert(bytes.length < 25 * 1024 * 1024, `${id}: PDF exceeds hosting file limit`);
   assert((await stat(resolve(root, `documents/game-design/${id}.webp`))).size < 500000, `${id}: preview should stay lightweight`);
+  // The page is shared with a JPEG copy of its own cover, described as the cover, in both languages.
+  const cover = await sharp(await readFile(resolve(root, `documents/game-design/${id}.webp`))).metadata();
+  const share = await sharp(await readFile(resolve(root, `documents/game-design/${id}-share.jpg`))).metadata();
+  assert(share.format === 'jpeg' && share.width === cover.width && share.height === cover.height, `${id}: the sharing cover must be a JPEG of the same size as the cover`);
+  for (const [page, alt] of [[html, `${shareMeta(html, 'og:title').replace(' · SimplyShapedGames', '')}, original document cover`], [frenchDocument, `Couverture du document ${shareMeta(frenchDocument, 'og:title').replace(' · SimplyShapedGames', '')}`]]) {
+    assert.equal(shareMeta(page, 'og:image'), `${origin}/documents/game-design/${id}-share.jpg`, `${id}: must be shared with its own cover, not the logo`);
+    assert.equal(shareMeta(page, 'og:image:alt'), alt, `${id}: the sharing picture must be described as the document cover`);
+    assert.deepEqual([Number(shareMeta(page, 'og:image:width')), Number(shareMeta(page, 'og:image:height'))], [cover.width, cover.height], `${id}: the sharing picture size must be the real one`);
+  }
 }
 for (const id of movedProjectIds) {
   for (const html of [home, searchHtml]) assert(!html.includes(`href="/projects/${id}/"`), `Non-game project ${id} still appears as local Games content`);
@@ -200,7 +217,15 @@ for (const [page, link, linkedFrom] of [['legal/index.html', 'href="/legal/"', '
   assert((await readHtml(resolve(root, linkedFrom))).includes(link), `${linkedFrom}: the footer must link to the legal notice`);
 }
 for (const name of ['app-ads.txt', 'CNAME']) assert.deepEqual(await readFile(resolve(root, name)), await readFile(name), `${name} changed in output`);
-for (const page of ['aboutme', 'privacypolicy', 'tags']) assert.deepEqual(await readFile(resolve(root, `${page}.html`)), await readFile(resolve(root, `${page}/index.html`)), `${page}.html compatibility alias differs`);
+// One real address per page: the .html addresses of the previous theme are redirects, not second copies.
+// Store listings still point at /privacypolicy.html, so that redirect must never be lost.
+const builtRedirects = (await readFile(resolve(root, '_redirects'), 'utf8')).replaceAll('\r\n', '\n');
+for (const page of aliasedPages) {
+  await stat(resolve(root, `${page}/index.html`));
+  await assert.rejects(stat(resolve(root, `${page}.html`)), { code: 'ENOENT' }, `${page}.html must be a redirect, not a second copy of the page`);
+  assert(builtRedirects.includes(`\n/${page}.html /${page}/ 301\n`), `/${page}.html must redirect to /${page}/`);
+}
+assert(aliasedPages.includes('privacypolicy'), 'The old privacy policy address must keep working');
 const posts = await publicGamePosts();
 const feed = await readFile(resolve(root, 'feed.xml'), 'utf8');
 assertNoShowcaseMedia(feed, 'feed.xml');
@@ -210,17 +235,88 @@ for (const post of posts) {
   for (const slug of new Set([id, id.toLowerCase()])) await stat(resolve(root, slug, 'index.html'));
   assert(feed.includes(`/${id}/`), `${id} missing from RSS`);
   assert(journalHtml.includes(`href="/${id}/"`), `${id} missing from the game journal`);
-  // A square share image must not ask for the wide card, which would crop it.
-  const postHtml = await readHtml(resolve(root, id, 'index.html'));
-  const [shareWidth, shareHeight] = ['width', 'height'].map(side => Number(postHtml.match(new RegExp(`<meta property="og:image:${side}" content="(\\d+)"`))?.[1]));
-  assert(shareWidth > 0 && shareHeight > 0, `${id} share image needs its width and height`);
-  assert(postHtml.includes(`name="twitter:card" content="${shareWidth > shareHeight ? 'summary_large_image' : 'summary'}"`), `${id} sharing card does not fit its image`);
+  // A post is shared with its own artwork as a JPEG of 1200 pixels at most, never the logo and never a heavy original.
+  for (const postHtml of [await readHtml(resolve(root, id, 'index.html')), await readHtml(resolve(root, 'fr', id, 'index.html'))]) {
+    const shared = shareMeta(postHtml, 'og:image');
+    assert(shared.startsWith(`${origin}/_astro/`) && shared.endsWith('.jpg'), `${id} must be shared with its own artwork as a JPEG`);
+    const picture = await sharp(await readFile(resolve(root, '.' + new URL(shared).pathname))).metadata();
+    assert.deepEqual([Number(shareMeta(postHtml, 'og:image:width')), Number(shareMeta(postHtml, 'og:image:height'))], [picture.width, picture.height], `${id} share image needs its real width and height`);
+    assert(picture.width <= 1200 && (await stat(resolve(root, '.' + new URL(shared).pathname))).size < 300 * 1024, `${id} share image must stay light`);
+    assert(/artwork$|^Illustration de l’article /.test(shareMeta(postHtml, 'og:image:alt')), `${id} share image needs the description of the artwork`);
+  }
 }
 assert.equal((searchHtml.match(/class="search-result"/g) || []).length, publicProjectIds.length + posts.length, 'Search must contain exactly the full creations catalogue and retained journal');
 assert((await readHtml(resolve(root,'privacypolicy/index.html'))).includes('request-user-data-deletion'), 'Data deletion section is missing');
 assert((await readFile(resolve(root, 'robots.txt'), 'utf8')).includes('sitemap-index.xml'));
 await stat(resolve(root, 'sitemap-index.xml'));
 await stat(resolve(root, '.nojekyll'));
+// Share pictures: every one is a file of this build, the card fits its proportions (a large card only from 4:3 to 21:9),
+// and a page that falls back to the logo says it is the logo.
+const logoShare = new URL(brandIcons.png512, origin).href;
+for (const file of htmlFiles) {
+  const path = relative(root, file).replaceAll('\\', '/');
+  const html = await readHtml(file);
+  const shared = shareMeta(html, 'og:image');
+  if (!shared || new URL(shared).origin !== origin) { errors.push(`${path}: needs a share picture on this site`); continue; }
+  try { await stat(resolve(root, '.' + decodeURIComponent(new URL(shared).pathname))); } catch { errors.push(`${path}: share picture ${shared} is not in the build`); }
+  const [width, height] = [Number(shareMeta(html, 'og:image:width')), Number(shareMeta(html, 'og:image:height'))];
+  if (!(width > 0 && height > 0)) errors.push(`${path}: share picture needs its width and height`);
+  const wide = width / height >= 1.3 && width / height <= 2.4;
+  if (!html.includes(`name="twitter:card" content="${wide ? 'summary_large_image' : 'summary'}"`)) errors.push(`${path}: sharing card does not fit its picture`);
+  const alt = shareMeta(html, 'og:image:alt');
+  if (alt !== decode(html.match(/<meta name="twitter:image:alt" content="([^"]*)"/)?.[1] ?? '')) errors.push(`${path}: the two share picture descriptions differ`);
+  const logoAlt = path.startsWith('fr/') ? 'Logo de SimplyShapedGames' : 'SimplyShapedGames logo';
+  if ((shared === logoShare) !== (decode(alt) === logoAlt)) errors.push(`${path}: the share picture description must match the picture (the logo is described as the logo, artwork as artwork)`);
+}
+for (const [file, alt] of [['index.html', 'Floating islands in a blue sky, each one showing a game or a mod by SimplyShapedGames'], ['fr/index.html', 'Des îles flottantes dans un ciel bleu, chacune présentant un jeu ou un mod de SimplyShapedGames']]) {
+  const html = await readHtml(resolve(root, file));
+  assert.equal(shareMeta(html, 'og:image').split('?')[0], `${origin}/decor/playroom/world-hero-share.jpg`, `${file}: the home page is shared with a cut of its own hero picture`);
+  assert.equal(shareMeta(html, 'og:image:alt'), alt, `${file}: the home share picture needs its description`);
+  const picture = await sharp(await readFile(resolve(root, 'decor/playroom/world-hero-share.jpg'))).metadata();
+  assert.deepEqual([picture.width, picture.height, Number(shareMeta(html, 'og:image:width')), Number(shareMeta(html, 'og:image:height'))], [1200, 630, 1200, 630], `${file}: the home share picture must be 1200 by 630`);
+}
+// The small document covers of the home list come from the image pipeline, never the 900 pixel originals.
+for (const file of ['index.html', 'fr/index.html']) {
+  const html = await readHtml(resolve(root, file));
+  const thumbnails = [...html.matchAll(/<span class="playroom-index-thumbnail playroom-index-document[^"]*"[^>]*>\s*(<img\b[^>]*>)/g)].map(match => match[1]);
+  assert.equal(thumbnails.length, gameDesignProjectIds.length, `${file}: every document needs its small cover`);
+  for (const image of thumbnails) {
+    assert(/\bsrc="\/_astro\//.test(image) && !image.includes('/documents/game-design/'), `${file}: a document thumbnail must be a small copy, not the full cover`);
+    const widths = [...(image.match(/\bsrcset="([^"]*)"/)?.[1] ?? '').matchAll(/ (\d+)w/g)].map(match => Number(match[1]));
+    assert(widths.length === 3 && Math.max(...widths) <= 360, `${file}: a document thumbnail needs three small sizes`);
+  }
+}
+// Headings use the Chewy font, published as a subset (public/fonts/chewy/SOURCE.txt). A heading must not use a
+// character the subset lacks: that letter would be drawn in another font. (The narrow no-break space of French
+// punctuation is a space, so nothing is drawn for it.)
+const chewyText = /^[\u0020-\u007e\u00a0-\u00ff\u0152\u0153\u0178\u2018\u2019\u201c\u201d\u2026\u20ac\u202f]*$/;
+const entities = text => decode(text).replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16))).replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code))).replace(/&nbsp;/g, '\u00a0').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+for (const file of htmlFiles) {
+  for (const [, , inner] of (await readHtml(file)).matchAll(/<(h[1-4])\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+    const text = entities(inner.replace(/<[^>]+>/g, ''));
+    if (!chewyText.test(text)) errors.push(`${relative(root, file).replaceAll('\\', '/')}: heading "${text.trim()}" uses a character the Chewy subset lacks (${[...text].filter(letter => !chewyText.test(letter)).join(' ')})`);
+  }
+}
+// The heading font is fetched early, at exactly the address the stylesheet uses, so it is downloaded once.
+const chewyAddress = [...await Promise.all(files.filter(file => extname(file) === '.css').map(file => readFile(file, 'utf8'))), home].join('\n').match(/url\(['"]?(\/fonts\/chewy\/Chewy-Regular\.woff2\?v=\d+)['"]?\)/)?.[1];
+assert(chewyAddress, 'The stylesheet must load the Chewy font with a versioned address');
+for (const file of htmlFiles) {
+  const html = await readHtml(file);
+  if (!html.includes(`<link rel="preload" href="${chewyAddress}" as="font" type="font/woff2" crossorigin`)) errors.push(`${relative(root, file).replaceAll('\\', '/')}: the heading font must be preloaded at ${chewyAddress}`);
+  if (/fredoka/i.test(html)) errors.push(`${relative(root, file).replaceAll('\\', '/')}: the removed Fredoka font is still named`);
+  // Addresses in the three long-cached folders always carry a version (the content-addressed icons carry a hash instead).
+  for (const [, address] of html.matchAll(new RegExp(`["'(, ](/(?:${versionedFolders.join('|')})/[^"'\\s)<>]+)`, 'g'))) {
+    if (!address.startsWith('/brand/icons/') && !/\?v=\d+/.test(address)) errors.push(`${relative(root, file).replaceAll('\\', '/')}: ${address} is cached for a year and needs ?v=`);
+  }
+  if (!/<span data-year>\d{4}<\/span>/.test(html)) errors.push(`${relative(root, file).replaceAll('\\', '/')}: the footer year must be written in the page`);
+}
+for (const file of files.filter(file => extname(file) === '.css')) {
+  const css = await readFile(file, 'utf8');
+  if (/fredoka/i.test(css)) errors.push(`${relative(root, file).replaceAll('\\', '/')}: the removed Fredoka font is still named`);
+  for (const [, address] of css.matchAll(new RegExp(`url\\(['"]?(/(?:${versionedFolders.join('|')})/[^'")]+)`, 'g'))) {
+    if (!/\?v=\d+/.test(address)) errors.push(`${relative(root, file).replaceAll('\\', '/')}: ${address} is cached for a year and needs ?v=`);
+  }
+}
 // One 404 page per language. Cloudflare Pages serves the nearest 404.html up the folder tree,
 // so a missing address under /fr/ gets the French page and every other one the English page.
 for (const [file, code, heading, home] of [['404.html', 'en', 'A missing piece', 'href="/"'], ['fr/404.html', 'fr', 'Une pièce manquante', 'href="/fr/"']]) {

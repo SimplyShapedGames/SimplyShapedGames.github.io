@@ -1,6 +1,4 @@
 ---
-import '@fontsource/fredoka/latin-500.css';
-import '@fontsource/fredoka/latin-600.css';
 import '@fontsource/nunito/latin-400.css';
 import '@fontsource/nunito/latin-600.css';
 import '@fontsource/nunito/latin-700.css';
@@ -19,13 +17,16 @@ import Arrow from '../components/Arrow.astro';
 import SupportLink from '../components/SupportLink.astro';
 import { brandIcons } from '../lib/brand-icons.mjs';
 import { shortLinks } from '../lib/short-links.mjs';
-import { artworkAlt, langOf, localePath, makeT } from '../lib/i18n';
+import { langOf, localePath, makeT, sitesUrl } from '../lib/i18n';
+import { sharingCard } from '../lib/sharing';
 interface Props { title?: string; description?: string; active?: string; image?: string; imageAlt?: string; imageWidth?: number; imageHeight?: number; canonicalPath?: string; articleDate?: string; }
 const lang = langOf(Astro.url);
 const t = makeT(lang);
 const lp = (href: string) => localePath(href, lang);
 const { title = t('Game development & mods'), description = t('Games, mods for Minecraft and Left 4 Dead 2, and game design documents by Storm Eckhart.'), active = 'work', image = brandIcons.png512, imageAlt, imageWidth, imageHeight, canonicalPath, articleDate } = Astro.props;
-const shareImageAlt = imageAlt ?? (image === brandIcons.png512 ? t('SimplyShapedGames logo') : artworkAlt(lang, title));
+// A page that passes a share picture also describes it. Every other page is shared with the logo and says so.
+if (Astro.props.image && !imageAlt) throw new Error(`${Astro.url.pathname}: a share picture needs its own description`);
+const shareImageAlt = image === brandIcons.png512 ? t('SimplyShapedGames logo') : imageAlt;
 const shareImageWidth = imageWidth ?? (image === brandIcons.png512 ? 512 : undefined);
 const shareImageHeight = imageHeight ?? (image === brandIcons.png512 ? 512 : undefined);
 const canonical = new URL(canonicalPath || Astro.url.pathname, Astro.site);
@@ -70,6 +71,8 @@ const organizationSchema = {
     <link rel="icon" type="image/svg+xml" sizes="any" href={brandIcons.svg} />
     <link rel="apple-touch-icon" sizes="180x180" href={brandIcons.apple} />
     <link rel="manifest" href={brandIcons.manifest} />
+    <!-- Headings use Chewy on every page: fetching it early avoids a flash of the fallback font. -->
+    <link rel="preload" href="/fonts/chewy/Chewy-Regular.woff2?v=20261223" as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="application/rss+xml" title={t('SimplyShapedGames journal')} href={lang === 'fr' ? '/fr/feed.xml' : '/feed.xml'} />
     <meta property="og:title" content={`${title} · SimplyShapedGames`} />
     <meta property="og:site_name" content="SimplyShapedGames" />
@@ -85,7 +88,7 @@ const organizationSchema = {
     {image && shareImageHeight && <meta property="og:image:height" content={String(shareImageHeight)} />}
     {image && <meta name="twitter:image" content={new URL(image, Astro.site)} />}
     {image && <meta name="twitter:image:alt" content={shareImageAlt} />}
-    <meta name="twitter:card" content={image && shareImageWidth && shareImageHeight && shareImageWidth > shareImageHeight ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:card" content={sharingCard({ width: shareImageWidth, height: shareImageHeight })} />
     {pagePath === '' && <script is:inline type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />}
     <script is:inline>
       (() => {
@@ -120,8 +123,8 @@ const organizationSchema = {
       <a class="footer-identity brand-lockup" href={lp('/')} aria-label={t('SimplyShapedGames home')}><span class="brand-mark" aria-hidden="true"></span><span class="brand-wordmark" aria-hidden="true"><span class="brand-wordmark-prefix"></span><span class="brand-wordmark-suffix"></span></span></a>
       <p class="footer-family">{t('Part of')} <a href="https://simplyshaped.fr/">SimplyShaped</a></p>
       <p class="footer-support"><SupportLink lang={lang} /></p>
-      <nav aria-label={t('Brand family, privacy and legal notice')}><a href="https://simplyshaped.fr/">SimplyShaped</a><a href="https://simplyshapedsites.fr/">SimplyShapedSites</a><a href={lp('/privacypolicy/')}>{t('Privacy')}</a><a href={lp('/legal/')}>{t('Legal notice')}</a></nav>
-      <small class="footer-bottom"><span>© {new Date().getFullYear()} SimplyShapedGames · Storm Eckhart</span><span class="footer-resources"><a href={lp('/journal/')}>{t('Journal')}</a><a href={lp('/search/')}>{t('Search')}</a><a href="https://github.com/SimplyShapedGames">GitHub</a><a href={lang === 'fr' ? '/fr/feed.xml' : '/feed.xml'}>RSS</a><a href="https://www.flaticon.com/uicons">{t('Uicons by Flaticon')}</a><a href="https://www.flaticon.com/free-icon/cottage_520776">{t('House by Freepik')}</a></span></small>
+      <nav aria-label={t('Brand family, privacy and legal notice')}><a href="https://simplyshaped.fr/">SimplyShaped</a><a href={sitesUrl(lang)}>SimplyShapedSites</a><a href={lp('/privacypolicy/')}>{t('Privacy')}</a><a href={lp('/legal/')}>{t('Legal notice')}</a></nav>
+      <small class="footer-bottom"><span>© <span data-year>{new Date().getFullYear()}</span> SimplyShapedGames · Storm Eckhart</span><span class="footer-resources"><a href={lp('/journal/')}>{t('Journal')}</a><a href={lp('/search/')}>{t('Search')}</a><a href="https://github.com/SimplyShapedGames">GitHub</a><a href={lang === 'fr' ? '/fr/feed.xml' : '/feed.xml'}>RSS</a><a href="https://www.flaticon.com/uicons">{t('Uicons by Flaticon')}</a><a href="https://www.flaticon.com/free-icon/cottage_520776">{t('House by Freepik')}</a></span></small>
     </footer>
     <script>
       const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
@@ -151,6 +154,9 @@ const organizationSchema = {
       });
     </script>
     <script>
+      // The page is built once and served for months: the footer year follows the reader's calendar, never behind the build year.
+      const year = document.querySelector<HTMLElement>('[data-year]');
+      if (year) year.textContent = String(Math.max(Number(year.textContent), new Date().getFullYear()));
       const switcher = document.querySelector<HTMLAnchorElement>('.lang-switch');
       switcher?.addEventListener?.('click', () => { try { localStorage.setItem('ssg-language', switcher.dataset.language || 'en'); } catch {} });
       const menu = document.querySelector<HTMLButtonElement>('.menu-toggle');
@@ -161,6 +167,8 @@ const organizationSchema = {
         const closeMenu = () => { menu.setAttribute('aria-expanded', 'false'); nav.classList.remove('is-open'); };
         menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(open)); nav.classList.toggle('is-open', open); });
         nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+        // A click or tap anywhere outside the open menu closes it.
+        document.addEventListener('click', event => { const target = event.target as Node; if (menu.getAttribute('aria-expanded') === 'true' && !menu.contains(target) && !nav.contains(target)) closeMenu(); });
         document.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { closeMenu(); menu.focus(); } });
         matchMedia('(min-width: 761px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
       }

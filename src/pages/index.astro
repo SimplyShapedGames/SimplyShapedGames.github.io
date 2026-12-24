@@ -5,6 +5,8 @@ import Arrow from '../components/Arrow.astro';
 import PlayroomWorld from '../components/PlayroomWorld.astro';
 import { allProjects, categoryLabel } from '../lib/catalogue';
 import { projectArtwork } from '../lib/art';
+import { documentCover } from '../lib/document-covers';
+import { homeSharing } from '../lib/sharing';
 import { artworkAlt, documentLanguage, langOf, localePath, makeT } from '../lib/i18n';
 import { gameKind } from '../lib/catalogue';
 import '../styles/playroom-home.css';
@@ -27,7 +29,7 @@ const services = [
   { title: t('Creative tools & mods'), href: lp('/mods/'), kind: 'wrench', className: 'mods' },
 ];
 ---
-<SiteLayout title={t('Games and mods by Storm Eckhart')} active="home" description={t('Games, mods for Minecraft and Left 4 Dead 2, and game design documents by Storm Eckhart. Browse the projects or get in touch about development and project support.')}>
+<SiteLayout title={t('Games and mods by Storm Eckhart')} active="home" image={homeSharing.src} imageAlt={t('Floating islands in a blue sky, each one showing a game or a mod by SimplyShapedGames')} imageWidth={homeSharing.width} imageHeight={homeSharing.height} description={t('Games, mods for Minecraft and Left 4 Dead 2, and game design documents by Storm Eckhart. Browse the projects or get in touch about development and project support.')}>
   <div class="playroom-home-page">
     <section class="playroom-hero" aria-labelledby="hero-title">
       <PlayroomWorld />
@@ -46,7 +48,7 @@ const services = [
         {featured.map(project => {
           const art = projectArtwork(project.data, 1);
           return <a href={lp(`/projects/${project.id}/`)} class:list={['playroom-featured-project', `playroom-project-${project.id}`]} data-work-item={project.data.category}>
-            <div class="playroom-featured-art">{art && <Image src={art} alt={artworkAlt(lang, project.data.title, true)} width={art.width} height={art.height} widths={[320, 512].filter(width => width <= art.width && width <= art.height)} sizes="(max-width: 640px) 86vw, 43vw" format="webp" loading="lazy" decoding="async" />}</div>
+            <div class="playroom-featured-art">{art && <Image src={art} alt={artworkAlt(lang, project.data.title, true)} width={art.width} height={art.height} widths={[...new Set([320, 512, Math.min(art.width, art.height)])].filter(width => width <= art.width && width <= art.height)} sizes="(max-width: 640px) 86vw, 43vw" format="webp" loading="lazy" decoding="async" />}</div>
             <div class="playroom-featured-caption"><div><h3>{project.data.title}</h3><p>{project.data.kind ?? [...project.data.technologies, ...project.data.platforms].join(' · ')}</p></div><Arrow /></div>
           </a>;
         })}
@@ -61,9 +63,13 @@ const services = [
           <div class="playroom-project-list">{remaining.map(project => {
             const document = project.data.document;
             const art = document ? undefined : projectArtwork(project.data, 1);
+            // A document cover fills the 76 pixel square (60 on phones): an upright page by its width, a wide one by its height.
+            const cover = document ? documentCover(document.preview) : undefined;
+            const coverWidth = cover ? Math.max(1, cover.width / cover.height) : 1;
+            const coverSizes = coverWidth > 1 ? [120, 240, 360] : [80, 160, 240];
             return <a href={lp(`/projects/${project.id}/`)} data-work-item={project.data.category} class="playroom-project-link">
               <span class:list={['playroom-index-thumbnail', { 'playroom-index-document': !!document }, `playroom-thumb-${project.id}`]} aria-hidden="true">
-                {document ? <img src={document.preview} width={document.width} height={document.height} alt="" loading="lazy" decoding="async" /> : art && <Image src={art} width={art.width} height={art.height} widths={[80, 160].filter(width => width <= art.width && width <= art.height)} sizes="(max-width: 540px) 60px, 76px" format="webp" alt="" loading="lazy" decoding="async" />}
+                {cover ? <Image src={cover} width={coverSizes[2]} height={Math.round(coverSizes[2] * cover.height / cover.width)} widths={coverSizes} sizes={`(max-width: 540px) ${Math.ceil(60 * coverWidth)}px, ${Math.ceil(76 * coverWidth)}px`} format="webp" alt="" loading="lazy" decoding="async" /> : art && <Image src={art} width={art.width} height={art.height} widths={[80, 160].filter(width => width <= art.width && width <= art.height)} sizes="(max-width: 540px) 60px, 76px" format="webp" alt="" loading="lazy" decoding="async" />}
               </span>
               <span class="playroom-index-label"><strong>{project.data.title}</strong><small>{document ? `${t('Game design document')} · PDF · ${documentLanguage(lang, document.language)}` : project.data.category === 'games' ? (t(gameKind(project.data.platforms))) : (project.data.kind ?? categoryLabel(project.data.category, lang))}</small></span><Arrow />
             </a>;

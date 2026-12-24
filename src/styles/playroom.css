@@ -1,4 +1,4 @@
-@font-face { font-family: 'Chewy'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/chewy/Chewy-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Chewy'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/chewy/Chewy-Regular.woff2?v=20261223') format('woff2'); }
 /* The Playroom: shared paper, ink and brush-type foundation.
    Original project media and the geometric SimplyShapedGames mark are retained. */
 @font-face {
@@ -6,7 +6,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/brush/CaveatBrush-Regular.woff2') format('woff2');
+  src: url('/fonts/brush/CaveatBrush-Regular.woff2?v=20261224') format('woff2');
 }
 :root {
   --paper: #fff5df;
@@ -26,7 +26,7 @@
   --coral: #df3b20;
   --yellow: #ffd43d;
   --header: #fff5df;
-  --display: 'Chewy', 'Fredoka', sans-serif;
+  --display: 'Chewy', sans-serif;
   --playroom-display: var(--display);
   --body: 'Nunito', sans-serif;
 }
@@ -58,7 +58,7 @@ body.playroom-shell {
   --home-link: var(--link-ink);
   color: var(--ink);
   background-color: var(--paper);
-  background-image: url("/decor/playroom/paper.svg");
+  background-image: url("/decor/playroom/paper.svg?v=20261223");
   font-family: var(--body);
 }
 :root[data-theme=dark] body.playroom-shell {
@@ -106,6 +106,8 @@ body.playroom-shell .main-nav a:is([aria-current],.is-section)::after { content:
 body.playroom-shell .theme-toggle { width: 44px; height: 44px; border-color: transparent; border-radius: 50%; color: var(--ink); background: transparent; }
 body.playroom-shell .theme-toggle:is(:hover,:focus-visible) { color: var(--link-ink); border-color: var(--line); background: var(--surface); }
 body.playroom-shell .menu-toggle { border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); min-height: 44px; padding: 8px 12px; font-size: 15px; }
+/* The open menu button is filled, so its state shows at a glance. */
+body.playroom-shell .menu-toggle[aria-expanded=true] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 /* Shared controls: yellow for actions, red ink for links, no inherited blue underlays. */
 body.playroom-shell :is(.service-button,.button-link):not(.secondary) {
@@ -153,7 +155,6 @@ body.playroom-shell .search-input-wrap input { border-color: var(--field-line); 
 body.playroom-shell .project-figure > img { border-color: var(--line); border-radius: 8px; }
 body.playroom-shell .figure-copycat-expansion > img { background: var(--surface); }
 body.playroom-shell .prose blockquote { border-color: var(--coral); }
-body.playroom-shell .typographic-cover { background: var(--yellow); color: #102740; }
 body.playroom-shell .work-filters :is(button,a) { color: var(--ink); background: var(--surface); }
 body.playroom-shell .work-filters :is(button[aria-pressed=true],a[aria-current]) { color: #102740; background: var(--yellow); }
 body.playroom-shell .work-filters :is(button[aria-pressed=true],a[aria-current])::after { background: var(--coral); }
@@ -172,7 +173,7 @@ body.playroom-shell .site-footer {
   background: transparent;
 }
 body.playroom-shell .footer-identity { display: inline-flex; align-items: center; gap: 8px; width: fit-content; font: 700 20px/1.2 var(--display); color: var(--ink); text-decoration: none; }
-body.playroom-shell .footer-brand-mark { display: block; width: 28px; height: 28px; flex: none; background: var(--ink); -webkit-mask: url('/brand/brand-lockup-mark.svg') center/contain no-repeat; mask: url('/brand/brand-lockup-mark.svg') center/contain no-repeat; }
+body.playroom-shell .footer-brand-mark { display: block; width: 28px; height: 28px; flex: none; background: var(--ink); -webkit-mask: url('/brand/brand-lockup-mark.svg?v=20261223') center/contain no-repeat; mask: url('/brand/brand-lockup-mark.svg?v=20261223') center/contain no-repeat; }
 body.playroom-shell .footer-family { grid-column: 1; font-size: 12px; }
 body.playroom-shell .footer-support { grid-column: 1; grid-row: 3; }
 body.playroom-shell .site-footer > nav { grid-column: 2; grid-row: 1/3; justify-content: end; flex-wrap: wrap; gap: 20px; font-size: 13px; }

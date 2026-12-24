@@ -1,9 +1,10 @@
 ---
 // Still render of the shared world of creations, one picture per theme.
-// The picture always covers the hero, so its drawn width follows the hero height (about 800px wide
-// on phones and 1600px on laptops), not only the window width. The sizes values say so.
+// The picture always covers the hero, so on phones it is drawn wider than the window (its width follows
+// the hero height). The sizes values say so with a floor of 500px: a phone then takes the 1600px copy
+// at most, never the 3200px original, and a laptop takes the copy that matches its window.
 ---
 <div class="playroom-world" aria-hidden="true">
-  <img class="playroom-world-poster playroom-world-day" src="/decor/playroom/world-hero.webp?v=20261223" srcset="/decor/playroom/world-hero-800.webp 800w, /decor/playroom/world-hero-1600.webp 1600w, /decor/playroom/world-hero.webp?v=20261223 3200w" sizes="(max-width: 760px) 800px, (max-width: 1600px) 1600px, 100vw" alt="" width="3200" height="1312" fetchpriority="high" decoding="async" />
-  <img class="playroom-world-poster playroom-world-night" src="/decor/playroom/world-hero-night.webp?v=20261223" srcset="/decor/playroom/world-hero-night-800.webp 800w, /decor/playroom/world-hero-night-1600.webp 1600w, /decor/playroom/world-hero-night.webp?v=20261223 3200w" sizes="(max-width: 760px) 800px, (max-width: 1600px) 1600px, 100vw" alt="" width="3200" height="1312" loading="lazy" decoding="async" />
+  <img class="playroom-world-poster playroom-world-day" src="/decor/playroom/world-hero.webp?v=20261223" srcset="/decor/playroom/world-hero-800.webp?v=20261223 800w, /decor/playroom/world-hero-1600.webp?v=20261223 1600w, /decor/playroom/world-hero.webp?v=20261223 3200w" sizes="(max-width: 760px) max(100vw, 500px), 100vw" alt="" width="3200" height="1312" fetchpriority="high" decoding="async" />
+  <img class="playroom-world-poster playroom-world-night" src="/decor/playroom/world-hero-night.webp?v=20261223" srcset="/decor/playroom/world-hero-night-800.webp?v=20261223 800w, /decor/playroom/world-hero-night-1600.webp?v=20261223 1600w, /decor/playroom/world-hero-night.webp?v=20261223 3200w" sizes="(max-width: 760px) max(100vw, 500px), 100vw" alt="" width="3200" height="1312" loading="lazy" decoding="async" />
 </div>

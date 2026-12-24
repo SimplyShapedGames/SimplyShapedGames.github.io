@@ -31,9 +31,6 @@ const legacyArtwork: Record<string, ImageMetadata> = {
   '/assets/img/GamePanel_Slide.png': slide,
 };
 
-// Size of a post's share image, so the page can say whether it is wide or square.
-export const legacyArtworkSize = (path?: string) => path ? legacyArtwork[path] : undefined;
-
 // Prefer the real asset closest to the slot's proportions; never distort it.
 export function closestArtwork(candidates: (ImageMetadata | undefined)[], ratio: number) {
   return candidates.filter((image): image is ImageMetadata => !!image)

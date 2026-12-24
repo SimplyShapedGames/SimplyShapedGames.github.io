@@ -16,7 +16,8 @@ test('approved Playroom home uses native plain copy and preserves original proje
   assert.match(home, /<PlayroomWorld \/>/, 'The hero shows the shared world of creations');
   const world = await readFile(new URL('../src/components/PlayroomWorld.astro', import.meta.url), 'utf8');
   assert.match(world, /<img[^>]+class="playroom-world-poster[^"]*"[^>]+src="\/decor\/playroom\/world-hero\.webp\?v=20261223"[^>]+alt=""[^>]+fetchpriority="high"/);
-  for (const scene of ['world-hero', 'world-hero-night']) assert(world.includes(`srcset="/decor/playroom/${scene}-800.webp 800w, /decor/playroom/${scene}-1600.webp 1600w, /decor/playroom/${scene}.webp?v=20261223 3200w"`), `${scene} offers smaller copies to small screens`);
+  for (const scene of ['world-hero', 'world-hero-night']) assert(world.includes(`srcset="/decor/playroom/${scene}-800.webp?v=20261223 800w, /decor/playroom/${scene}-1600.webp?v=20261223 1600w, /decor/playroom/${scene}.webp?v=20261223 3200w" sizes="(max-width: 760px) max(100vw, 500px), 100vw"`), `${scene} offers smaller copies to small screens and lets the screen width choose`);
+  for (const [scene, width] of [['world-hero-800', 800], ['world-hero-1600', 1600], ['world-hero-night-800', 800], ['world-hero-night-1600', 1600]]) assert.equal((await sharp(await readFile(new URL(`../public/decor/playroom/${scene}.webp`, import.meta.url))).metadata()).width, width);
   assert.match(home, /<Image src=\{art\}/, 'Project artwork remains separate from the decorative workshop illustration');
   assert(home.includes('const featuredIds = [\'pieceperfect\', \'copycat-expansion\']'));
   assert(home.includes('const art = projectArtwork(project.data, 1)'));
@@ -60,25 +61,6 @@ test('About reuses the exact approved Sites portrait with responsive native prop
     assert(portrait.includes(`/portraits/storm-eckhart-smiling-2026-${size}.webp ${size}w`));
   }
 });
-test('legacy Games interaction foundation retains its original blue pair', () => {
-  assert.match(css, /--primary: #3c82f6;/);
-  assert.match(css, /--companion: #3068c5;/);
-  assert.match(css, /--underlay: var\(--companion\)/);
-  assert.doesNotMatch(css, /#ff615b|#ff7772|#cc4e4a/i);
-});
-
-test('small action text and link states retain AA contrast without changing the brand blue', () => {
-  const luminance = hex => hex.replace('#', '').match(/../g).map(channel => parseInt(channel, 16) / 255).map(channel => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4).reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
-  const contrast = (a, b) => (Math.max(luminance(a), luminance(b)) + 0.05) / (Math.min(luminance(a), luminance(b)) + 0.05);
-  assert.match(css, /--on-action: #111;/);
-  assert.match(css, /:root\[data-theme=dark\]\s*\{[\s\S]*?--action: var\(--companion\);\s*--on-action: #fff;\s*--underlay: #244e94;/, 'All night filled actions use white on the accessible secondary blue');
-  assert.match(css, /--link-ink: var\(--companion\);/);
-  assert.match(css, /--link-ink: #80b0ff;/);
-  for (const [foreground, background] of [['#111111', '#3c82f6'], ['#ffffff', '#3068c5'], ['#3068c5', '#ffffff'], ['#80b0ff', '#202020'], ['#80b0ff', '#292929']]) assert(contrast(foreground, background) >= 4.5, `${foreground} on ${background}`);
-  assert.match(css, /:is\(\.service-button, \.button-link:not\(\.secondary\), \.main-nav \.nav-contact\):is\(:hover, :focus-visible\)\s*\{\s*background: var\(--action\);\s*color: var\(--on-action\);/, 'Hover and keyboard focus retain the theme-specific fill and white night ink');
-  assert.match(css, /width: 44px; height: 44px/);
-});
-
 test('active Playroom paper, links and filled actions retain AA text contrast in both themes', async () => {
   const playroom = await source('src/styles/playroom.css');
   const layout = await source('src/layouts/SiteLayout.astro');

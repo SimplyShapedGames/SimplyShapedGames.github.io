@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 import ts from 'typescript';
 import sharp from 'sharp';
@@ -8,8 +8,11 @@ import { createHash } from 'node:crypto';
 import './test-favicons.mjs';
 import './test-witch-still.mjs';
 import './test-french-typography.mjs';
+import './test-site-rules.mjs';
 import { publicGameProjects, publicGamePosts, verifyRedirects, verifyPreservedGameSources, preservedGameSourceDigest } from './site-contract.mjs';
 import { assertNoShowcaseMedia, assertGameStoreActions, googlePlayLinks, gameActionLinks, retainedModLinks, storeLabels } from './game-link-contract.mjs';
+import { homeShare, renderHomeShare, renderWordmark, wordmarkHeight, wordmarks } from './build-brand-files.mjs';
+import { imageMetadata } from './image-metadata.mjs';
 
 test('published Games projects and retained journal remove video promotions but preserve their store links', async () => {
   for (const { id, source } of await publicGameProjects()) {
@@ -109,12 +112,13 @@ const searchScript = ts.transpileModule(searchSource.match(/<script>([\s\S]*?)<\
 test('Games uses the exact family prefix and badge with a clean matching suffix mask', async () => {
   assert(layout.includes('class="brand brand-lockup"'));
   for(const name of ['brand-mark','brand-wordmark-prefix','brand-wordmark-suffix']) assert(layout.includes(`class="${name}"`));
-  const prefixFile=await readFile('public/brand/simplyshaped-wordmark.png');
+  // The original lettering is kept in src/assets/brand/; the site publishes reduced copies of it (next test).
+  const prefixFile=await readFile('src/assets/brand/simplyshaped-wordmark.png');
   assert.equal(createHash('sha256').update(prefixFile).digest('hex'),'63abae33c0b7310114cf201c1a5dac0c04a594aa8166d05a5f01d51c80ad33e3');
   const prefix=await sharp(prefixFile).ensureAlpha().raw().toBuffer();
-  const combined=await sharp('public/brand/simplyshapedgames-wordmark.png').extract({left:0,top:0,width:1278,height:263}).ensureAlpha().raw().toBuffer();
+  const combined=await sharp('src/assets/brand/simplyshapedgames-wordmark.png').extract({left:0,top:0,width:1278,height:263}).ensureAlpha().raw().toBuffer();
   assert(prefix.equals(combined),'No generated or replacement font may change the common SimplyShaped letters');
-  const suffix=await sharp('public/brand/games-wordmark-suffix.png').ensureAlpha().raw().toBuffer({resolveWithObject:true});
+  const suffix=await sharp('src/assets/brand/games-wordmark-suffix.png').ensureAlpha().raw().toBuffer({resolveWithObject:true});
   assert.equal(suffix.info.width,545);assert.equal(suffix.info.height,263);
   let antialias=0;
   for(let y=0;y<263;y++) for(let x=0;x<545;x++) {
@@ -135,11 +139,57 @@ test('Games uses the exact family prefix and badge with a clean matching suffix 
 });
 test('Games brand masks and standalone logo preserve the approved family geometry', async () => {
   const mark=await readFile('public/brand/brand-lockup-mark.svg');
-  assert(mark.equals(await readFile('public/brand/simplyshapedgames-mark.svg')));
+  assert(mark.equals(await readFile('src/assets/brand/simplyshapedgames-mark.svg')));
   assert(mark.toString().includes('fill="#3C82F6" mask="url(#shape-cutouts)"'));
-  const combined=await sharp('public/brand/simplyshapedgames-wordmark.png').extractChannel(3).raw().toBuffer();
-  const full=await sharp('public/brand/simplyshapedgames-logo.png').extract({left:450,top:72,width:1823,height:263}).extractChannel(3).raw().toBuffer();
+  const combined=await sharp('src/assets/brand/simplyshapedgames-wordmark.png').extractChannel(3).raw().toBuffer();
+  const full=await sharp('src/assets/brand/simplyshapedgames-logo.png').extract({left:450,top:72,width:1823,height:263}).extractChannel(3).raw().toBuffer();
   assert(combined.equals(full),'Standalone logo must preserve the approved wordmark alpha');
+});
+test('the published name is the original lettering scaled down, and only files a page uses are published', async () => {
+  // Largest display: 27.52 CSS pixels high (1.72rem). Three times that, for 3x phone screens, is 84 pixels.
+  assert.equal(wordmarkHeight, 84);
+  assert.deepEqual(wordmarks.map(wordmark => wordmark.width), [408, 174]);
+  let total = 0;
+  for (const wordmark of wordmarks) {
+    const original = await sharp(wordmark.source).metadata();
+    assert(wordmark.width <= original.width && wordmarkHeight <= original.height, 'Never larger than the original');
+    assert(Math.abs(wordmark.width / wordmarkHeight - original.width / original.height) < 0.01, 'Same proportions as the original');
+    const published = await sharp(wordmark.published).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    assert.deepEqual([published.info.width, published.info.height], [wordmark.width, wordmarkHeight]);
+    const expected = await renderWordmark(wordmark).ensureAlpha().raw().toBuffer();
+    let difference = 0;
+    for (let index = 3; index < expected.length; index += 4) difference = Math.max(difference, Math.abs(expected[index] - published.data[index]));
+    assert(difference <= 2, `${wordmark.published} must be the original artwork scaled down, not a redrawn one (largest alpha difference ${difference})`);
+    const bytes = await readFile(wordmark.published);
+    assert.deepEqual(imageMetadata(bytes), []);
+    total += bytes.length;
+  }
+  assert(total < 25_000, `Keep the two published name files small (${total} bytes)`);
+  // The mask proportions in the stylesheet are those of the originals.
+  const brandCss = await readFile('src/styles/brand-lockup.css', 'utf8');
+  assert(brandCss.includes('.brand-wordmark-prefix{width:4.8578947368em;') && brandCss.includes('.brand-wordmark-suffix{width:2.0716374269em;'));
+  for (const name of ['simplyshaped-wordmark.png', 'games-wordmark-suffix.png']) assert(brandCss.includes(`mask:url('/brand/${name}?v=20261224')`), `${name}: a changed file needs a new address`);
+  // Originals and the standalone logo stay in the source folder: nothing unused is published.
+  assert.deepEqual((await readdir('public/brand')).sort(), ['brand-lockup-mark.svg', 'games-wordmark-suffix.png', 'icons', 'simplyshaped-wordmark.png']);
+});
+test('the home page is shared with a cut of its own hero picture', async () => {
+  const hero = await sharp(await readFile(homeShare.source)).metadata();
+  const { left, top, width, height } = homeShare.crop;
+  assert(left >= 0 && top >= 0 && left + width <= hero.width && top + height <= hero.height, 'The cut lies inside the hero picture');
+  assert(Math.abs(width / height - 1200 / 630) < 0.002 && width >= 1200, 'A 1200 by 630 card, cut and scaled down without distortion');
+  const published = await sharp(await readFile(homeShare.published));
+  assert.deepEqual([(await published.metadata()).format, (await published.metadata()).width, (await published.metadata()).height], ['jpeg', 1200, 630]);
+  const expected = await (await renderHomeShare()).removeAlpha().raw().toBuffer();
+  const actual = await published.removeAlpha().raw().toBuffer();
+  let difference = 0;
+  for (let index = 0; index < expected.length; index++) difference += Math.abs(expected[index] - actual[index]);
+  assert(difference / expected.length < 4, `The published picture must be that cut of the hero, only compressed (mean difference ${(difference / expected.length).toFixed(2)})`);
+  assert((await readFile(homeShare.published)).length < 150_000);
+  assert.deepEqual(imageMetadata(await readFile(homeShare.published)), []);
+  const sharing = await readFile('src/lib/sharing.ts', 'utf8');
+  assert(sharing.includes("export const homeSharing = { src: '/decor/playroom/world-hero-share.jpg?v=20261224', width: 1200, height: 630 };"));
+  const home = await readFile('src/pages/index.astro', 'utf8');
+  assert(home.includes("image={homeSharing.src} imageAlt={t('Floating islands in a blue sky, each one showing a game or a mod by SimplyShapedGames')} imageWidth={homeSharing.width} imageHeight={homeSharing.height}"));
 });
 function element() {
   return { hidden: true, content:'', textContent:'', value:'', dataset:{}, attributes:{}, events:{},
@@ -183,7 +233,8 @@ test('theme remains usable when storage is blocked', () => {
 test('Games About identifies the founder, history and connected activities', async () => {
   const about = await readFile('src/pages/aboutme.astro', 'utf8');
   assert(about.includes('Storm') && about.includes('2017'));
-  assert(about.includes('https://simplyshaped.fr/') && about.includes('https://simplyshapedsites.fr/'));
+  assert(about.includes('https://simplyshaped.fr/') && about.includes('<a href={sitesUrl(lang)}>SimplyShapedSites</a>'));
+  assert(!about.includes('https://simplyshapedsites.fr'), 'The address of the sister site is chosen by language in one place');
   assert(about.includes('SimplyShapedGames') && about.includes('SimplyShapedSites'));
   assert.doesNotMatch(about, /collage-artwork/, 'The wider parent-portfolio collage must not be passed off as a Games-only showcase');
 });
@@ -370,15 +421,23 @@ test('brief copy denial falls back to selectable text and editing invalidates st
   }
 });
 
-test('mobile navigation opens and closes through links, Escape and desktop resize', () => {
+function navigationContext({ builtYear = '2026', now = new Date('2026-12-24T12:00:00Z') } = {}) {
   const script = transpileClient([...layout.matchAll(/<script>([\s\S]*?)<\/script>/g)][1][1]);
   const classList = () => { const values = new Set(); return { add: value => values.add(value), remove: value => values.delete(value), toggle: (value, active) => active ? values.add(value) : values.delete(value), contains: value => values.has(value) }; };
-  const menu = { ...element(), getAttribute(name) { return this.attributes[name]; }, focus() { this.focused = true; } };
+  const outside = {}, inside = {};
+  const menu = { ...element(), getAttribute(name) { return this.attributes[name]; }, focus() { this.focused = true; }, contains(target) { return target === this; } };
   menu.attributes['aria-expanded'] = 'false';
   const links = [element(), element()];
-  const nav = { classList: classList(), querySelectorAll: () => links };
+  const nav = { classList: classList(), querySelectorAll: () => links, contains: target => target === inside || links.includes(target) };
+  const year = { textContent: builtYear };
   const root = { classList: classList() }, events = {}, media = element();
-  runInNewContext(script, { document: { documentElement: root, querySelector: selector => selector === '.menu-toggle' ? menu : nav, addEventListener: (name, callback) => { events[name] = callback; } }, matchMedia: () => media });
+  const elements = { '.menu-toggle': menu, '#main-navigation': nav, '[data-year]': year };
+  class FixedDate extends Date { constructor(...values) { super(...(values.length ? values : [now])); } }
+  runInNewContext(script, { Date: FixedDate, document: { documentElement: root, querySelector: selector => elements[selector], addEventListener: (name, callback) => { events[name] = callback; } }, matchMedia: () => media });
+  return { menu, nav, links, year, root, events, media, outside, inside };
+}
+test('mobile navigation opens and closes through links, Escape, a click outside and desktop resize', async () => {
+  const { menu, nav, links, root, events, media, outside, inside } = navigationContext();
   assert.equal(menu.hidden, false);
   assert(root.classList.contains('navigation-enhanced'));
   menu.events.click();
@@ -390,4 +449,21 @@ test('mobile navigation opens and closes through links, Escape and desktop resiz
   assert.equal(menu.attributes['aria-expanded'], 'false'); assert(menu.focused);
   menu.events.click(); media.events.change({ matches: true });
   assert.equal(menu.attributes['aria-expanded'], 'false'); assert(!nav.classList.contains('is-open'));
+  // A click or tap outside the open menu closes it; one inside the menu or on the button itself does not.
+  menu.events.click(); events.click({ target: inside });
+  assert.equal(menu.attributes['aria-expanded'], 'true', 'A click inside the open menu leaves it open');
+  events.click({ target: menu });
+  assert.equal(menu.attributes['aria-expanded'], 'true', 'The button toggles the menu by its own handler only');
+  events.click({ target: outside });
+  assert.equal(menu.attributes['aria-expanded'], 'false'); assert(!nav.classList.contains('is-open'));
+  events.click({ target: outside });
+  assert.equal(menu.attributes['aria-expanded'], 'false', 'A click outside a closed menu changes nothing');
+  // The open button looks different from the closed one.
+  assert((await readFile('src/styles/playroom.css', 'utf8')).includes('body.playroom-shell .menu-toggle[aria-expanded=true] { background: var(--ink); border-color: var(--ink); color: var(--paper); }'));
+});
+test('the footer year is written at build time and follows the reader\u2019s calendar, never behind the build year', () => {
+  assert(layout.includes('<span data-year>{new Date().getFullYear()}</span> SimplyShapedGames'), 'The year is in the page without JavaScript');
+  assert.equal(navigationContext({ builtYear: '2026', now: new Date('2026-12-24T12:00:00Z') }).year.textContent, '2026');
+  assert.equal(navigationContext({ builtYear: '2026', now: new Date('2028-03-01T12:00:00Z') }).year.textContent, '2028');
+  assert.equal(navigationContext({ builtYear: '2027', now: new Date('2026-12-31T23:00:00Z') }).year.textContent, '2027', 'A reader whose clock is behind keeps the build year');
 });

@@ -1,7 +1,8 @@
 .project-gallery{margin-top:4rem}.gallery-hint{font-size:.875rem;color:var(--muted);margin:0}.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1.5rem;align-items:start}.gallery-item{margin:0;min-width:0}.gallery-item>a{display:block;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}.gallery-item img{width:100%;height:auto;aspect-ratio:1.55;object-fit:contain;transition:transform .3s}.gallery-item>a:hover img{transform:scale(1.015)}.gallery-item>a>span{position:absolute;bottom:12px;right:12px;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;background:var(--paper);font-size:1.25rem}.gallery-item figcaption{font-size:.875rem;color:var(--muted);line-height:1.6;margin-top:.75rem}.gallery-portrait img{aspect-ratio:4/5;max-height:570px}.gallery-grid:has(.gallery-portrait){grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .gallery-grid:has(>.gallery-item:only-child){grid-template-columns:minmax(0,1fr);max-width:900px}
-/* The Witch gameplay still keeps its native frame instead of letterboxing at 1.55. */
-.gallery-item.gallery-native img{aspect-ratio:auto}
+/* The Witch gameplay still keeps its own proportions (1280 by 674) instead of letterboxing at 1.55.
+   The ratio is written out so the frame has its height before the picture loads. */
+.gallery-item.gallery-native img{aspect-ratio:1280/674}
 /* Pictures that are 16:9 get a 16:9 frame, so no empty band shows above and below them. */
 .gallery-item.gallery-16x9 img{aspect-ratio:16/9}
 

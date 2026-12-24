@@ -30,7 +30,10 @@ test('only the Witch gallery uses native proportions and single-column responsiv
   const template = await readFile('src/pages/projects/[id].astro', 'utf8');
   const css = await readFile('src/styles/catalogue-content.css', 'utf8');
   assert.match(template, /'gallery-native': id === 'the-witch-who-laughs'/);
-  assert.match(css, /\.gallery-item\.gallery-native img\{aspect-ratio:auto\}/);
+  // The real proportions of the still are written out, so the frame has its height before the lazy picture loads.
+  assert.match(css, /\.gallery-item\.gallery-native img\{aspect-ratio:1280\/674\}/);
+  const still = await sharp(await readFile('src/assets/projects/gallery/witch-sitting-video.png')).metadata();
+  assert.deepEqual([still.width, still.height], [1280, 674], 'The ratio in the stylesheet is the ratio of the picture');
   assert.match(css, /\.gallery-item img\{[^}]*aspect-ratio:1\.55;/, 'Other galleries retain their current fitting');
   assert.match(css, /\.gallery-grid:has\(>\.gallery-item:only-child\)\{[^}]*max-width:900px\}/);
   assert(template.includes("widths={id === 'the-witch-who-laughs' ? [400, 700, 1100, 1280] : [400, 700, 1100]}"), 'Offer the original still resolution without changing other gallery sources');
