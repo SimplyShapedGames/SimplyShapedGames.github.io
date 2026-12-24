@@ -11,18 +11,17 @@ export const localePath = (href: string, lang: Lang): string => {
   if (lang === 'en' || !href.startsWith('/') || href.startsWith('//') || sharedPath.test(href) || href === '/fr' || href.startsWith('/fr/')) return href;
   return href === '/' ? '/fr/' : `/fr${href}`;
 };
-// The same page in the other language, keeping the hash and the query.
-export const otherPath = (pathname: string, lang: Lang): string => lang === 'fr' ? (pathname.replace(/^\/fr(?=\/|$)/, '') || '/') : localePath(pathname, 'fr');
-const missing = new Set<string>();
 export const translate = (lang: Lang, english: string): string => {
   if (lang === 'en') return english;
   const value = fr[english];
-  if (value === undefined) { missing.add(english); return english; }
+  // A French page never falls back to English: a missing text stops the build and names the text to add.
+  if (value === undefined) throw new Error(`No French text in src/lib/fr.ts for: ${english}`);
   // Apostrophes and no-break spaces follow French typography whatever was typed in fr.ts.
   return frenchText(value);
 };
-export const missingTranslations = () => [...missing];
 export const makeT = (lang: Lang) => (english: string) => translate(lang, english);
+// The sister site SimplyShapedSites is French at its root and English under /en: each reader gets the matching home page.
+export const sitesUrl = (lang: Lang) => lang === 'fr' ? 'https://simplyshapedsites.fr/' : 'https://simplyshapedsites.fr/en';
 // Image descriptions. English keeps "ShapeDash icon"; French names the picture first ("Icône du jeu ShapeDash").
 const frenchOwner: Record<string, string> = { games: 'du jeu', mods: 'du mod', 'game-design': 'du document' };
 export const iconAlt = (lang: Lang, title: string, category: string) => lang === 'fr' ? `Icône ${frenchOwner[category] ?? 'du projet'} ${title}` : `${title} icon`;

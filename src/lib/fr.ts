@@ -1,4 +1,4 @@
-// English text on the site, mapped to its French version. Missing entries fall back to English.
+// English text on the site, mapped to its French version. A text with no entry here stops the build (see i18n.ts).
 export const fr: Record<string, string> = {
   // catalogue
   'Games to play.': 'Des jeux à jouer.',
@@ -26,6 +26,7 @@ export const fr: Record<string, string> = {
   'Game development & mods': 'Développement de jeux et de mods',
   'Games, mods for Minecraft and Left 4 Dead 2, and game design documents by Storm Eckhart.': 'Jeux, mods pour Minecraft et Left 4 Dead 2, et documents de game design par Storm Eckhart.',
   'SimplyShapedGames logo': 'Logo de SimplyShapedGames',
+  'Floating islands in a blue sky, each one showing a game or a mod by SimplyShapedGames': 'Des îles flottantes dans un ciel bleu, chacune présentant un jeu ou un mod de SimplyShapedGames',
   'SimplyShapedGames journal': 'Journal de SimplyShapedGames',
   'Skip to content': 'Aller au contenu',
   'SimplyShapedGames home': 'Accueil de SimplyShapedGames',
@@ -113,11 +114,10 @@ export const fr: Record<string, string> = {
   'Game development, mods and project support.': 'Développement de jeux, mods et aide sur vos projets.',
   'Get in touch': 'Me contacter',
   // privacy
-  'Privacy Policy': 'Politique de confidentialité',
   'SimplyShapedGames website privacy, the original mobile-game policy and data deletion contact.': 'Confidentialité du site SimplyShapedGames, politique d’origine des jeux mobiles et contact pour la suppression des données.',
   'Privacy policy': 'Politique de confidentialité',
   'SimplyShapedGames mobile-game policy': 'Politique des jeux mobiles de SimplyShapedGames',
-  'The game-service policy follows. It applies to the mobile games, separately from the services website described above.': 'La politique du service de jeux suit. Elle s’applique aux jeux mobiles, séparément du site de services décrit ci-dessus.',
+  'The original game-service policy follows unchanged. It applies to the mobile games, separately from the services website described above.': 'La politique d’origine du service de jeux suit. Elle s’applique aux jeux mobiles, séparément du site de services décrit ci-dessus.',
   // legal notice
   'Publisher, registration numbers, contact address and host of simplyshapedgames.fr, the SimplyShapedGames website.': 'Éditeur, numéros d’immatriculation, adresse de contact et hébergeur de simplyshapedgames.fr, le site de SimplyShapedGames.',
   'Publisher': 'Éditeur du site',
@@ -174,8 +174,6 @@ export const fr: Record<string, string> = {
   'Browse by tag': 'Parcourir par étiquette',
   'Follow with RSS': 'Suivre par RSS',
   // project page
-  'In development. Download details will be added when available.': 'En développement. Les détails de téléchargement seront ajoutés dès qu’ils seront disponibles.',
-  'The redesign is currently in development.': 'La refonte est en cours de développement.',
   'Original PDF': 'PDF original',
   'Original document cover': 'Couverture du document original',
   'Inside the document': 'Dans le document',
@@ -185,8 +183,6 @@ export const fr: Record<string, string> = {
   'Download PDF': 'Télécharger le PDF',
   'Design document, not a released game. The PDF is preserved as provided; study documents may include reference imagery. Read PDF opens a new tab.': 'Document de game design, pas un jeu publié. Le PDF est conservé tel que fourni ; les documents d’étude peuvent contenir des images de référence. Lire le PDF s’ouvre dans un nouvel onglet.',
   'Project artwork': 'Illustration du projet',
-  'Website care & development': 'Entretien et développement de site web',
-  'Games. Mods. Web.': 'Jeux. Mods. Web.',
   'Project details': 'Détails du projet',
   'Work': 'Travail',
   'Concept platform': 'Plateforme du concept',
@@ -207,13 +203,9 @@ export const fr: Record<string, string> = {
   'Discuss your project': 'Parlons de votre projet',
   // status and category words
   'Released': 'Publié',
-  'In development': 'En développement',
-  'Ongoing maintenance': 'Maintenance continue',
   'Completed': 'Terminé',
   'Game': 'Jeu',
   'Game Design Document': 'Document de game design',
-  'Website': 'Site web',
-  'Design': 'Design',
 };
 // Journal tags as shown on French pages. The tag itself (in addresses and in the feed) stays as written in the post.
 export const frTags: Record<string, string> = {

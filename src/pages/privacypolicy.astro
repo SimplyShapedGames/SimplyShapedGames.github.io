@@ -9,7 +9,7 @@ const policy = await getEntry('pages', 'privacypolicy');
 if (!policy) throw new Error('The original privacy policy is missing.');
 const { Content } = await render(policy);
 ---
-<SiteLayout title={t('Privacy Policy')} active="privacy" description={t('SimplyShapedGames website privacy, the original mobile-game policy and data deletion contact.')}>
+<SiteLayout title={t('Privacy policy')} active="privacy" description={t('SimplyShapedGames website privacy, the original mobile-game policy and data deletion contact.')}>
   <article class="page-shell policy-page">
     <header class="page-heading"><p class="eyebrow">SimplyShapedGames</p><h1><DotTitle text={t('Privacy policy')} /></h1></header>
     <div class="prose policy-content">

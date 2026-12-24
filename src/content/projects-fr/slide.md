@@ -25,7 +25,7 @@ Slide est un jeu de puzzle minimaliste construit autour d'une seule action : fai
 
 ## Une idée, des défis variés
 
-Des niveaux chronométrés, des étapes qui tournent, des murs cachés, un mouvement continu et des puzzles générés de façon procédurale changent votre manière d'aborder le parcours. Certains défis demandent une planification soigneuse ; d'autres ajoutent de la pression ou vous invitent à lire le labyrinthe autrement.
+Des niveaux chronométrés, des niveaux qui pivotent, des murs cachés, un mouvement continu et des puzzles générés de façon procédurale changent votre manière d'aborder le parcours. Certains défis demandent une planification soigneuse ; d'autres ajoutent de la pression ou vous invitent à lire le labyrinthe autrement.
 
 ## Faites-en votre jeu
 
