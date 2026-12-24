@@ -1,0 +1,9 @@
+---
+// A card title followed by the arrow. The last word and the arrow stay on one line,
+// so the arrow never drops alone to the next line.
+import Arrow from './Arrow.astro';
+interface Props { text: string; }
+const { text } = Astro.props;
+const cut = text.lastIndexOf(' ');
+---
+{text.slice(0, cut + 1)}<span class="keep-together">{text.slice(cut + 1)} <Arrow /></span>

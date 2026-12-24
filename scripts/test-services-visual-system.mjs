@@ -137,3 +137,43 @@ test('shared interactions load after legacy styling and all pages expose the sam
   const arrow = await source('src/components/Arrow.astro');
   assert(arrow.includes('M7 17 17 7M7 7h10v10'));
 });
+test('phones, tablets and long titles keep their measured layout', async () => {
+  const playroom = await source('src/styles/playroom.css');
+  const brand = await source('src/styles/playroom-brand.css');
+  const home = await source('src/styles/playroom-home.css');
+  const pages = await source('src/styles/pages.css');
+  const layout = await source('src/layouts/SiteLayout.astro');
+  // One header row on every phone: the compact header starts at 400px, not 360px.
+  assert(!/max-width:\s*360px/.test(playroom + brand), 'The compact header must cover phones up to 400px wide');
+  assert.match(playroom, /@media \(max-width: 400px\) \{\s*body\.playroom-shell \.site-header \{ padding-inline: 14px; gap: 6px; \}/);
+  assert(brand.includes('@media(max-width:400px){body.playroom-shell .site-header .brand.brand-lockup{--playroom-brand-size:1rem}}'));
+  assert(layout.includes('@media (max-width: 400px) { .lang-switch { padding: 0 .5rem; margin-right: 0; } }'));
+  // Tablets: the whole hero picture sits under the text instead of behind it.
+  assert.match(home, /@media\(min-width:761px\) and \(max-width:1199px\)\{\.playroom-hero\{min-height:0\}[^\n]*\.playroom-introduction\{width:44%\}[^\n]*\.playroom-world-poster\{top:auto;height:auto;aspect-ratio:3200\/1312;object-position:100% 100%\}\}/);
+  // Home: service tiles never wider than the screen, both featured cards the same height, the whole Space Snail title in its thumbnail.
+  assert(home.includes('.playroom-service-links{grid-template-columns:minmax(0,1fr);gap:15px}'));
+  assert(home.includes('@media(max-width:400px){.playroom-service>span{font-size:1.6rem;overflow-wrap:anywhere}}'));
+  assert.match(home, /\.playroom-featured-art\{[^}]*aspect-ratio:1;/);
+  assert(home.includes('.playroom-thumb-space-snail-apocalypse{--thumb-size:110%;--thumb-y:-53%}'));
+  // No text under 12px, no link under 24px tall, 44px footer links on phones.
+  assert((await source('src/styles/services.css')).includes('.work-filters .filter-count{font-size:max(12px,.8em);'));
+  const workshop = await source('src/styles/workshop-subpages.css');
+  assert(!/workshop-page-kicker \{ font-size:1[01]px/.test(workshop), 'The small heading above a title must stay at 12px on phones');
+  assert(playroom.includes('body.playroom-shell .site-footer > nav a, body.playroom-shell .footer-resources a { display: inline-flex; align-items: center; min-height: 24px; }'));
+  assert(playroom.includes('body.playroom-shell .site-footer > nav a, body.playroom-shell .footer-resources a { min-height: 44px; }'));
+  assert(pages.includes('.back-link{display:inline-flex;align-items:center;min-height:24px;'));
+  // The last word of a title stays with its dot or arrow, and stacked buttons share one width on phones.
+  assert(pages.includes('.keep-together{white-space:nowrap}'));
+  assert(pages.includes('@media(max-width:539px){.project-actions .button-link,.gdd-actions .button-link{width:100%}}'));
+  assert((await source('src/components/DotTitle.astro')).includes('<span class="keep-together">{text.slice(cut + 1)}<span class="blue-text">.</span></span>'));
+  assert((await source('src/components/ArrowTitle.astro')).includes('<span class="keep-together">{text.slice(cut + 1)} <Arrow /></span>'));
+  for (const page of ['404.astro', 'fr/404.astro', '[...legacy].astro', 'legal.astro', 'privacypolicy.astro', 'search.astro', 'tags.astro', 'journal/index.astro', 'projects/[id].astro']) {
+    const template = await source(`src/pages/${page}`);
+    assert(template.includes('<h1><DotTitle text='), `${page}: the title must keep its last word and its dot together`);
+    assert(!template.includes('<span class="blue-text">.</span></h1>'), `${page}: the dot must not stand alone after the title`);
+  }
+  for (const page of ['search.astro', 'journal/index.astro']) assert((await source(`src/pages/${page}`)).includes('<h2><ArrowTitle text='), `${page}: card titles must keep their last word and the arrow together`);
+  // 16:9 pictures get a 16:9 frame; other shapes keep theirs.
+  assert((await source('src/styles/catalogue-content.css')).includes('.gallery-item.gallery-16x9 img{aspect-ratio:16/9}'));
+  assert((await source('src/pages/projects/[id].astro')).includes("'gallery-16x9': id !== 'the-witch-who-laughs' && Math.abs(item.image.width / item.image.height - 16 / 9) < 0.02"));
+});

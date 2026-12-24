@@ -2,5 +2,7 @@
 .gallery-grid:has(>.gallery-item:only-child){grid-template-columns:minmax(0,1fr);max-width:900px}
 /* The Witch gameplay still keeps its native frame instead of letterboxing at 1.55. */
 .gallery-item.gallery-native img{aspect-ratio:auto}
+/* Pictures that are 16:9 get a 16:9 frame, so no empty band shows above and below them. */
+.gallery-item.gallery-16x9 img{aspect-ratio:16/9}
 
 @media(max-width:560px){.project-gallery>.section-heading{display:block}.gallery-hint{margin-top:.8rem}.gallery-grid,.gallery-grid:has(.gallery-portrait){grid-template-columns:1fr}.gallery-portrait img{max-height:560px}.gallery-item figcaption{font-size:.875rem}}

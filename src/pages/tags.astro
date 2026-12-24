@@ -1,5 +1,6 @@
 ---
 import Arrow from '../components/Arrow.astro';
+import DotTitle from '../components/DotTitle.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { allPosts, postUrl, postDate, formatDate } from '../lib/catalogue';
 import { langOf, localePath, makeT, tagLabel } from '../lib/i18n';
@@ -9,4 +10,4 @@ const posts = await allPosts(lang);
 // Sorted by the label a reader sees; the section anchor stays the tag as written in the posts.
 const tags = [...new Set(posts.flatMap(p => p.data.tags))].sort((a, b) => tagLabel(lang, a).localeCompare(tagLabel(lang, b), lang));
 ---
-<SiteLayout title={t('Journal tags')} active="journal" description={t('Browse the SimplyShapedGames journal by tag to find the posts about one game, mod or topic.')}><div class="page-shell"><a href={localePath('/journal/', lang)} class="back-link">← {t('Back to the journal')}</a><header class="page-heading"><p class="eyebrow">{t('Browse the journal')}</p><h1>{t('Tags')}<span class="blue-text">.</span></h1></header>{tags.map(tag => <section class="tag-group" id={tag}><h2>#{tagLabel(lang, tag)}</h2>{posts.filter(p=>p.data.tags.includes(tag)).map(post => <a class="journal-line" href={postUrl(post.id, lang)}><time datetime={postDate(post.id).toISOString()}>{formatDate(postDate(post.id), lang)}</time><span>{post.data.title}</span><Arrow /></a>)}</section>)}</div></SiteLayout>
+<SiteLayout title={t('Journal tags')} active="journal" description={t('Browse the SimplyShapedGames journal by tag to find the posts about one game, mod or topic.')}><div class="page-shell"><a href={localePath('/journal/', lang)} class="back-link">← {t('Back to the journal')}</a><header class="page-heading"><p class="eyebrow">{t('Browse the journal')}</p><h1><DotTitle text={t('Tags')} /></h1></header>{tags.map(tag => <section class="tag-group" id={tag}><h2>#{tagLabel(lang, tag)}</h2>{posts.filter(p=>p.data.tags.includes(tag)).map(post => <a class="journal-line" href={postUrl(post.id, lang)}><time datetime={postDate(post.id).toISOString()}>{formatDate(postDate(post.id), lang)}</time><span>{post.data.title}</span><Arrow /></a>)}</section>)}</div></SiteLayout>

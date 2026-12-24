@@ -1,7 +1,8 @@
 ---
 import Arrow from '../../components/Arrow.astro';
+import DotTitle from '../../components/DotTitle.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 // Astro builds this page as fr/404/index.html. The build then moves it to fr/404.html (astro.config.mjs),
 // the file Cloudflare Pages serves for a missing address under /fr/.
 ---
-<SiteLayout title="Page introuvable" active="" canonicalPath="/fr/404.html" description="Cette page n’existe pas ou a changé d’adresse. Retournez aux jeux, aux mods et aux documents de game design de SimplyShapedGames."><section class="page-shell not-found"><p class="eyebrow">404 / Page introuvable</p><h1>Une pièce manquante<span class="blue-text">.</span></h1><p>Cette page a peut-être changé d’adresse, ou le lien n’est pas tout à fait exact.</p><div class="project-actions"><a class="button-link" href="/fr/">Explorer la collection <Arrow /></a><a class="button-link secondary" href="/fr/search/">Rechercher sur le site <Arrow /></a></div></section></SiteLayout>
+<SiteLayout title="Page introuvable" active="" canonicalPath="/fr/404.html" description="Cette page n’existe pas ou a changé d’adresse. Retournez aux jeux, aux mods et aux documents de game design de SimplyShapedGames."><section class="page-shell not-found"><p class="eyebrow">404 / Page introuvable</p><h1><DotTitle text="Une pièce manquante" /></h1><p>Cette page a peut-être changé d’adresse, ou le lien n’est pas tout à fait exact.</p><div class="project-actions"><a class="button-link" href="/fr/">Explorer la collection <Arrow /></a><a class="button-link secondary" href="/fr/search/">Rechercher sur le site <Arrow /></a></div></section></SiteLayout>

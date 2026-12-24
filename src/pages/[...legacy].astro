@@ -5,6 +5,7 @@ import { journalArtwork, legacyArtworkSize } from '../lib/art';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { allPosts, allProjects, postUrl, postDate, formatDate } from '../lib/catalogue';
 import ProjectRow from '../components/ProjectRow.astro';
+import DotTitle from '../components/DotTitle.astro';
 import { langOf, localePath, makeT, postArtworkAlt, tagLabel } from '../lib/i18n';
 export async function getStaticPaths() {
   return (await allPosts()).flatMap(post => [...new Set([post.id, post.id.toLowerCase()])].map(legacy => ({ params: { legacy }, props: { id: post.id } })));
@@ -23,7 +24,7 @@ const shareImage = legacyArtworkSize(post.data['share-img']);
 <SiteLayout title={post.data.title} description={post.data.subtitle} active="journal" image={post.data['share-img']} imageAlt={post.data['share-img'] ? postArtworkAlt(lang, post.data.title) : undefined} imageWidth={shareImage?.width} imageHeight={shareImage?.height} canonicalPath={postUrl(post.id, lang)} articleDate={postDate(post.id).toISOString()}>
   <article class="page-shell post-page">
     <a class="back-link" href={localePath('/journal/', lang)}>← {t('Back to the journal')}</a>
-    <header class="page-heading"><p class="eyebrow"><time datetime={postDate(post.id).toISOString()}>{formatDate(postDate(post.id), lang)}</time> <span class="label-separator">/</span> {t('Journal')}</p><h1>{post.data.title}<span class="blue-text">.</span></h1><p>{post.data.subtitle}</p></header>
+    <header class="page-heading"><p class="eyebrow"><time datetime={postDate(post.id).toISOString()}>{formatDate(postDate(post.id), lang)}</time> <span class="label-separator">/</span> {t('Journal')}</p><h1><DotTitle text={post.data.title} /></h1><p>{post.data.subtitle}</p></header>
     {image && <div class="post-cover"><Image src={image} alt={postArtworkAlt(lang, post.data.title)} widths={[640, 1000, 1600]} sizes="90vw" format="webp" loading="eager" /></div>}
     <div class="post-body prose"><Content /><div class="post-tags" aria-label={t('Post tags')}>{post.data.tags.map(tag => <a href={`${localePath('/tags/', lang)}#${encodeURIComponent(tag)}`}>#{tagLabel(lang, tag)}</a>)}</div><nav class="post-share" aria-label={t('Share this post')}><span>{t('Share')}</span><a href={`https://twitter.com/intent/tweet?text=${shareTitle}&url=${shareUrl}`}>X / Twitter ↗</a><a href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}>Facebook ↗</a><a href={`https://www.linkedin.com/shareArticle?mini=true&url=${shareUrl}`}>LinkedIn ↗</a></nav></div>
     {related.length > 0 && <section class="related-projects"><h2>{t('Explore the creation')}</h2>{related.map(project => <ProjectRow project={project} />)}</section>}

@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import DotTitle from '../components/DotTitle.astro';
 import { getEntry, render } from 'astro:content';
 import { langOf, makeT } from '../lib/i18n';
 const lang = langOf(Astro.url);
@@ -10,7 +11,7 @@ const { Content } = await render(policy);
 ---
 <SiteLayout title={t('Privacy Policy')} active="privacy" description={t('SimplyShapedGames website privacy, the original mobile-game policy and data deletion contact.')}>
   <article class="page-shell policy-page">
-    <header class="page-heading"><p class="eyebrow">SimplyShapedGames</p><h1>{t('Privacy policy')}<span class="blue-text">.</span></h1></header>
+    <header class="page-heading"><p class="eyebrow">SimplyShapedGames</p><h1><DotTitle text={t('Privacy policy')} /></h1></header>
     <div class="prose policy-content">
       <!--email_off-->
       {lang === 'fr' ? <section aria-labelledby="website-privacy-heading">

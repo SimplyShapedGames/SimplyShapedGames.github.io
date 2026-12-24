@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import DotTitle from '../components/DotTitle.astro';
 import { langOf, localePath, makeT } from '../lib/i18n';
 const lang = langOf(Astro.url);
 const t = makeT(lang);
@@ -9,7 +10,7 @@ const address = 'stormeckhart@simplyshapedgames.fr';
 ---
 <SiteLayout title={t('Legal notice')} active="legal" description={t('Publisher, registration numbers, contact address and host of simplyshapedgames.fr, the SimplyShapedGames website.')}>
   <article class="page-shell policy-page">
-    <header class="page-heading"><p class="eyebrow">SimplyShapedGames</p><h1>{t('Legal notice')}<span class="blue-text">.</span></h1></header>
+    <header class="page-heading"><p class="eyebrow">SimplyShapedGames</p><h1><DotTitle text={t('Legal notice')} /></h1></header>
     <div class="prose legal-content">
       <h2>{t('Publisher')}</h2>
       {fr ? <p>Le site simplyshapedgames.fr est édité par ECKHART Storm, entrepreneur individuel (EI), sous le régime de la micro-entreprise.</p> : <p>The website simplyshapedgames.fr is published by ECKHART Storm, <span lang="fr">entrepreneur individuel</span> (EI), a sole trader registered in France under the <span lang="fr">micro-entreprise</span> scheme.</p>}

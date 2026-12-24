@@ -1,0 +1,8 @@
+---
+// A page title that ends with the coloured dot. The last word and the dot stay on one line,
+// so the dot never drops alone to the next line.
+interface Props { text: string; }
+const { text } = Astro.props;
+const cut = text.lastIndexOf(' ');
+---
+{text.slice(0, cut + 1)}<span class="keep-together">{text.slice(cut + 1)}<span class="blue-text">.</span></span>

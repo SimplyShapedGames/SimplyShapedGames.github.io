@@ -34,7 +34,7 @@ Optional fields: platforms, technologies, kind, cover, icon, imageNote, gallery,
 
 Store approved public artwork in `src/assets/projects/` and import it with a short key in `src/lib/art.ts`. Set the entry's `cover` to that key, and `icon` to the original square icon when available. The image selector chooses the closest available proportions. Website covers are real page screenshots without device frames; do not substitute generated screenshots or artwork for the real site. Never import private draft assets into this shared artwork map.
 
-For a gallery, add `gallery` entries with an `image` key from `src/lib/art.ts`, descriptive `alt` text and an accurate `caption`. Screenshots, concept images and 3D renders must be distinguished in the caption. The site generates appropriately sized WebP previews and larger views automatically; no browser script or carousel is required. Gallery counts and local image links are checked during the build.
+For a gallery, add `gallery` entries with an `image` key from `src/lib/art.ts`, descriptive `alt` text and an accurate `caption`. Screenshots, concept images and 3D renders must be distinguished in the caption. The site generates appropriately sized WebP previews and larger views automatically; no browser script or carousel is required. A 16:9 picture gets a 16:9 frame by itself, and other shapes keep the standard frame, so nothing is cropped. Gallery counts and local image links are checked during the build.
 
 Each published entry automatically appears on the home page, its category, search and its own detail page. Keep related IDs valid. Sort order is numeric and shared across the site.
 
