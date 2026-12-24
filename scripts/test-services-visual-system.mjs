@@ -9,7 +9,7 @@ const css = await source('src/styles/services-interactions.css');
 test('approved Playroom home uses native plain copy and preserves original project artwork', async () => {
   const home = await source('src/pages/index.astro');
   assert.match(home, /<h1 id="hero-title"><b class="playroom-word-games">\{t\('Games'\)\}<\/b> \{t\('and'\)\} <em class="playroom-hero-word">\{t\('mods'\)\}<\/em><span>\{t\('by Storm Eckhart\.'\)\}<\/span><\/h1>/);
-  assert(home.includes("t('I make games, Minecraft mods')"));
+  assert(home.includes("t('I make games, mods')"), 'Only one of the three mods is for Minecraft');
   assert(home.includes("t('and game design documents.')"));
   assert(home.includes("{t('Browse projects')} <Arrow />"));
   assert.doesNotMatch(home, /Small shapes|Big possibilities|extraordinary worlds|napkin sketch|ideas brought to life/i);
@@ -109,9 +109,11 @@ test('service evidence and catalogue descriptions come from real released projec
   assert.match(home, /href: lp\('\/games\/'\)/);
   assert.match(home, /href: lp\('\/mods\/'\)/);
   assert.match(home, /href: lp\('\/game-design\/'\)/);
-  assert.match(home, /projects.filter\(project => project.data.category === 'games'\).length/);
-  assert.match(home, /projects.filter\(project => project.data.category === 'mods'\).length/);
-  assert.match(home, /projects.filter\(project => project.data.category === 'game-design'\).length/);
+  assert.match(home, /remaining.filter\(project => project.data.category === 'games'\).length/, 'Filter counts describe the rows of the list, not the whole catalogue');
+  assert.match(home, /remaining.filter\(project => project.data.category === 'mods'\).length/);
+  assert.match(home, /remaining.filter\(project => project.data.category === 'game-design'\).length/);
+  assert(home.includes('`Browse the ${remaining.length} other projects`') && home.includes('`Voir les ${remaining.length} autres projets`'), 'The heading of the list gives the number of rows it opens');
+  assert(home.includes("querySelectorAll<HTMLElement>('.playroom-project-list [data-work-item]')"), 'Filters act on the rows they count');
   assert(home.includes('Game design documents are original concepts, not released games.'));
   assert(home.includes("lp('/projects/shapedash/')") && home.includes("lp('/projects/slide/')"));
   assert(home.includes('data-work-filter={filter.id}') && home.includes('data-work-item={project.data.category}'));

@@ -20,7 +20,7 @@ pnpm test
 pnpm build
 ```
 
-The build creates `dist/`; the build check validates local links, game/mod coverage, retained post URLs, RSS, policy anchors, fonts, CNAME and the unchanged app-ads.txt/game-policy sources. It also verifies the exact merged migration redirects, Cloudflare security/preview headers, canonical, robots, custom 404 and dashboard upload limits. It is not a browser or external-service availability test.
+The build creates `dist/`; the build check validates local links, game/mod coverage, retained post URLs, RSS, policy anchors, fonts, CNAME and the unchanged app-ads.txt/game-policy sources. It also verifies the exact merged migration redirects, Cloudflare security/preview headers, canonical, robots, the two custom 404 pages, French typography on the French pages and dashboard upload limits. It is not a browser or external-service availability test.
 
 With the local server running, also run `pnpm verify:preview` (default `http://127.0.0.1:4321/`). This separately checks actual served category counts, every project, gallery counts, journal, search entries, privacy content, RSS and image responses. A successful build or HTTP 200 alone does not prove the live preview has loaded its collections. For a different local port, run `node scripts/verify-preview.mjs http://127.0.0.1:PORT/`.
 
@@ -75,6 +75,21 @@ Retained game posts use original-case canonical URLs. Linux can generate both ca
 `/aboutme/`, `/privacypolicy/`, `/tags/`, their `.html` aliases, `/feed.xml`, `/app-ads.txt`, the six legacy images under `/assets/img/` (listed in `astro.config.mjs`) and the custom domain are retained. The root privacy policy remains the source; its opening game examples now list released titles only, with the terms otherwise unchanged. The domain and advertising file remain root sources and are copied without modification. Generated copies in `public/` are ignored by Git.
 
 The old Jekyll theme sources (layouts, includes, styles, scripts, demo images and the old RSS template) were removed in December 2026; they remain in the Git history. Astro builds only `src/`, the selected content collections and `public/`. The theme's LICENSE remains in place. Do not put a `feed.xml` file at the repository root: Vite would serve it in development instead of the Astro `/feed.xml` endpoint.
+
+## French pages
+
+Every page exists in English at the root and in French under `/fr/`. Most files in `src/pages/fr/` only load the matching root page, so a page is written once. French text comes from four places:
+
+- `src/lib/fr.ts` maps the English interface text to French. A missing entry shows the English text.
+- `src/content/projects-fr/` and `_posts-fr/` hold the French version of each creation and journal post, under the same file name as the English one.
+- Longer passages (About, Contact, Support, the privacy and legal pages) are written in both languages inside the page file.
+- French image descriptions are built in `src/lib/i18n.ts` in French word order ("Icône du jeu ShapeDash", "Couverture du document Void Voyagers"). Journal tags keep their English name in addresses; `frTags` in `src/lib/fr.ts` gives the label shown on French pages.
+
+French typography is applied by the site, so text in `fr.ts` and in the French Markdown files can be typed with a plain apostrophe and plain spaces. `src/lib/french-typography.mjs` turns `'` inside a word into `’` and puts a narrow no-break space before `; ! ?` and a no-break space before a colon, inside « » and between a number and `€`, `%` or `Mo`. It leaves code, addresses, times such as 10:00 and text marked `lang="en"` alone. French text typed directly in a page file is not converted: type `’` there, `&nbsp;` before a colon and `&#8239;` before `; ! ?`. The build check reads every built page under `/fr/` and fails on a plain space before `; : ! ?` or a straight apostrophe inside a word (`scripts/french-text-guard.mjs`).
+
+Write file sizes the French way in the French files (`5,5 Mo`); the build compares them with the English ones.
+
+There is one "page not found" page per language: `404.html` in English and `fr/404.html` in French. Cloudflare Pages answers a missing address with the nearest `404.html` up the folder tree, so a missing address under `/fr/` gets the French page. Astro builds the French one as `fr/404/index.html`; the build step in `astro.config.mjs` moves it to `fr/404.html`. Both are kept out of the sitemap and sent with `noindex`.
 
 ## Publish when approved
 

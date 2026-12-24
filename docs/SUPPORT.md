@@ -18,7 +18,7 @@ Patreon embeds, tracking scripts or third-party image requests.
 - `public/support/patreon-qr.svg`: generated locally with ReportLab
   `QrCodeWidget`, error correction M and four-module border. Encodes the
   same Patreon URL above. The page provides a regular link alongside the QR
-  code and keeps a white background in both color themes.
+  code and keeps a white background in both colour themes.
 
 Keep prices and membership descriptions aligned with the live Patreon tiers.
 Do not imply that supporting is required to download or use existing public mods.

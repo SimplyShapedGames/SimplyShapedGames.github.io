@@ -15,7 +15,7 @@ const marks = { games: '◒', mods: '◧', 'game-design': '▤', websites: '⌘'
   <span class:list={['row-icon', data.category === 'mods' ? 'blue' : 'coral']}>
     {art ? <SquarePreview src={art} alt="" widths={[88]} sizes="44px" /> : <span aria-hidden="true">{marks[data.category]}</span>}
   </span>
-  <span class="row-name">{data.title}<small><span class:list={['status-dot', { 'is-development': data.status === 'In development' }]}></span>{t(data.status)}{data.platforms.length ? ` · ${data.platforms.join(' / ')}` : ''}</small></span>
+  <span class="row-name">{data.title}<small><span class:list={['status-dot', { 'is-development': data.status === 'In development' }]}></span>{t(data.status)}{data.platforms.length ? ` · ${data.platforms.join(' · ')}` : ''}</small></span>
   <span class:list={['geometric-ribbon', { 'ribbon-web': data.category === 'websites', 'ribbon-dev': data.status === 'In development' }]} aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
   <Arrow class="row-arrow" />
 </a>

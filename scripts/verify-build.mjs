@@ -9,6 +9,7 @@ import { mergePagesRedirects } from './cloudflare-pages.mjs';
 import { imageMetadata } from './image-metadata.mjs';
 import { gameProjectIds, movedProjectIds, movedPostIds, publicGameProjects, publicGamePosts, homeCatalogueCounts, verifyRedirects, verifyPreservedGameSources } from './site-contract.mjs';
 import { assertNoShowcaseMedia, assertGameStoreActions, retainedModLinks } from './game-link-contract.mjs';
+import { frenchTypographyProblems } from './french-text-guard.mjs';
 
 const root = resolve('dist');
 const origin = 'https://simplyshapedgames.fr';
@@ -267,6 +268,13 @@ for (const file of htmlFiles) {
   if (canonicalOf(twinHtml) !== twin) errors.push(`${path}: ${twin} is not the canonical address of the other language version`);
   if (alternateOf(twinHtml, isFrench ? 'fr' : 'en') !== canonical) errors.push(`${path}: ${twin} does not link back with hreflang`);
   languagePairs++;
+}
+// French pages follow French typography: a typographic apostrophe, and a no-break space before ; : ! ?
+// (text marked lang="en", code samples, scripts and styles are left alone).
+for (const file of htmlFiles) {
+  const path = relative(root, file).replaceAll('\\', '/');
+  if (!path.startsWith('fr/')) continue;
+  for (const problem of frenchTypographyProblems(await readHtml(file))) errors.push(`${path}: ${problem}`);
 }
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 await verifyPrivacy();

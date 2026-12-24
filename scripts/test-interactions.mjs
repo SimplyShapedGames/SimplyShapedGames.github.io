@@ -7,6 +7,7 @@ import sharp from 'sharp';
 import { createHash } from 'node:crypto';
 import './test-favicons.mjs';
 import './test-witch-still.mjs';
+import './test-french-typography.mjs';
 import { publicGameProjects, publicGamePosts, verifyRedirects, verifyPreservedGameSources, preservedGameSourceDigest } from './site-contract.mjs';
 import { assertNoShowcaseMedia, assertGameStoreActions, googlePlayLinks, gameActionLinks, retainedModLinks } from './game-link-contract.mjs';
 
