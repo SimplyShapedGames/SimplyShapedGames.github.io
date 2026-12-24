@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { mergePagesRedirects } from './scripts/cloudflare-pages.mjs';
 import { publicGamePosts, verifyRedirects } from './scripts/site-contract.mjs';
 
@@ -31,6 +31,11 @@ function preservePublicFiles() {
         for (const file of ['app-ads.txt', 'CNAME']) {
           await cp(new URL(`./${file}`, import.meta.url), new URL(file, dir));
         }
+        // Cloudflare Pages answers a missing address with the nearest 404.html up the folder tree.
+        // Astro writes only the root 404 page as a file, so the French one, built as fr/404/index.html,
+        // is moved to fr/404.html. Missing addresses under /fr/ then get the French page.
+        await rename(new URL('fr/404/index.html', dir), new URL('fr/404.html', dir));
+        await rm(new URL('fr/404/', dir), { recursive: true });
         // Preserve the extension-style addresses used by the previous theme.
         for (const page of ['aboutme', 'privacypolicy', 'tags']) {
           await cp(new URL(`${page}/index.html`, dir), new URL(`${page}.html`, dir));
@@ -51,9 +56,9 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   integrations: [
-    // The lowercase journal aliases are redirects, not pages to index. English pages have no
-    // prefix and French pages sit under /fr/, so the sitemap pairs them as hreflang alternates.
-    sitemap({ filter: page => !/\/\d{4}-\d{2}-\d{2}-ssg-/.test(page), i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr' } } }),
+    // The lowercase journal aliases are redirects and the 404 pages are error pages, not pages to index.
+    // English pages have no prefix and French pages sit under /fr/, so the sitemap pairs them as hreflang alternates.
+    sitemap({ filter: page => !/\/\d{4}-\d{2}-\d{2}-ssg-/.test(page) && !/\/404\/?$/.test(page), i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr' } } }),
     preservePublicFiles(),
   ],
   devToolbar: { enabled: false }

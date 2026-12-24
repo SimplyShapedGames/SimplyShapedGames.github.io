@@ -85,6 +85,7 @@ assert((await readHtml(resolve(root, 'fr/index.html'))).includes('"@type":"Organ
 const sitemap = await readFile(resolve(root, 'sitemap-0.xml'), 'utf8');
 assert(/hreflang="fr"[^>]*href="https:\/\/simplyshapedgames\.fr\/fr\/"|href="https:\/\/simplyshapedgames\.fr\/fr\/"[^>]*hreflang="fr"/.test(sitemap), 'Sitemap must list the French home page as an alternate of the English one');
 assert(!sitemap.includes('/patreon'), 'The Patreon short link is a redirect and must not be in the sitemap');
+assert(!/\/404(?:\.html|\/)/.test(sitemap), 'The 404 pages are error pages and must not be in the sitemap');
 assert(home.includes(new URL(brandIcons.png512, origin).href), 'Organization structured data is missing the content-addressed blue company logo');
 const brandIconDimensions = new Map([
   ['favicon-96x96.png', [96, 96]],
@@ -210,7 +211,18 @@ assert((await readHtml(resolve(root,'privacypolicy/index.html'))).includes('requ
 assert((await readFile(resolve(root, 'robots.txt'), 'utf8')).includes('sitemap-index.xml'));
 await stat(resolve(root, 'sitemap-index.xml'));
 await stat(resolve(root, '.nojekyll'));
-await stat(resolve(root, '404.html'));
+// One 404 page per language. Cloudflare Pages serves the nearest 404.html up the folder tree,
+// so a missing address under /fr/ gets the French page and every other one the English page.
+for (const [file, code, heading, home] of [['404.html', 'en', 'A missing piece', 'href="/"'], ['fr/404.html', 'fr', 'Une pièce manquante', 'href="/fr/"']]) {
+  const notFound = await readHtml(resolve(root, file));
+  assert(notFound.includes(`<html lang="${code}"`), `${file}: must be written in its own language (${code})`);
+  const mainHeading = (notFound.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, '').trim();
+  assert.equal(mainHeading, `${heading}.`, `${file}: the 404 message is missing`);
+  assert(notFound.includes(`<link rel="canonical" href="${origin}/${file}"`), `${file}: must name itself as its canonical address`);
+  assert(notFound.includes(`class="button-link" ${home}`) || notFound.includes(`${home} class="button-link"`), `${file}: the main button must lead to the home page in the same language`);
+}
+assert(!/Explorer en français|Cette page/.test(await readHtml(resolve(root, '404.html'))), 'The English 404 page must not carry French text any more');
+await assert.rejects(stat(resolve(root, 'fr/404/index.html')), { code: 'ENOENT' }, 'The French 404 must be the file fr/404.html, not a page at /fr/404/');
 for (const file of files.filter(file => extname(file) === '.css')) {
   for (const [,raw] of (await readFile(file, 'utf8')).matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
     if (/^(data:|https?:)/.test(raw)) continue;
@@ -239,8 +251,8 @@ const pageFile = href => resolve(root, '.' + decodeURIComponent(new URL(href).pa
 let languagePairs = 0;
 for (const file of htmlFiles) {
   const path = '/' + relative(root, file).replaceAll('\\', '/').replace(/index\.html$/, '');
-  // The 404 page is one bilingual page: its language links lead to the two home pages.
-  if (path === '/404.html') continue;
+  // The two 404 pages are error pages, not a language pair: their language links lead to the two home pages.
+  if (path === '/404.html' || path === '/fr/404.html') continue;
   const html = await readHtml(file);
   const canonical = canonicalOf(html);
   const [english, french, fallback] = ['en', 'fr', 'x-default'].map(code => alternateOf(html, code));

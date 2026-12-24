@@ -10,6 +10,7 @@ const sourceHeaders = (await readFile('public/_headers', 'utf8')).replaceAll('\r
 const baseFiles = {
   'index.html': '<title>SimplyShapedGames</title><link rel="canonical" href="https://simplyshapedgames.fr/">',
   '404.html': '<h1>A missing piece</h1><p>Page not found</p>',
+  'fr/404.html': '<html lang="fr"><h1>Une pièce manquante</h1><p>Page introuvable</p></html>',
   '_headers': sourceHeaders,
   '_redirects': createPostRedirects([]),
   'robots.txt': 'User-agent: *\nAllow: /\nSitemap: https://simplyshapedgames.fr/sitemap-index.xml\n',
@@ -34,6 +35,7 @@ async function fixture(t) {
   });
   const distRoot = resolve(root, 'dist');
   await mkdir(distRoot);
+  await mkdir(resolve(distRoot, 'fr'));
   await Promise.all(Object.entries(baseFiles).map(([path, data]) => writeFile(resolve(distRoot, path), data)));
   return { root, distRoot, outputRoot: resolve(root, 'releases') };
 }
@@ -111,6 +113,10 @@ test('global noindex, wrong canonical, missing preview rules and missing custom 
   assert.throws(() => verifyPagesHosting(records({ 'index.html': baseFiles['index.html'].replace('simplyshapedgames.fr', 'simplyshaped.fr') })), /canonical/);
   assert.throws(() => verifyPagesHosting(records({ '_headers': sourceHeaders.replace('https://:version.:project.pages.dev/*', 'https://unrelated.example/*') })), /Missing noindex/);
   assert.throws(() => verifyPagesHosting(records().filter(file => file.path !== '404.html')), /missing 404.html/);
+  assert.throws(() => verifyPagesHosting(records().filter(file => file.path !== 'fr/404.html')), /missing fr\/404.html/);
+  assert.throws(() => verifyPagesHosting(records({ 'fr/404.html': baseFiles['404.html'] })), /must be in French/, 'An English page must not answer missing French addresses');
+  assert.throws(() => verifyPagesHosting(records({ 'fr/404/index.html': baseFiles['fr/404.html'] })), /not a page at \/fr\/404\//);
+  assert.throws(() => verifyPagesHosting(records({ '_headers': sourceHeaders.replace('/fr/404\n  X-Robots-Tag: noindex, follow', '/fr/404\n  X-Robots-Tag: all') })), /Missing noindex rule for \/fr\/404/);
 });
 
 test('packaging preserves bytes, hidden compatibility file and prior snapshots', async t => {

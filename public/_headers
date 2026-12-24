@@ -68,3 +68,9 @@ https://:version.:project.pages.dev/*
 
 /404
   X-Robots-Tag: noindex, follow
+
+/fr/404.html
+  X-Robots-Tag: noindex, follow
+
+/fr/404
+  X-Robots-Tag: noindex, follow

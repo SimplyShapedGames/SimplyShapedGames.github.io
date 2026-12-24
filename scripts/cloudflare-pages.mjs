@@ -90,7 +90,7 @@ export async function collectPagesFiles(distRoot) {
 
 export function verifyPagesHosting(files) {
   const byPath = new Map(files.map(file => [file.path, file]));
-  for (const path of ['index.html', '404.html', '_headers', '_redirects', 'robots.txt', 'sitemap-index.xml', 'feed.xml', 'CNAME', 'app-ads.txt', '.nojekyll']) {
+  for (const path of ['index.html', '404.html', 'fr/404.html', '_headers', '_redirects', 'robots.txt', 'sitemap-index.xml', 'feed.xml', 'CNAME', 'app-ads.txt', '.nojekyll']) {
     assert(byPath.has(path), `Static Pages output is missing ${path}`);
   }
   const text = path => byPath.get(path).data.toString('utf8');
@@ -132,7 +132,7 @@ export function verifyPagesHosting(files) {
     return [headerLines[owner]];
   });
   assert.deepEqual(cacheRuleOwners, [...navigationCacheRules, ...immutableCacheRules], 'Keep cache overrides limited to the intended navigation/root routes and the hashed /_astro/ files');
-  for (const rule of ['https://:project.pages.dev/*', 'https://:version.:project.pages.dev/*', '/404.html', '/404']) {
+  for (const rule of ['https://:project.pages.dev/*', 'https://:version.:project.pages.dev/*', '/404.html', '/404', '/fr/404.html', '/fr/404']) {
     const start = headers.indexOf(`${rule}\n`);
     const block = start >= 0 ? headers.slice(start + rule.length + 1).split(/\n\s*\n/)[0] : '';
     assert(block.includes('X-Robots-Tag: noindex, follow'), `Missing noindex rule for ${rule}`);
@@ -142,6 +142,10 @@ export function verifyPagesHosting(files) {
   assert(text('robots.txt').includes('https://simplyshapedgames.fr/sitemap-index.xml'), 'Robots sitemap must use the Games domain');
   assert.equal(text('CNAME').trim(), 'simplyshapedgames.fr', 'Compatibility CNAME has the wrong domain');
   assert.match(text('404.html'), /Page not found|A missing piece/, 'Preserve the real custom 404, not an SPA fallback');
+  // Cloudflare Pages serves the nearest 404.html up the folder tree, so missing French addresses get this one.
+  assert.match(text('fr/404.html'), /<html lang="fr"/, 'The 404 page for French addresses must be in French');
+  assert.match(text('fr/404.html'), /Page introuvable|Une pièce manquante/, 'Preserve the real French 404 page');
+  assert(!byPath.has('fr/404/index.html'), 'The French 404 must be the file fr/404.html, not a page at /fr/404/');
   const redirects = text('_redirects').replaceAll('\r\n', '\n');
   assert(!/^\/\*\s/m.test(redirects), 'Do not replace missing pages with a catch-all redirect');
   for (const file of files) {
@@ -194,6 +198,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.log(JSON.stringify({ ...result, publication: 'Not uploaded. Upload only the site folder after confirming the correct Cloudflare Pages project.' }, null, 2));
   } else {
     const summary = verifyPagesHosting(await collectPagesFiles(distRoot));
-    console.log(`Cloudflare Pages package verified: ${summary.fileCount} static files, ${summary.totalBytes} bytes; security/preview headers, canonical, robots, sitemap and custom 404 present. No deployment performed.`);
+    console.log(`Cloudflare Pages package verified: ${summary.fileCount} static files, ${summary.totalBytes} bytes; security/preview headers, canonical, robots, sitemap and both custom 404 pages present. No deployment performed.`);
   }
 }
