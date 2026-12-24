@@ -31,7 +31,7 @@ assert.equal((home.match(/\bdata-work-item="(?:games|mods)"/g) || []).length, ga
 // The approved Playroom homepage has two square featured icons; remaining
 // projects are a text index. Category previews and project banners remain intact.
 const homeImages = [...home.matchAll(/<img\b[^>]*>/g)].map(match => match[0]);
-for (const [name, stem, size] of [['PiecePerfect', 'Sprite_GameLogo2', 512], ['Create: Copycat Expansion', 'copycat-expansion', 400]]) {
+for (const [name, stem, size] of [['PiecePerfect', 'Sprite_GameLogo2', 512], ['Create: Copycat Expansion', 'copycat-expansion', 1024]]) {
   const featured = homeImages.find(tag => tag.includes(`alt="${name} original artwork"`));
   assert(featured, `${name}: original featured icon missing`);
   assert.match(featured, new RegExp(`src="/_astro/${stem}\\.`), `${name}: use the original project icon`);
