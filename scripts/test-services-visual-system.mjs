@@ -35,7 +35,7 @@ test('approved Playroom home uses native plain copy and preserves original proje
   const metadata = await sharp(banner).metadata();
   assert.deepEqual([metadata.width, metadata.height], [1750, 899]);
   const original = await readFile(new URL('../assets/img/SSGLogo.png', import.meta.url));
-  assert.equal(createHash('sha256').update(original).digest('hex'), '438ff3537a5e4875cc84330bfafbe7f970826efa81c9450c5a0de2fdbd45c5d9', 'Historical logo source remains intact');
+  assert.equal(createHash('sha256').update(original).digest('hex'), 'd7b733999e08df5c38ea34862d9bcbf317364cc63ad684d1f9ad4bec5b3e682b', 'Historical logo source remains intact (same pixels; only the embedded provenance metadata was removed)');
 });
 
 test('About reuses the exact approved Sites portrait with responsive native proportions', async () => {

@@ -6,6 +6,7 @@ import { publicProjectIds, gameDesignProjectIds, documentHashes } from './site-c
 import { brandIcons, brandIconCopies } from '../src/lib/brand-icons.mjs';
 import { verifyPrivacy } from './verify-privacy.mjs';
 import { mergePagesRedirects } from './cloudflare-pages.mjs';
+import { imageMetadata } from './image-metadata.mjs';
 import { gameProjectIds, movedProjectIds, movedPostIds, publicGameProjects, publicGamePosts, homeCatalogueCounts, verifyRedirects, verifyPreservedGameSources } from './site-contract.mjs';
 import { assertNoShowcaseMedia, assertGameStoreActions, retainedModLinks } from './game-link-contract.mjs';
 
@@ -205,6 +206,11 @@ for (const file of files.filter(file => extname(file) === '.css')) {
     const target = assetPath.startsWith('/') ? resolve(root, '.' + assetPath) : resolve(dirname(file), assetPath);
     try { await stat(target); } catch { errors.push(`Missing stylesheet asset ${raw}`); }
   }
+}
+// Public images must not carry authoring or provenance metadata (EXIF, XMP, IPTC, C2PA).
+for (const file of files.filter(file => /\.(?:png|jpe?g|webp)$/i.test(file))) {
+  const found = imageMetadata(await readFile(file));
+  if (found.length) errors.push(`${relative(root, file).replaceAll('\\', '/')}: embedded metadata must be stripped (${found.join(', ')})`);
 }
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 await verifyPrivacy();
