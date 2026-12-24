@@ -12,6 +12,7 @@ const { Content } = await render(policy);
   <article class="page-shell policy-page">
     <header class="page-heading"><p class="eyebrow">SimplyShapedGames</p><h1>{t('Privacy policy')}<span class="blue-text">.</span></h1></header>
     <div class="prose policy-content">
+      <!--email_off-->
       {lang === 'fr' ? <section aria-labelledby="website-privacy-heading">
         <h2 id="website-privacy-heading">Ce site web</h2>
         <p>Le site de services SimplyShapedGames est hébergé et diffusé par Cloudflare. Pour diffuser et sécuriser les pages, Cloudflare peut traiter des informations techniques sur les requêtes, comme votre adresse IP, la date et l'heure de la requête, l'adresse demandée et des données de routage. Son traitement et ses transferts internationaux sont décrits dans la <a href="https://www.cloudflare.com/privacypolicy/">politique de confidentialité de Cloudflare</a>. GitHub héberge le code source du site ; il n'est pas l'hébergeur public de cette version.</p>
@@ -28,6 +29,7 @@ const { Content } = await render(policy);
         <p>{t('The original game-service policy follows unchanged. It applies to the mobile games, separately from the services website described above.')}{lang === 'fr' ? ' Elle est conservée dans sa version originale en anglais, telle qu\'elle a été publiée.' : ''}</p>
         <Content />
       </section>
+      <!--/email_off-->
     </div>
   </article>
 </SiteLayout>

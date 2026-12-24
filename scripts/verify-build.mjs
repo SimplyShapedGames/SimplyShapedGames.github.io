@@ -29,6 +29,13 @@ for (const file of htmlFiles) {
   if (!html.includes('<title>') || !html.includes('name="description"')) errors.push(`${path}: missing page metadata`);
   if (/C:\\Users\\|C:\\Unity\\|TODO|Lorem ipsum/.test(html)) errors.push(`${path}: private source path or unfinished content in output`);
   if (/(?:€\s*500|500\s*€)/i.test(html)) errors.push(`${path}: Games services must not inherit the Sites fixed-price offer`);
+  // Cloudflare's Email Address Obfuscation rewrites addresses in the served page body and leaves
+  // them unreadable without JavaScript. It skips <head>, scripts and anything between the
+  // email_off comments, so every address in the body must sit inside such a block.
+  if ((html.match(/<!--email_off-->/g) || []).length !== (html.match(/<!--\/email_off-->/g) || []).length) errors.push(`${path}: unbalanced email_off comments`);
+  const obfuscatable = html.replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g, '').replace(/<head\b[\s\S]*?<\/head>/i, '').replace(/<(script|noscript|textarea)\b[\s\S]*?<\/\1>/gi, '');
+  if (/mailto:/i.test(obfuscatable)) errors.push(`${path}: mailto link outside an email_off block`);
+  if (/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/.test(obfuscatable.replace(/<[^>]*>/g, ' '))) errors.push(`${path}: e-mail address outside an email_off block`);
   const urls = [...html.matchAll(/\b(?:href|src|action)="([^"]*)"/g)].map(m => m[1]);
   for (const [, srcset] of html.matchAll(/\bsrcset="([^"]*)"/g)) urls.push(...srcset.split(',').map(part => part.trim().split(/\s+/)[0]));
   for (const raw of urls) {
