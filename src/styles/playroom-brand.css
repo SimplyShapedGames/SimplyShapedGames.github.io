@@ -46,5 +46,5 @@ body.playroom-shell :is(.site-header .brand.brand-lockup,.site-footer .footer-id
 body.playroom-shell :is(.site-header .brand.brand-lockup,.site-footer .footer-identity.brand-lockup):active{color:var(--ink);text-decoration:none;transform:translateY(1px)}
 @media(max-width:1050px) and (min-width:761px){body.playroom-shell .site-header .brand.brand-lockup{--playroom-brand-size:1.4rem}}
 @media(max-width:760px){body.playroom-shell .site-header .brand.brand-lockup{--playroom-brand-size:1.2rem}body.playroom-shell .site-footer .footer-identity.brand-lockup{--playroom-brand-size:1.2rem}}
-@media(max-width:360px){body.playroom-shell .site-header .brand.brand-lockup{--playroom-brand-size:1rem}}
+@media(max-width:400px){body.playroom-shell .site-header .brand.brand-lockup{--playroom-brand-size:1rem}}
 @media(prefers-reduced-motion:reduce){body.playroom-shell :is(.site-header .brand.brand-lockup,.site-footer .footer-identity.brand-lockup),body.playroom-shell :is(.site-header .brand.brand-lockup,.site-footer .footer-identity.brand-lockup):is(:hover,:focus-visible,:active){transition:none;transform:none}}

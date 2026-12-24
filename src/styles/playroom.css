@@ -202,7 +202,7 @@ body.playroom-shell .site-footer a:is(:hover,:focus-visible) { color: var(--link
   body.playroom-shell .site-footer small.footer-bottom { grid-row: 5; }
   body.playroom-shell .workshop-subpage .workshop-page-heading h1 { font-size: clamp(40px, 10vw, 56px); }
 }
-@media (max-width: 360px) {
+@media (max-width: 400px) {
   body.playroom-shell .site-header { padding-inline: 14px; gap: 6px; }
   body.playroom-shell .brand-lockup .brand-mark { width: 25px; height: 25px; }
   body.playroom-shell .brand-lockup .brand-wordmark { font-size: 1rem; }
@@ -228,4 +228,5 @@ body.playroom-shell .standalone-work .work-filters a:not([aria-current]):is(:hov
 /* Sticky header paint spans the viewport while content stays on the site grid. */
 body.playroom-shell .site-header{width:100%;max-width:none;margin-inline:0;padding-inline:max(clamp(24px,4.6vw,64px),calc((100% - 1232px)/2))}
 @media(max-width:760px){body.playroom-shell .site-header{padding-inline:22px}}
-@media(max-width:360px){body.playroom-shell .site-header{padding-inline:14px}}
+@media(max-width:400px){body.playroom-shell .site-header{padding-inline:14px}}
+@media(max-width:340px){body.playroom-shell .site-header{padding-inline:10px;gap:4px}}
