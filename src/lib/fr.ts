@@ -46,7 +46,6 @@ export const fr: Record<string, string> = {
   'Journal': 'Journal',
   'Search': 'Recherche',
   'Search the games, mods, game design documents and journal posts of SimplyShapedGames.': 'Cherchez parmi les jeux, les mods, les documents de game design et les articles du journal de SimplyShapedGames.',
-  'Edit this page': 'Modifier cette page',
   // about
   'About Storm & SimplyShapedGames': 'À propos de Storm et de SimplyShapedGames',
   'Storm Eckhart started SimplyShapedGames in 2017. Today, it is the game and mod development activity within SimplyShaped, alongside SimplyShapedSites.': 'Storm Eckhart a créé SimplyShapedGames en 2017. C’est aujourd’hui l’activité de jeux et de mods de SimplyShaped, aux côtés de SimplyShapedSites.',

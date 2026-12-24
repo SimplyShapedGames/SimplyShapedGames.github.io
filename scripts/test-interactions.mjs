@@ -221,9 +221,9 @@ test('Witch previews use the square Workshop image and retain wide article artwo
   assert.equal(context.projectArtwork(project, 16 / 9), artwork.witch);
 });
 
-function searchContext(query = '') {
+function searchContext(query = '', texts = ['shapedash a colourful runner game android unity released','create copycat expansion mod minecraft neoforge released','gymboree geneva website web wordpress ongoing maintenance']) {
   const form=element(), input=element(), count=element(), empty=element();
-  const entries=['shapedash a colourful runner game android unity released','create copycat expansion mod minecraft neoforge released','gymboree geneva website web wordpress ongoing maintenance'].map(text => ({...element(), dataset:{search:text}}));
+  const entries=texts.map(text => ({...element(), dataset:{search:text}}));
   const elements={'.search-form':form,'#site-search':input,'.search-count':count,'.search-empty':empty};
   const location={href:`https://simplyshapedgames.fr/search/${query}`,search:query};
   let replaced;
@@ -233,6 +233,13 @@ function searchContext(query = '') {
 test('search matches multiple words irrespective of case', () => {
   const s=searchContext(); s.input.value='MINECRAFT mod'; s.input.events.input();
   assert.equal(s.count.textContent,'1 result'); assert.equal(s.entries[1].hidden,false); assert.equal(s.entries[0].hidden,true);
+});
+test('search ignores accents in the query and in the indexed text', () => {
+  const s=searchContext(); s.input.value='Géneva'; s.input.events.input();
+  assert.equal(s.count.textContent,'1 result'); assert.equal(s.entries[2].hidden,false);
+  const accented=searchContext('?q=CREE%20colore',['shapedash un jeu de course coloré créé avec unity','cœur de pierre']);
+  assert.equal(accented.count.textContent,'1 result'); assert.equal(accented.entries[0].hidden,false);
+  accented.input.value='coeur'; accented.input.events.input(); assert.equal(accented.entries[1].hidden,false); assert.equal(accented.count.textContent,'1 result');
 });
 test('search handles no results and clearing the query', () => {
   const s=searchContext('?q=missing'); assert.equal(s.count.textContent,'0 results'); assert.equal(s.empty.hidden,false);

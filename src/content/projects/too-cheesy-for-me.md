@@ -12,7 +12,7 @@ document:
   language: English
   pages: 14
   size: 4.9 MB
-  period: 2017–2018
+  period: 2017-2018
   width: 900
   height: 637
 ---

@@ -17,11 +17,14 @@ const entries = [
   const entries = [...document.querySelectorAll<HTMLElement>('[data-search]')];
   const count = document.querySelector<HTMLElement>('.search-count')!;
   const empty = document.querySelector<HTMLElement>('.search-empty')!;
+  // Accents and case are ignored on both sides, so "creation" finds "création".
+  const fold = (text: string) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae');
+  const haystacks = entries.map(entry => fold(entry.dataset.search!));
   form.hidden = false;
   const filter = () => {
-    const words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const words = fold(input.value).trim().split(/\s+/).filter(Boolean);
     let matches = 0;
-    entries.forEach(entry => { entry.hidden = !words.every(word => entry.dataset.search!.includes(word)); if (!entry.hidden) matches++; });
+    entries.forEach((entry, index) => { entry.hidden = !words.every(word => haystacks[index].includes(word)); if (!entry.hidden) matches++; });
     count.textContent = document.documentElement?.lang === 'fr' ? `${matches} ${matches === 1 ? 'résultat' : 'résultats'}` : `${matches} ${matches === 1 ? 'result' : 'results'}`;
     empty.hidden = matches > 0;
   };

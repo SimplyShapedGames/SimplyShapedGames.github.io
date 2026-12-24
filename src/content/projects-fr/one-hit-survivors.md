@@ -9,7 +9,7 @@ role: "Conception et script de mutations"
 kind: Mutation pour Left 4 Dead 2
 cover: oneHitCover
 icon: oneHitIcon
-order: 6
+order: 5.5
 links:
   - label: Steam Workshop
     url: https://steamcommunity.com/sharedfiles/filedetails/?id=3849388254
