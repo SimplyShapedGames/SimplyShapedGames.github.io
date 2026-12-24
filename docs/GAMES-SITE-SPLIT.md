@@ -22,7 +22,7 @@ No fixed price/package, invented metrics, guarantees, client names, unsupported 
 
 The runtime allowlists are in src/lib/catalogue.ts. Independently asserted routes and original-source SHA-256 values are in scripts/site-contract.mjs.
 
-The original app-ads.txt and privacypolicy.md are byte-for-byte unchanged. Existing icon/manifest/schema metadata remains appropriate for the games brand; Organization schema links the SimplyShaped parent.
+The original privacypolicy.md is byte-for-byte unchanged. app-ads.txt is unchanged except for one seller ID corrected on 24 December 2026 (see docs/CLOUDFLARE-PAGES.md). Existing icon/manifest/schema metadata remains appropriate for the games brand; Organization schema links the SimplyShaped parent.
 
 Contact address remains the established stormeckhart@simplyshapedgames.fr. Publication operator must verify mail delivery/account ownership separately; a valid mailto link is not proof of inbox operation.
 

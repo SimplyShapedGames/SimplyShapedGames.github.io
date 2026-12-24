@@ -74,7 +74,8 @@ export function preservedGameSourceDigest(path, bytes) {
 
 export async function verifyPreservedGameSources() {
   for (const [path, hash] of [
-    ['app-ads.txt', '0e65c99614784d5717af1c0cb278c69d533b0e912348abd8e0b3b669733255de'],
+    // One seller ID was corrected on 24 December 2026 (sharethrough.com, a 17-character ID where the network's published list has 16).
+    ['app-ads.txt', '2b7a6e481379ccf43e1ee55b371f6c6f1f462433d207623220d7fe14e1417e0a'],
     ['privacypolicy.md', '44fe362eeee849b99113e3312507b20570010cfa810a030b66a54adf9e2728f0'],
   ]) assert.equal(preservedGameSourceDigest(path, await readFile(path)), hash, `${path}: original game service contents must remain unchanged (app-ads.txt permits Git LF/CRLF only)`);
 }

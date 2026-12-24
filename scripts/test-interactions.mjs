@@ -90,7 +90,7 @@ test('advertising preservation accepts only Git line-ending differences', async 
   const original = await readFile('app-ads.txt');
   const lf = original.toString('utf8').replaceAll('\r\n', '\n');
   const crlf = lf.replaceAll('\n', '\r\n');
-  const expected = '0e65c99614784d5717af1c0cb278c69d533b0e912348abd8e0b3b669733255de';
+  const expected = '2b7a6e481379ccf43e1ee55b371f6c6f1f462433d207623220d7fe14e1417e0a';
   for (const text of [lf, crlf]) assert.equal(preservedGameSourceDigest('app-ads.txt', Buffer.from(text)), expected);
   for (const changed of [lf + ' ', lf.replace('google.com', 'example.com'), lf.replace('\n', ''), lf.replace('\n', '\r')]) {
     assert.notEqual(preservedGameSourceDigest('app-ads.txt', Buffer.from(changed)), expected, 'Substantive changes and lone CRs must fail');
