@@ -11,7 +11,7 @@ document:
   preview: /documents/game-design/too-cheesy-for-me.webp
   language: English
   pages: 14
-  size: 4.9 MB
+  size: 4,9 Mo
   period: 2017-2018
   width: 900
   height: 637

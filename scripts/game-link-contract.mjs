@@ -28,12 +28,22 @@ export function assertNoShowcaseMedia(content, context) {
   assert.doesNotMatch(content, /(?:https?:)?\/\/(?:(?:www|m)\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch[/?#]|shorts\/|embed\/)|youtu\.be\/|(?:player\.)?vimeo\.com\/(?:video\/)?\d)/i, `${context}: no promotional video links`);
 }
 
-export function assertGameStoreActions(html, id) {
+// The wording of the store buttons, in both languages. The link lists in src/content carry the same words.
+export const storeLabels = Object.freeze({
+  googlePlay: Object.freeze({ en: 'Get it on Google Play', fr: 'Disponible sur Google Play' }),
+  steamWorkshop: Object.freeze({ en: 'Subscribe on Steam Workshop', fr: 'S\u2019abonner sur le Steam Workshop' }),
+});
+const literal = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const labelled = (href, label) => new RegExp(`<a\\b[^>]*\\bhref="${literal(href)}"[^>]*>\\s*${literal(label)}\\s*<`);
+
+export function assertGameStoreActions(html, id, lang = 'en') {
+  const workshop = retainedModLinks[id]?.includes('steamcommunity.com') ? retainedModLinks[id] : undefined;
+  if (workshop) assert.match(html, labelled(workshop, storeLabels.steamWorkshop[lang]), `${id}: the Steam Workshop button must read "${storeLabels.steamWorkshop[lang]}"`);
   if (!googlePlayLinks[id]) return;
   const expected = gameActionLinks(id);
   const actions = html.match(/<div\b[^>]*\bclass="project-actions"[^>]*>([\s\S]*?)<\/div>/)?.[1];
   assert(actions, `${id}: the game detail page needs its Google Play action`);
   const hrefs = [...actions.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match => match[1].replaceAll('&amp;', '&'));
   assert.deepEqual(hrefs, expected, `${id}: game detail actions are Google Play, then the published web versions`);
-  assert.match(actions, />\s*Google Play\b/, `${id}: preserve the visible Google Play label`);
+  assert.match(actions, labelled(googlePlayLinks[id], storeLabels.googlePlay[lang]), `${id}: the Google Play button must read "${storeLabels.googlePlay[lang]}"`);
 }

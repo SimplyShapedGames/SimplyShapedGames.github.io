@@ -2,7 +2,7 @@
 title: The Witch Who Laughs
 category: mods
 status: Released
-summary: "Un changement d'ambiance troublant : les cris passifs de la Witch deviennent un rire sinistre dans Left 4 Dead 2."
+summary: "Un changement d'ambiance troublant : les pleurs passifs de la Witch deviennent un rire sinistre dans Left 4 Dead 2."
 platforms: [Left 4 Dead 2]
 technologies: [Source, Audio]
 role: "Conception et implémentation d'un mod sonore"
@@ -15,7 +15,7 @@ gallery:
     alt: "La Witch assise sous les arbres et les guirlandes lumineuses dans Left 4 Dead 2"
     caption: "La Witch assise dans Left 4 Dead 2. Image tirée des séquences de jeu de Storm."
 links:
-  - label: Steam Workshop
+  - label: "S'abonner sur le Steam Workshop"
     url: https://steamcommunity.com/sharedfiles/filedetails/?id=3559560048
 related: [copycat-expansion]
 ---

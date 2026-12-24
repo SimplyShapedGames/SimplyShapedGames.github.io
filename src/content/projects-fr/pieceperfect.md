@@ -11,7 +11,7 @@ icon: pieceperfectIcon
 featured: true
 order: 2
 links:
-  - label: Google Play
+  - label: Disponible sur Google Play
     url: https://play.google.com/store/apps/details?id=com.SimplyShapedGames.PiecePerfect
   - label: Jouer sur Y8
     url: https://y8.com/games/pieceperfect

@@ -11,7 +11,7 @@ document:
   preview: /documents/game-design/dragons-the-three-kingdoms.webp
   language: English
   pages: 38
-  size: 16.1 MB
+  size: 16,1 Mo
   period: avril 2017
   width: 900
   height: 1273

@@ -35,11 +35,11 @@ related: [slide, pieceperfect]
 
 Hallow-In your Walls is a first-person horror game about getting a house ready for the night. By day you visit the shop, buy a trap and carry it home, then choose where to set it. When the sun goes down, a hooded hunter comes looking for the children, and you have to hold the house until the third dawn.
 
-Noise matters: a meter follows the sounds you make, and the hunter can only hear you once fully inside the house. Back in the shop, there are comics you can pick up and read.
+Noise matters: a meter follows the sounds you make, and the hunter can only hear you once it is fully inside the house. Back in the shop, there are comics you can pick up and read.
 
 ## Three ways to play
 
-Play solo, or share one screen in local co-op with two, three or four players. Two players are stacked top and bottom, three players give Player 1 the whole top half while Players 2 and 3 share the bottom half, and four players get a 2x2 grid. Player 1 can use keyboard and mouse or a gamepad, and every other player needs a gamepad. Online co-op takes up to four players with an invite code.
+Play solo, or share one screen in local co-op with two, three or four players. Two players are stacked top and bottom, three players give Player 1 the whole top half while Players 2 and 3 share the bottom half, and four players get a 2×2 grid. Player 1 can use keyboard and mouse or a gamepad, and every other player needs a gamepad. Online co-op takes up to four players with an invite code.
 
 ## Made for a jam, now in your browser
 

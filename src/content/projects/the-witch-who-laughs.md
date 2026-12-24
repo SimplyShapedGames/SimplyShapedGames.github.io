@@ -2,7 +2,7 @@
 title: The Witch Who Laughs
 category: mods
 status: Released
-summary: An unsettling change of mood. The Witch's idle cries become eerie laughter in Left 4 Dead 2.
+summary: An unsettling change of mood. The Witch's idle crying becomes eerie laughter in Left 4 Dead 2.
 platforms: [Left 4 Dead 2]
 technologies: [Source, Audio]
 role: Sound mod design and implementation
@@ -15,7 +15,7 @@ gallery:
     alt: The sitting Witch beneath the trees and string lights in Left 4 Dead 2
     caption: The sitting Witch in Left 4 Dead 2. Still from Storm's gameplay footage.
 links:
-  - label: Steam Workshop
+  - label: Subscribe on Steam Workshop
     url: https://steamcommunity.com/sharedfiles/filedetails/?id=3559560048
 related: [copycat-expansion]
 ---

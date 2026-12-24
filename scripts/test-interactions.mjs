@@ -9,7 +9,7 @@ import './test-favicons.mjs';
 import './test-witch-still.mjs';
 import './test-french-typography.mjs';
 import { publicGameProjects, publicGamePosts, verifyRedirects, verifyPreservedGameSources, preservedGameSourceDigest } from './site-contract.mjs';
-import { assertNoShowcaseMedia, assertGameStoreActions, googlePlayLinks, gameActionLinks, retainedModLinks } from './game-link-contract.mjs';
+import { assertNoShowcaseMedia, assertGameStoreActions, googlePlayLinks, gameActionLinks, retainedModLinks, storeLabels } from './game-link-contract.mjs';
 
 test('published Games projects and retained journal remove video promotions but preserve their store links', async () => {
   for (const { id, source } of await publicGameProjects()) {
@@ -17,9 +17,15 @@ test('published Games projects and retained journal remove video promotions but 
     if (googlePlayLinks[id]) {
       const actions = [...source.matchAll(/^\s+url: (.+)$/gm)].map(match => match[1].trim());
       assert.deepEqual(actions, gameActionLinks(id), `${id}: retain Google Play and the published web versions only`);
-      assert.match(source, /- label: Google Play\r?\n/);
+      assert(source.includes(`- label: ${storeLabels.googlePlay.en}\n`) || source.includes(`- label: ${storeLabels.googlePlay.en}\r\n`), `${id}: the Google Play button needs its full label`);
+      assert.match(await readFile(`src/content/projects-fr/${id}.md`, 'utf8'), new RegExp(`- label: ${storeLabels.googlePlay.fr}\\r?\\n`), `${id}: the French Google Play button needs its full label`);
     }
     if (retainedModLinks[id]) assert(source.includes(retainedModLinks[id]), `${id}: retain its mod-download link`);
+    if (retainedModLinks[id]?.includes('steamcommunity.com')) {
+      assert.match(source, new RegExp(`- label: ${storeLabels.steamWorkshop.en}\\r?\\n`), `${id}: the Steam Workshop button needs its full label`);
+      // The French file may be typed with either apostrophe: the site prints the typographic one.
+      assert.match((await readFile(`src/content/projects-fr/${id}.md`, 'utf8')).replaceAll("'", '\u2019'), new RegExp(`- label: "?${storeLabels.steamWorkshop.fr}"?\\r?\\n`), `${id}: the French Steam Workshop button needs its full label`);
+    }
   }
   for (const file of await publicGamePosts()) assertNoShowcaseMedia(await readFile(`_posts/${file}`, 'utf8'), file);
   const piecePerfectStory = await readFile('_posts/2026-03-18-SSG-Published-PiecePerfect.md', 'utf8');
@@ -46,16 +52,26 @@ test('showcase regression catches links, copy and embeds without blocking social
 
 test('built game action regression rejects lost stores and extra showcase actions', () => {
   for (const [id, url] of Object.entries(googlePlayLinks)) {
-    const action = gameActionLinks(id).map(href => `<a class="button-link" href="${href}">${href === url ? 'Google Play' : 'Play'} <svg></svg></a>`).join('');
+    const action = gameActionLinks(id).map(href => `<a class="button-link" href="${href}">${href === url ? storeLabels.googlePlay.en : 'Play'} <svg></svg></a>`).join('');
     assert.doesNotThrow(() => assertGameStoreActions(`<div class="project-actions">${action}</div>`, id));
+    assert.throws(() => assertGameStoreActions(`<div class="project-actions">${action.replace(storeLabels.googlePlay.en, 'Google Play')}</div>`, id), /must read "Get it on Google Play"/, 'A bare store name is not a button label');
+    assert.throws(() => assertGameStoreActions(`<div class="project-actions">${action}</div>`, id, 'fr'), /must read "Disponible sur Google Play"/, 'A French page needs the French label');
+    assert.doesNotThrow(() => assertGameStoreActions(`<div class="project-actions">${action.replace(storeLabels.googlePlay.en, storeLabels.googlePlay.fr)}</div>`, id, 'fr'));
     assert.throws(() => assertGameStoreActions('<div class="project-actions"></div>', id), assert.AssertionError);
     assert.throws(() => assertGameStoreActions(`<div class="project-actions">${action}<a href="https://example.com/video">Watch</a></div>`, id), assert.AssertionError);
+  }
+  for (const [id, url] of Object.entries(retainedModLinks).filter(([, link]) => link.includes('steamcommunity.com'))) {
+    const page = label => `<div class="project-actions"><a class="button-link" href="${url}">${label}<svg></svg></a></div>`;
+    assert.doesNotThrow(() => assertGameStoreActions(page(storeLabels.steamWorkshop.en), id));
+    assert.doesNotThrow(() => assertGameStoreActions(page(storeLabels.steamWorkshop.fr), id, 'fr'));
+    assert.throws(() => assertGameStoreActions(page('Steam Workshop'), id), /must read "Subscribe on Steam Workshop"/, 'A bare store name is not a button label');
+    assert.throws(() => assertGameStoreActions(page(storeLabels.steamWorkshop.en), id, 'fr'), /must read/, 'A French page needs the French label');
   }
 });
 
 test('a missing web version is rejected and French pages name the browser in French', async () => {
   for (const id of Object.keys(googlePlayLinks)) {
-    const onlyStore = `<div class="project-actions"><a href="${googlePlayLinks[id]}">Google Play</a></div>`;
+    const onlyStore = `<div class="project-actions"><a href="${googlePlayLinks[id]}">${storeLabels.googlePlay.en}</a></div>`;
     assert.throws(() => assertGameStoreActions(onlyStore, id), assert.AssertionError);
     assert.match(await readFile(`src/content/projects/${id}.md`, 'utf8'), /^platforms: \[Android, Browser\]/m);
     assert.match(await readFile(`src/content/projects-fr/${id}.md`, 'utf8'), /^platforms: \[Android, Navigateur\]/m);

@@ -2,7 +2,7 @@
 title: One Hit Survivors
 category: mods
 status: Released
-summary: One hit and you're dead. Two co-op mutations for Left 4 Dead 2 with no incap, no limping to the saferoom and no second chances.
+summary: One hit and you're dead. Two co-op mutations for Left 4 Dead 2 with no incap, no limping to the safe room and no second chances.
 platforms: [Left 4 Dead 2]
 technologies: [Source, Scripts]
 role: Mutation design and scripting
@@ -11,13 +11,13 @@ cover: oneHitCover
 icon: oneHitIcon
 order: 5.5
 links:
-  - label: Steam Workshop
+  - label: Subscribe on Steam Workshop
     url: https://steamcommunity.com/sharedfiles/filedetails/?id=3849388254
 related: [the-witch-who-laughs]
 ---
 ## One hit and you're dead.
 
-One Hit Survivors takes away every safety net in Left 4 Dead 2. There is no incap, no limping to the saferoom with 1 HP and no teammate picking you back up.
+One Hit Survivors takes away every safety net in Left 4 Dead 2. There is no incap, no limping to the safe room with 1 HP and no teammate picking you back up.
 
 ## Two mutations
 
@@ -34,4 +34,4 @@ Pretty much everything. A common's scratch, a Hunter, a Tank punch, a fall that 
 
 I tested it solo with bots. It should work in online co-op too, since it all runs on the host, but I have not played it with other people yet, so tell me if something is off.
 
-The mod is free and stays free. The source folders are on Patreon, and you can find the published version on Steam Workshop.
+The mod is free and stays free. The source folders are on [Patreon](https://simplyshapedgames.fr/patreon/), and you can find the published version on Steam Workshop.

@@ -10,7 +10,7 @@ related_projects: [copycat-expansion]
 
 **Create: Copycat Expansion** ajoute de nouvelles façons de terminer une construction Minecraft sans renoncer à la souplesse des formes copycat.
 
-Utilisez une pelle ou une houe pour transformer des copycats pleins adaptés en apparences de chemin et de terre labourée. La Main de laiton de Create vous donne la main sur des états visuels comme la couverture de neige, l'humidité, l'éclairage de fourneau et la disposition des bibliothèques. Les matériaux de terrain peuvent aussi passer de la forme du copycat au profil abaissé du matériau d'origine.
+Utilisez une pelle ou une houe pour transformer des copycats pleins compatibles en apparences de chemin et de terre labourée. La Main en laiton de Create vous permet de régler des états visuels comme la couche de neige, l'humidité, l'éclairage du fourneau et la disposition des bibliothèques. Les matériaux de terrain peuvent aussi passer de la forme du copycat au profil abaissé du matériau d'origine.
 
 La première version cible **Minecraft 1.21.1 avec NeoForge**. Create est requis ; Copycats+ est facultatif et ajoute la prise en charge de formes supplémentaires et de profils de terrain connectés.
 

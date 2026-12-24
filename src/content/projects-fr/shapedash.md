@@ -2,7 +2,7 @@
 title: ShapeDash
 category: games
 status: Released
-summary: "Un runner d'arcade en 3D tout en couleurs. Changez de voie, changez de forme et trouvez la bonne forme pour franchir chaque obstacle."
+summary: "Un runner d'arcade en 3D tout en couleurs. Changez de voie et prenez la bonne forme pour franchir chaque obstacle."
 platforms: [Android, Navigateur]
 technologies: [Unity]
 role: "Conception et développement du jeu"
@@ -12,7 +12,7 @@ imageNote: "Visuel promotionnel montrant le coureur qui change de forme pour fra
 featured: true
 order: 1
 links:
-  - label: Google Play
+  - label: Disponible sur Google Play
     url: https://play.google.com/store/apps/details?id=com.SimplyShapedGames.ShapeDash
   - label: Jouer sur Y8
     url: https://y8.com/games/shape_dash

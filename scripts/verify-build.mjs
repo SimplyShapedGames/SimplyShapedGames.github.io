@@ -120,6 +120,7 @@ for (const source of projectSources) {
   const target = `/projects/${id}/`;
   const projectHtml = await readHtml(resolve(root, `projects/${id}/index.html`));
   assertGameStoreActions(projectHtml, id);
+  assertGameStoreActions(await readHtml(resolve(root, `fr/projects/${id}/index.html`)), id, 'fr');
   if (retainedModLinks[id]) assert(projectHtml.includes(`href="${retainedModLinks[id]}"`), `${id}: missing retained mod-download link`);
   assert(home.includes(`href="${target}"`), `${id} not reachable from all creations`);
   assert((await readHtml(resolve(root, `${category}/index.html`))).includes(`href="${target}"`), `${id} missing from category`);
@@ -157,6 +158,13 @@ for (const id of gameDesignProjectIds) {
   assert(html.includes(`href="${pdf}" download`), `${id}: missing original PDF download`);
   assert(html.includes(`href="${pdf}" target="_blank"`), `${id}: missing PDF reader link`);
   assert(html.includes('not a released game'), `${id}: concept status must be explicit`);
+  // The same document in French: French wording, and the file size written the French way ("5,5 Mo").
+  const frenchDocument = await readHtml(resolve(root, `fr/projects/${id}/index.html`));
+  const frenchSize = (await readFile(`src/content/projects-fr/${id}.md`, 'utf8')).match(/^  size: (\d+(?:,\d+)?) Mo$/m)?.[1];
+  assert(frenchSize, `${id}: the French file must give the size in Mo with a decimal comma`);
+  assert.equal(frenchSize.replace(',', '.'), (await readFile(`src/content/projects/${id}.md`, 'utf8')).match(/^  size: (\d+(?:\.\d+)?) MB$/m)?.[1], `${id}: the French and English sizes differ`);
+  assert(frenchDocument.includes(`${frenchSize}\u00a0Mo`) && !/\d\s*MB\b/.test(frenchDocument.replace(/<script\b[\s\S]*?<\/script>/g, '')), `${id}: the French page must show ${frenchSize} Mo, not megabytes in English`);
+  assert(frenchDocument.includes('pas un jeu publié'), `${id}: the French page must say it is a document, not a released game`);
   const bytes = await readFile(resolve(root, '.' + pdf));
   assert.equal(createHash('sha256').update(bytes).digest('hex'), documentHashes.get(id), `${id}: PDF differs from the supplied original`);
   assert(bytes.length < 25 * 1024 * 1024, `${id}: PDF exceeds hosting file limit`);

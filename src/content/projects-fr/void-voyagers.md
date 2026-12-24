@@ -11,13 +11,13 @@ document:
   preview: /documents/game-design/void-voyagers.webp
   language: French
   pages: 11
-  size: 5.5 MB
+  size: 5,5 Mo
   width: 900
   height: 637
 ---
 ## Un signal à suivre
 
-Un explorateur isolé suit un signal de détresse endommagé à travers un système solaire. Réparer l'équipement, rechercher de nouveaux outils et améliorer un vaisseau rendent chaque destination suivante accessible.
+Un explorateur isolé suit un signal de détresse endommagé à travers un système solaire. Réparer l'équipement, mettre au point de nouveaux outils et améliorer un vaisseau rendent chaque destination suivante accessible.
 
 ## Ce que le document explore
 

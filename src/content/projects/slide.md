@@ -11,7 +11,7 @@ icon: slideIcon
 featured: true
 order: 3
 links:
-  - label: Google Play
+  - label: Get it on Google Play
     url: https://play.google.com/store/apps/details?id=com.SimplyShapedGames.Slide_
   - label: Play on Y8
     url: https://y8.com/games/slide_by_simplyshapedgames

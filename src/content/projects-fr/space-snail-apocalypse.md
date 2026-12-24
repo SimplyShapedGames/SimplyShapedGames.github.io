@@ -11,7 +11,7 @@ document:
   preview: /documents/game-design/space-snail-apocalypse.webp
   language: English
   pages: 18
-  size: 1.5 MB
+  size: 1,5 Mo
   period: mars 2019
   width: 900
   height: 696

@@ -11,7 +11,7 @@ document:
   preview: /documents/game-design/aliens-against-peasants.webp
   language: English
   pages: 8
-  size: 3.4 MB
+  size: 3,4 Mo
   width: 900
   height: 1273
 ---
