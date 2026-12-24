@@ -1,4 +1,4 @@
-@font-face { font-family: 'Chewy'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/chewy/Chewy-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Chewy'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/chewy/Chewy-Regular.woff2') format('woff2'); }
 /* The Playroom: shared paper, ink and brush-type foundation.
    Original project media and the geometric SimplyShapedGames mark are retained. */
 @font-face {
@@ -6,7 +6,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/brush/CaveatBrush-Regular.ttf') format('truetype');
+  src: url('/fonts/brush/CaveatBrush-Regular.woff2') format('woff2');
 }
 :root {
   --paper: #fff5df;

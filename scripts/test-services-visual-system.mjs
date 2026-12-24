@@ -16,6 +16,7 @@ test('approved Playroom home uses native plain copy and preserves original proje
   assert.match(home, /<PlayroomWorld \/>/, 'The hero shows the shared world of creations');
   const world = await readFile(new URL('../src/components/PlayroomWorld.astro', import.meta.url), 'utf8');
   assert.match(world, /<img[^>]+class="playroom-world-poster[^"]*"[^>]+src="\/decor\/playroom\/world-hero\.webp\?v=20261223"[^>]+alt=""[^>]+fetchpriority="high"/);
+  for (const scene of ['world-hero', 'world-hero-night']) assert(world.includes(`srcset="/decor/playroom/${scene}-800.webp 800w, /decor/playroom/${scene}-1600.webp 1600w, /decor/playroom/${scene}.webp?v=20261223 3200w"`), `${scene} offers smaller copies to small screens`);
   assert.match(home, /<Image src=\{art\}/, 'Project artwork remains separate from the decorative workshop illustration');
   assert(home.includes('const featuredIds = [\'pieceperfect\', \'copycat-expansion\']'));
   assert(home.includes('const art = projectArtwork(project.data, 1)'));
