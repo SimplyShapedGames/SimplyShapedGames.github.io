@@ -27,7 +27,7 @@ const { Content } = await render(policy);
       </section>}
       <section aria-labelledby="mobile-game-policy-heading">
         <h2 id="mobile-game-policy-heading">{t('SimplyShapedGames mobile-game policy')}</h2>
-        <p>{t('The original game-service policy follows unchanged. It applies to the mobile games, separately from the services website described above.')}{lang === 'fr' ? ' Elle est conservée dans sa version originale en anglais, telle qu’elle a été publiée.' : ''}</p>
+        <p>{t('The game-service policy follows. It applies to the mobile games, separately from the services website described above.')}{lang === 'fr' ? ' Elle est conservée en anglais.' : ''}</p>
         <div lang={lang === 'fr' ? 'en' : undefined}><Content /></div>
       </section>
       <!--/email_off-->

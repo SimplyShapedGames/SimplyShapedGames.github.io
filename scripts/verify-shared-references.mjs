@@ -36,7 +36,7 @@ export function firstDifferentLine(left, right) {
 
 export function gamePolicyTail(source) {
   const normalized = normalizeSharedSource(source);
-  const marker = '*Last updated: September 5, 2026*';
+  const marker = '*Last updated: 5 September 2026*';
   const parts = normalized.split(marker);
   if (parts.length !== 2 || (parts[0] && !parts[0].endsWith('\n'))) throw new Error('privacypolicy.md: expected exactly one original game-policy date marker');
   return marker + parts[1];
