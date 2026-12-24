@@ -21,7 +21,7 @@ Le format panoramique réunit les activités du lieu et ses coordonnées dans un
 
 L'adaptation concilie des textes français lisibles et un format long et horizontal. Les coordonnées, les images des activités du lieu et un QR code aux couleurs de la marque sont disposés pour que le design fonctionne comme une seule pièce sur toute la vitrine.
 
-Le travail affine la mise en page et la typographie d'une création fournie ; il ne revendique pas la paternité de l'identité de marque de Gymboree ni de ses photographies.
+Ma part est la mise en page et la typographie de la création fournie. La marque et les photographies sont celles de Gymboree.
 
 ## La création finale
 

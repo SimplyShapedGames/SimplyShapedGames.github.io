@@ -4,7 +4,8 @@ subtitle: Un jeu d'arcade en 3D où la prochaine ouverture décide de votre proc
 cover-img: /assets/img/GameLogo_ShapeDash.png
 thumbnail-img: /assets/img/GameLogo_ShapeDash.png
 share-img: /assets/img/GameLogo_ShapeDash.png
-tags: [indiegame, publishing]
+wide-image: shapedashBanner
+tags: [games, unity, indiegame, publishing]
 related_projects: [shapedash]
 ---
 

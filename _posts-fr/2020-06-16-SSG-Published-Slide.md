@@ -4,7 +4,7 @@ subtitle: Un glissement, un labyrinthe et la première sortie de SimplyShapedGam
 cover-img: /assets/img/GamePanel_Slide.png
 thumbnail-img: /assets/img/GameLogo_Slide.png
 share-img: /assets/img/GameLogo_Slide.png
-tags: [indiegame, publishing]
+tags: [games, unity, indiegame, publishing]
 related_projects: [slide]
 ---
 

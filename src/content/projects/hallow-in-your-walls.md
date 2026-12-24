@@ -51,6 +51,27 @@ Made by Storm Eckhart (developer), Merwan Hammarlebiod (artist) and Ewann Roux (
 
 AI assisted with code; the team directed the game's design and development.
 
-"Instant Camera" by Nick Slough, via Poly Pizza, is licensed CC BY 3.0. "Voodoo Doll" by Sophie, via Sketchfab, is licensed CC BY 4.0, with the texture edited by the team. The cross icon is by AdhieM on Flaticon.
+- "Instant Camera" by Nick Slough, via Poly Pizza, is licensed CC BY 3.0.
+- "Voodoo Doll" by Sophie, via Sketchfab, is licensed CC BY 4.0, with the texture edited by the team.
+- The cross icon is by AdhieM on Flaticon.
+- The water texture from "running faucet" by Steve A Johnson (Flickr) is licensed CC BY 2.0.
+- The shop uses the PSX Market Pack by 3d0o0 (itch.io).
+- Interface icons are from Lucide (ISC licence), with parts from Feather (MIT).
+- The old cartoons and comics used in the game are in the public domain.
 
-Also licensed CC BY 4.0: "Tap" by Astro-_-; "Bath mixer" by Artkalsin; "Rigged Water Stream" by CivilCookie7892; "Tub - Household Props Challenge - Day 30" by Pixel-bit; "game ready Old floor lamp (lowpoly)" by Sergi Trojanski; "Cigarettes - low poly" by lucamuller2004; "PSX Style Smoking Pack" by wooolvie; "Cigars and Cigarettes" by FrodoUndead; "PSX Lighter" by IIShazlyII; "Lighter PSX" by Bonvikt; "PS1 Style Lightet Fluid" by spatka; "Low-poly Whiskey Bottle" by beasty-pro. The smoking, lighter and bottle models have reduced textures. The water texture from "running faucet" by Steve A Johnson (Flickr) is licensed CC BY 2.0. The shop uses the PSX Market Pack by 3d0o0 (itch.io). Interface icons are from Lucide (ISC licence), with parts from Feather (MIT). The old cartoons and comics used in the game are in the public domain.
+Also licensed CC BY 4.0:
+
+- "Tap" by Astro-_-
+- "Bath mixer" by Artkalsin
+- "Rigged Water Stream" by CivilCookie7892
+- "Tub - Household Props Challenge - Day 30" by Pixel-bit
+- "game ready Old floor lamp (lowpoly)" by Sergi Trojanski
+- "Cigarettes - low poly" by lucamuller2004
+- "PSX Style Smoking Pack" by wooolvie
+- "Cigars and Cigarettes" by FrodoUndead
+- "PSX Lighter" by IIShazlyII
+- "Lighter PSX" by Bonvikt
+- "PS1 Style Lightet Fluid" by spatka
+- "Low-poly Whiskey Bottle" by beasty-pro
+
+The smoking, lighter and bottle models have reduced textures.

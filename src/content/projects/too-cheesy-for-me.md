@@ -24,4 +24,4 @@ A scientist brings cheese to life, and his creations take over the world. Humani
 
 This second-year personal project at ARIES combines a comic setting with an old-style, top-down action game. The assignment involved defining a universe, scenario, gameplay mechanics and level-design examples, alongside a prototype requirement.
 
-The document records the concept and its design intentions. The PDF is a student design document, not a game download or a claim of current availability.
+The document records the concept and its design intentions. It is a design document I wrote as a student, not a game to download.

@@ -4,7 +4,7 @@ subtitle: Colour-matching puzzles, time to think and a robot companion.
 cover-img: /assets/img/Sprite_GameFeature2.png
 thumbnail-img: /assets/img/Sprite_GameLogo2.png
 share-img: /assets/img/Sprite_GameLogo2.png
-tags: [indiegame, publishing]
+tags: [games, unity, indiegame, publishing]
 related_projects: [pieceperfect]
 ---
 

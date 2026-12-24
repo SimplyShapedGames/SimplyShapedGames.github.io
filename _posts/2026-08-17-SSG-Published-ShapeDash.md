@@ -4,7 +4,8 @@ subtitle: A 3D arcade runner where the next opening decides your next form.
 cover-img: /assets/img/GameLogo_ShapeDash.png
 thumbnail-img: /assets/img/GameLogo_ShapeDash.png
 share-img: /assets/img/GameLogo_ShapeDash.png
-tags: [indiegame, publishing]
+wide-image: shapedashBanner
+tags: [games, unity, indiegame, publishing]
 related_projects: [shapedash]
 ---
 

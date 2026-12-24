@@ -13,7 +13,7 @@ order: 6
 gallery:
   - image: gymboreeReopening
     alt: "Visuel français de la campagne de réouverture de Gymboree, en orange, avec une photo d'enfants en train de jouer"
-    caption: "Travail d'impression associé : visuel en format paysage de la campagne de réouverture. Ce n'est ni une capture d'écran du site ni une offre en cours."
+    caption: "Travail d'impression associé : visuel en format paysage de la campagne de réouverture."
   - image: sticker
     alt: "Le design final, panoramique et orange, de l'autocollant de vitrine de Gymboree Genève"
     caption: "Travail d'impression associé : l'adaptation finale de l'autocollant de vitrine de Genève."

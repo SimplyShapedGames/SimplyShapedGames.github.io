@@ -26,6 +26,6 @@ The design moves from the Gymboree identity and reopening headline to practical 
 
 ## Adapting existing material
 
-This work arranged supplied Gymboree branding and photography for the Geneva venue. It does not claim authorship of Gymboree's brand identity or the underlying photographs.
+This work arranged supplied Gymboree branding and photography for the Geneva venue. The brand identity and the photographs are Gymboree's.
 
 The campaign date and contact information are preserved as part of the completed design and should not be treated as a current offer.

@@ -13,7 +13,7 @@ order: 6
 gallery:
   - image: gymboreeReopening
     alt: French Gymboree reopening campaign artwork in orange with a children's play photograph
-    caption: "Related print work: landscape artwork from the reopening campaign. Not a website screenshot or a current offer."
+    caption: "Related print work: landscape artwork from the reopening campaign."
   - image: sticker
     alt: The final panoramic orange Gymboree Geneva window sticker design
     caption: "Related print work: the final Geneva window-sticker adaptation."

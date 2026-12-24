@@ -26,6 +26,6 @@ Le design va de l'identité Gymboree et du titre de réouverture aux information
 
 ## Adapter un matériel existant
 
-Ce travail a consisté à mettre en page l'identité visuelle et les photographies Gymboree fournies pour le lieu de Genève. Il ne revendique pas la paternité de l'identité de marque de Gymboree ni des photographies d'origine.
+Ce travail a consisté à mettre en page l'identité visuelle et les photographies Gymboree fournies pour le lieu de Genève. L'identité de marque et les photographies sont celles de Gymboree.
 
 La date de la campagne et les coordonnées sont conservées dans le design terminé et ne doivent pas être considérées comme une offre en cours.

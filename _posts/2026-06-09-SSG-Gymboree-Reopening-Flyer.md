@@ -15,6 +15,6 @@ Orange, red and yellow sections keep the practical details distinct while bringi
 
 The dates and contact details are preserved as part of the finished design. The September trial-class message is historical campaign content, not a current offer.
 
-This was layout and adaptation work using supplied Gymboree branding and photography; it does not claim authorship of the underlying identity or images.
+My part was the layout and the adaptation. The branding and the photographs were supplied by Gymboree and are theirs.
 
 [See the complete portrait flyer](/projects/gymboree-reopening-flyer/).

@@ -51,6 +51,27 @@ Créé par Storm Eckhart (développeur), Merwan Hammarlebiod (artiste) et Ewann 
 
 Une IA a aidé pour le code ; l'équipe a dirigé la conception et le développement du jeu.
 
-« Instant Camera » par Nick Slough, via Poly Pizza, est sous licence CC BY 3.0. « Voodoo Doll » par Sophie, via Sketchfab, est sous licence CC BY 4.0, avec la texture retouchée par l'équipe. L'icône de croix est d'AdhieM, sur Flaticon.
+- « Instant Camera » par Nick Slough, via Poly Pizza, est sous licence CC BY 3.0.
+- « Voodoo Doll » par Sophie, via Sketchfab, est sous licence CC BY 4.0, avec la texture retouchée par l'équipe.
+- L'icône de croix est d'AdhieM, sur Flaticon.
+- La texture d'eau tirée de « running faucet » par Steve A Johnson (Flickr) est sous licence CC BY 2.0.
+- La boutique utilise le PSX Market Pack de 3d0o0 (itch.io).
+- Les icônes d'interface viennent de Lucide (licence ISC), avec des éléments de Feather (MIT).
+- Les vieux dessins animés et les BD utilisés dans le jeu sont dans le domaine public.
 
-Également sous licence CC BY 4.0 : « Tap » par Astro-_- ; « Bath mixer » par Artkalsin ; « Rigged Water Stream » par CivilCookie7892 ; « Tub - Household Props Challenge - Day 30 » par Pixel-bit ; « game ready Old floor lamp (lowpoly) » par Sergi Trojanski ; « Cigarettes - low poly » par lucamuller2004 ; « PSX Style Smoking Pack » par wooolvie ; « Cigars and Cigarettes » par FrodoUndead ; « PSX Lighter » par IIShazlyII ; « Lighter PSX » par Bonvikt ; « PS1 Style Lightet Fluid » par spatka ; « Low-poly Whiskey Bottle » par beasty-pro. Les textures des modèles liés au tabac, des briquets et de la bouteille ont été réduites. La texture d'eau tirée de « running faucet » par Steve A Johnson (Flickr) est sous licence CC BY 2.0. La boutique utilise le PSX Market Pack de 3d0o0 (itch.io). Les icônes d'interface viennent de Lucide (licence ISC), avec des éléments de Feather (MIT). Les vieux dessins animés et les BD utilisés dans le jeu sont dans le domaine public.
+Également sous licence CC BY 4.0 :
+
+- « Tap » par Astro-_-
+- « Bath mixer » par Artkalsin
+- « Rigged Water Stream » par CivilCookie7892
+- « Tub - Household Props Challenge - Day 30 » par Pixel-bit
+- « game ready Old floor lamp (lowpoly) » par Sergi Trojanski
+- « Cigarettes - low poly » par lucamuller2004
+- « PSX Style Smoking Pack » par wooolvie
+- « Cigars and Cigarettes » par FrodoUndead
+- « PSX Lighter » par IIShazlyII
+- « Lighter PSX » par Bonvikt
+- « PS1 Style Lightet Fluid » par spatka
+- « Low-poly Whiskey Bottle » par beasty-pro
+
+Les textures des modèles liés au tabac, des briquets et de la bouteille ont été réduites.

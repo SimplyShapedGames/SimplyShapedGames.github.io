@@ -21,7 +21,7 @@ The panoramic format brings the venue's activities and contact details together 
 
 The adaptation balances readable French wording with the long, horizontal format. Contact information, the venue's activity imagery and a branded QR code are arranged so the design works as one piece across the window.
 
-The work refines the layout and typography of supplied artwork; it does not claim authorship of Gymboree's underlying brand or photographs.
+My part is the layout and the typography of the supplied artwork. The brand and the photographs are Gymboree's.
 
 ## The finished artwork
 

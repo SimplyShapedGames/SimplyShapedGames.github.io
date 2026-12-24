@@ -117,7 +117,7 @@ export const fr: Record<string, string> = {
   'SimplyShapedGames website privacy, the original mobile-game policy and data deletion contact.': 'Confidentialité du site SimplyShapedGames, politique d’origine des jeux mobiles et contact pour la suppression des données.',
   'Privacy policy': 'Politique de confidentialité',
   'SimplyShapedGames mobile-game policy': 'Politique des jeux mobiles de SimplyShapedGames',
-  'The original game-service policy follows unchanged. It applies to the mobile games, separately from the services website described above.': 'La politique d’origine du service de jeux suit, sans modification. Elle s’applique aux jeux mobiles, séparément du site de services décrit ci-dessus.',
+  'The game-service policy follows. It applies to the mobile games, separately from the services website described above.': 'La politique du service de jeux suit. Elle s’applique aux jeux mobiles, séparément du site de services décrit ci-dessus.',
   // legal notice
   'Publisher, registration numbers, contact address and host of simplyshapedgames.fr, the SimplyShapedGames website.': 'Éditeur, numéros d’immatriculation, adresse de contact et hébergeur de simplyshapedgames.fr, le site de SimplyShapedGames.',
   'Publisher': 'Éditeur du site',
@@ -217,6 +217,8 @@ export const fr: Record<string, string> = {
 };
 // Journal tags as shown on French pages. The tag itself (in addresses and in the feed) stays as written in the post.
 export const frTags: Record<string, string> = {
+  games: 'jeux',
+  unity: 'unity',
   indiegame: 'jeuindé',
   publishing: 'sortie',
   mods: 'mods',

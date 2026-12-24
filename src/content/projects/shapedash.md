@@ -34,4 +34,4 @@ Colourful 3D artwork carries the same circle-and-square visual language that run
 
 Built in Unity and released for Android, it is the third mobile game from SimplyShapedGames.
 
-It also runs in your browser on Y8 and Playgama. The links above lead to the game's pages. The featured image is promotional artwork, not a gameplay screenshot.
+It also runs in your browser on Y8 and Playgama. The links above lead to the game's pages. The main picture is promotional artwork.

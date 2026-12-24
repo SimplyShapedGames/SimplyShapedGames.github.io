@@ -15,6 +15,6 @@ Des sections orange, rouge et jaune distinguent bien les informations pratiques,
 
 Les dates et les coordonnées sont conservées telles quelles dans le design final. Le message sur le cours d'essai de septembre est un contenu de campagne passé, pas une offre actuelle.
 
-Il s'agissait d'un travail de mise en page et d'adaptation à partir de l'image de marque et des photographies fournies par Gymboree. Je ne revendique pas la paternité de l'identité ni des images d'origine.
+Ma part a été la mise en page et l'adaptation. L'image de marque et les photographies ont été fournies par Gymboree et lui appartiennent.
 
 [Voir le flyer portrait en entier](/projects/gymboree-reopening-flyer/).

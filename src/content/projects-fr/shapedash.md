@@ -34,4 +34,4 @@ Des graphismes 3D colorés prolongent le langage visuel de cercles et de carrés
 
 Conçu avec Unity et publié sur Android, c'est le troisième jeu mobile de SimplyShapedGames.
 
-Il se joue aussi dans le navigateur sur Y8 et Playgama. Les liens ci-dessus mènent aux pages du jeu. L'image mise en avant est un visuel promotionnel, et non une capture d'écran du jeu.
+Il se joue aussi dans le navigateur sur Y8 et Playgama. Les liens ci-dessus mènent aux pages du jeu. L'image principale est un visuel promotionnel.
