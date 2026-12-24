@@ -10,12 +10,12 @@
 *.yml text eol=lf
 
 # Git related files
-.gittattributes text eol=lf
+.gitattributes text eol=lf
 .gitignore text eol=lf
 .gitkeep text eol=lf
 
-# Github specific fies
-LICENCE text eol=lf
+# GitHub specific files
+LICENSE text eol=lf
 
 # Docker specific files
 Dockerfile text eol=lf

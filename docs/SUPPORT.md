@@ -1,36 +1,16 @@
-# Optional Patreon support
+# Support page and Patreon
 
-The `/support/` page is linked quietly from the site footer. It explains that
-support is optional, existing public mods remain free, and memberships do not
-promise a fixed release schedule or custom development. It links to the short address `/patreon/`, which Cloudflare redirects (302) to
-the Patreon page. The target is set once, in `shortLinks` in
-`scripts/cloudflare-pages.mjs`; the build writes the four redirect rules
-(`/patreon`, `/patreon/`, `/fr/patreon`, `/fr/patreon/`) into `_redirects`.
-The redirect only works on Cloudflare, not in the local preview. There are no
-Patreon embeds, tracking scripts or third-party image requests.
+The `/support/` page is linked quietly from the site footer. It says that the games and mods are free, that the source files are on Patreon, and that membership does not promise a release schedule or custom work. There are no Patreon embeds, tracking scripts or third-party image requests.
 
-## Asset provenance
+## The short link
 
-- `public/support/patreon-symbol.png`: official Patreon symbol, unchanged,
-  downloaded from the assets offered at `https://www.patreon.com/brand` on
-  6 October 2026. Source:
-  `https://c14.patreon.com/thumbnail_Patreon_Symbol_6fff9723d3.png`.
-- `public/support/patreon-qr.svg`: generated locally with ReportLab
-  `QrCodeWidget`, error correction M and four-module border. Encodes the
-  same Patreon URL above. The page provides a regular link alongside the QR
-  code and keeps a white background in both colour themes.
+Every Patreon link on the site goes to the short address `/patreon/`, which Cloudflare redirects (302) to the Patreon page. The target is set once, in `shortLinks` in `src/lib/short-links.mjs`. The build writes the four redirect rules (`/patreon`, `/patreon/`, `/fr/patreon`, `/fr/patreon/`) into `_redirects` (`scripts/cloudflare-pages.mjs`). The redirect only works on Cloudflare, not in the local preview.
 
-Keep prices and membership descriptions aligned with the live Patreon tiers.
-Do not imply that supporting is required to download or use existing public mods.
+The support page prints the short address (`simplyshapedgames.fr/patreon`) and its QR code holds the same address, so repointing the short link moves both. A test reads the QR code file and fails if it holds anything else.
 
-## Reference impact
+## Files
 
-- Updated locally: Games footer, support page and local supporting assets.
-- Existing game/mod names, downloads, journal records, metadata, family links,
-  public contact addresses and game functionality remain unchanged.
-- Parent and Sites repositories: this is Games-only optional support; no
-  rebrand, shared creation description or shared asset change is introduced.
-- Relevant mod-distribution listings and Patreon publication are handled by
-  the coordinating Money task, separately from this website source change.
-- Deployment is a separate action; a passing local build does not mean the
-  public website has been updated.
+- `public/support/patreon-symbol.png`: official Patreon symbol, unchanged, downloaded from the assets offered at `https://www.patreon.com/brand` on 6 October 2026. Source: `https://c14.patreon.com/thumbnail_Patreon_Symbol_6fff9723d3.png`.
+- `public/support/patreon-qr.svg`: made with the Python library segno (error correction M, a two-module white border, 8 pixels a module, black on white). It holds `https://simplyshapedgames.fr/patreon/`. To make it again: `segno.make(address, error='m', micro=False, boost_error=False)`, saved with `scale=8, border=2, light='#fff', dark='#000', svgclass='segno', lineclass='qrline'`, then add `viewBox="0 0 264 264"` next to the width and height. The page keeps a white background behind it in both colour themes and gives a normal link next to it.
+
+Keep the prices and membership descriptions on the page in step with the Patreon tiers. Do not imply that paying is needed to download or use the public mods.
