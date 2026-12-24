@@ -6,11 +6,11 @@ export const googlePlayLinks = Object.freeze({
   slide: 'https://play.google.com/store/apps/details?id=com.SimplyShapedGames.Slide_',
 });
 
-// Web versions published on game portals (checked live on 22 December 2026).
+// Web versions published on game portals (checked live on 22 December 2026; the Y8 addresses are the www ones Y8 redirects to, checked on 24 December 2026).
 export const browserGameLinks = Object.freeze({
-  shapedash: ['https://y8.com/games/shape_dash', 'https://playgama.com/game/shapedash'],
-  pieceperfect: ['https://y8.com/games/pieceperfect', 'https://playgama.com/game/pieceperfect'],
-  slide: ['https://y8.com/games/slide_by_simplyshapedgames', 'https://simplyshapedgames.itch.io/slide'],
+  shapedash: ['https://www.y8.com/games/shape_dash', 'https://playgama.com/game/shapedash'],
+  pieceperfect: ['https://www.y8.com/games/pieceperfect', 'https://playgama.com/game/pieceperfect'],
+  slide: ['https://www.y8.com/games/slide_by_simplyshapedgames', 'https://simplyshapedgames.itch.io/slide'],
 });
 export const gameActionLinks = id => [googlePlayLinks[id], ...browserGameLinks[id]];
 

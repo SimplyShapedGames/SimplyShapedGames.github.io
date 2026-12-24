@@ -14,7 +14,7 @@ links:
   - label: Get it on Google Play
     url: https://play.google.com/store/apps/details?id=com.SimplyShapedGames.PiecePerfect
   - label: Play on Y8
-    url: https://y8.com/games/pieceperfect
+    url: https://www.y8.com/games/pieceperfect
   - label: Play on Playgama
     url: https://playgama.com/game/pieceperfect
 related: [shapedash, slide]

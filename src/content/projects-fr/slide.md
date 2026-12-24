@@ -14,7 +14,7 @@ links:
   - label: Disponible sur Google Play
     url: https://play.google.com/store/apps/details?id=com.SimplyShapedGames.Slide_
   - label: Jouer sur Y8
-    url: https://y8.com/games/slide_by_simplyshapedgames
+    url: https://www.y8.com/games/slide_by_simplyshapedgames
   - label: Jouer sur itch.io
     url: https://simplyshapedgames.itch.io/slide
 related: [shapedash, pieceperfect]

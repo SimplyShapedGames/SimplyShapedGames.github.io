@@ -15,7 +15,7 @@ links:
   - label: Play on itch.io
     url: https://simplyshapedgames.itch.io/hallow-in-your-walls
   - label: Play on Y8
-    url: https://y8.com/games/hallow-in_your_walls
+    url: https://www.y8.com/games/hallow-in_your_walls
 gallery:
   - image: hallowKitchenWindow
     caption: "At night, the hunter waits at the kitchen window."
