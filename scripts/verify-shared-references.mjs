@@ -1,6 +1,7 @@
 // Local coordination check only: build each independent site first, then run
 // node scripts/verify-shared-references.mjs --portfolio <SS root> --sites <SSS root>
 // No other repository is required by a site's normal build or public runtime.
+import { existsSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { dirname, isAbsolute, relative, resolve, posix } from 'node:path';
@@ -255,7 +256,8 @@ export async function verifySharedReferences({ games, portfolio, sites }) {
   }
   const extraAssets = [
     ...['320', '640'].flatMap(size => ['SS', 'SSS'].map(label => ['SSG', `public/portraits/storm-eckhart-smiling-2026-${size}.webp`, label, `public/portraits/storm-eckhart-smiling-2026-${size}.webp`])),
-    ['SS', 'src/assets/projects/gymboree-website.png', 'SSS', 'public/images/gymboree-geneva.png'],
+    // SimplyShapedSites keeps this original outside its public folder since its December 2026 audit; older checkouts still have it in public/images.
+    ['SS', 'src/assets/projects/gymboree-website.png', 'SSS', existsSync(resolve(roots.SSS, 'source-assets/gymboree-geneva.png')) ? 'source-assets/gymboree-geneva.png' : 'public/images/gymboree-geneva.png'],
   ];
   for (const [leftLabel, leftPath, rightLabel, rightPath] of extraAssets) {
     const a = await readScoped(roots[leftLabel], leftPath, leftLabel, issues, true);
