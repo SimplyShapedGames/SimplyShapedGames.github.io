@@ -180,3 +180,5 @@
 /* Phones: the sky fills the whole hero too, so the title and subtitle sit on the sky like on desktop. */
 @media(max-width:760px){.playroom-world{top:0;height:auto;background:#2278b6}:root[data-theme=dark] .playroom-world{background:#162e5f}.playroom-world-poster{top:auto;bottom:0;height:50%;object-position:94% 100%}.playroom-world::after{background:linear-gradient(0deg,var(--paper) 0%,transparent 4%)}}
 @media(max-width:540px){.playroom-world{height:auto}}
+/* Tablets and small laptops: the whole picture sits at the bottom of the hero, on the sky colour, so the title, the sentence and the button stay clear of the islands. */
+@media(min-width:761px) and (max-width:1199px){.playroom-hero{min-height:0}.playroom-hero-inner{padding:55px 0 120px}.playroom-introduction{width:44%}.playroom-introduction h1{font-size:clamp(4rem,9vw,9rem)}.playroom-world{background:#2278b6}:root[data-theme=dark] .playroom-world{background:#162e5f}.playroom-world-poster{top:auto;height:auto;aspect-ratio:3200/1312;object-position:100% 100%}}
