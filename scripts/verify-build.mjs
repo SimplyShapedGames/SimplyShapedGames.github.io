@@ -10,6 +10,7 @@ import { imageMetadata } from './image-metadata.mjs';
 import { gameProjectIds, movedProjectIds, movedPostIds, publicGameProjects, publicGamePosts, homeCatalogueCounts, verifyRedirects, verifyPreservedGameSources } from './site-contract.mjs';
 import { assertNoShowcaseMedia, assertGameStoreActions, retainedModLinks } from './game-link-contract.mjs';
 import { frenchTypographyProblems } from './french-text-guard.mjs';
+import { missingAssets, unreferencedAssets } from './build-output.mjs';
 
 const root = resolve('dist');
 const origin = 'https://simplyshapedgames.fr';
@@ -284,6 +285,8 @@ for (const file of htmlFiles) {
   if (!path.startsWith('fr/')) continue;
   for (const problem of frenchTypographyProblems(await readHtml(file))) errors.push(`${path}: ${problem}`);
 }
+errors.push(...(await missingAssets(root)).map(issue => `Missing built file: ${issue}`));
+errors.push(...(await unreferencedAssets(root)).map(path => `Unused file left in the output: ${path}`));
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 await verifyPrivacy();
 await import('./verify-square-previews.mjs');

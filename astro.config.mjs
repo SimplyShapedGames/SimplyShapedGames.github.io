@@ -3,6 +3,8 @@ import sitemap from '@astrojs/sitemap';
 import { cp, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { mergePagesRedirects } from './scripts/cloudflare-pages.mjs';
 import { publicGamePosts, verifyRedirects } from './scripts/site-contract.mjs';
+import { pruneUnusedAssets } from './scripts/build-output.mjs';
+import { fileURLToPath } from 'node:url';
 
 // Keep the legacy URLs for advertising verification and shared article images.
 // Only these files of assets/img/ are public: the five images the journal posts
@@ -46,6 +48,9 @@ function preservePublicFiles() {
         await verifyRedirects();
         const migrations = await readFile(new URL('./public/_redirects', import.meta.url), 'utf8');
         await writeFile(new URL('_redirects', dir), mergePagesRedirects(migrations, await publicGamePosts()));
+        // The build copies every imported original into _astro/, used or not: remove the ones no page, style or script names.
+        const removed = await pruneUnusedAssets(fileURLToPath(dir));
+        console.log(`Removed ${removed.length} unused files from _astro/.`);
       }
     }
   };

@@ -4,6 +4,7 @@ import { lstat, mkdir, mkdtemp, readFile, readdir, rm, symlink, truncate, writeF
 import { basename, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { assertPublishablePath, collectPagesFiles, createPostRedirects, createShortLinkRedirects, limits, mergePagesRedirects, packagePages, shortLinks, verifyPagesHosting } from './cloudflare-pages.mjs';
+import { missingAssets, pruneUnusedAssets, unreferencedAssets } from './build-output.mjs';
 import { keptPostIds, publicGamePosts, verifyPreservedGameSources, verifyRedirects } from './site-contract.mjs';
 
 const sourceHeaders = (await readFile('public/_headers', 'utf8')).replaceAll('\r\n', '\n');
@@ -194,4 +195,30 @@ test('the 30 non-game redirects remain exact and merge with only the 24 retained
   assert(rules.filter(line => line.endsWith(' 302')).every(line => line.split(' ')[1] === shortLinks.patreon));
   assert(!rules.some(line => /^\/(?:privacypolicy|app-ads\.txt)/.test(line)));
   assert.throws(() => mergePagesRedirects('/2020-06-16-ssg-published-slide /unexpected/ 301\n', ['2020-06-16-SSG-Published-Slide.md']), /conflicts/);
+});
+
+test('the build removes imported originals no page uses, and never a file still in use', async t => {
+  const { distRoot } = await fixture(t);
+  await mkdir(resolve(distRoot, '_astro'));
+  const assets = {
+    'cover.Ab12.webp': 'used as src', 'cover.Cd34.webp': 'used in srcset', 'share.Ef56.jpg': 'used as sharing picture', 'font.Gh78.woff2': 'used by inline style',
+    'page.Ij90.css': 'body{background:url(/_astro/pattern.Kl12.png)}', 'pattern.Kl12.png': 'used by the stylesheet', 'page.Mn34.js': 'import"./chunk.Op56.js";', 'chunk.Op56.js': 'export{}',
+    'original.Qr78.png': 'imported original that no page uses', 'unused.St90.woff': 'font file no style names',
+  };
+  await Promise.all(Object.entries(assets).map(([name, content]) => writeFile(resolve(distRoot, '_astro', name), content)));
+  await writeFile(resolve(distRoot, 'index.html'), baseFiles['index.html']
+    + '<meta property="og:image" content="https://simplyshapedgames.fr/_astro/share.Ef56.jpg"><style>@font-face{src:url(/_astro/font.Gh78.woff2)}</style>'
+    + '<link rel="stylesheet" href="/_astro/page.Mn34.css"><link rel="stylesheet" href="/_astro/page.Ij90.css"><script type="module" src="/_astro/page.Mn34.js"></script>'
+    + '<img src="/_astro/cover.Ab12.webp" srcset="/_astro/cover.Cd34.webp 640w, /_astro/cover.Ab12.webp 1000w">');
+  assert.deepEqual(await missingAssets(distRoot), ['index.html: /_astro/page.Mn34.css'], 'An address with no file behind it is reported');
+  await writeFile(resolve(distRoot, '_astro', 'page.Mn34.css'), 'main{display:block}');
+  assert.deepEqual(await missingAssets(distRoot), []);
+  assert.deepEqual(await unreferencedAssets(distRoot), ['_astro/original.Qr78.png', '_astro/unused.St90.woff']);
+  assert.deepEqual(await pruneUnusedAssets(distRoot), ['_astro/original.Qr78.png', '_astro/unused.St90.woff']);
+  assert.deepEqual((await readdir(resolve(distRoot, '_astro'))).sort(), [...Object.keys(assets).filter(name => !/^(?:original|unused)\./.test(name)), 'page.Mn34.css'].sort(), 'Everything a page, style or script names is kept');
+  assert.deepEqual(await unreferencedAssets(distRoot), []);
+  assert.deepEqual(await missingAssets(distRoot), []);
+  await rm(resolve(distRoot, '_astro', 'chunk.Op56.js'));
+  await rm(resolve(distRoot, '_astro', 'cover.Cd34.webp'));
+  assert.deepEqual(await missingAssets(distRoot), ['index.html: /_astro/cover.Cd34.webp'], 'A removed file that a page still names fails the build check');
 });
