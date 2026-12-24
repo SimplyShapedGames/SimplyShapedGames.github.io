@@ -28,7 +28,7 @@ If collections are first added while Astro 7.3.1 is already running, fully stop 
 
 ## Add a creation
 
-Copy an entry in `src/content/projects/` to a new slug-named Markdown file. Its filename becomes `/projects/your-slug/`. Required fields are title, category, status, summary, role and order. Categories: `games`, `mods`, `websites`, `design`. Statuses: `Released`, `In development`, `Ongoing maintenance`, `Completed`.
+Copy an entry in `src/content/projects/` to a new slug-named Markdown file. Its filename becomes `/projects/your-slug/`. Required fields are title, category, status, summary, role and order. Categories shown on this site: `games`, `mods`, `game-design`. The schema also accepts `websites` and `design`, for the entries that now live on the parent portfolio. Statuses: `Released`, `In development`, `Ongoing maintenance`, `Completed`.
 
 Optional fields: platforms, technologies, kind, cover, icon, imageNote, gallery, links, related, featured and published. `kind` is the short label shown under a mod's name on the home and category lists (for example `Left 4 Dead 2 mutation`); write it in the language of the content file. Keep unpublished ideas and their artwork outside the public source folders, in the ignored `.private/` folder. `published: false` and `In development` are excluded from every page and search, but hiding a record alone is not sufficient privacy if its source is committed to a public repository. `featured` is kept so the content files stay identical to the parent portfolio's copies; this site does not read it. The Markdown below the metadata becomes the project description.
 
@@ -72,11 +72,9 @@ Keep adding posts to `_posts/YYYY-MM-DD-Title.md`. The three original Android ga
 
 Retained game posts use original-case canonical URLs. Linux can generate both case variants; Windows may store only one physical directory. Cloudflare `_redirects` therefore appends explicit lowercase-to-canonical rules for the six retained posts, twelve for the English journal and twelve for the French one, keeping Windows-built uploads compatible. It also appends the four short-link rules for `/patreon`. The thirty existing non-game redirects to SimplyShaped remain unchanged. No game privacy or advertising redirect is permitted.
 
-`/aboutme/`, `/privacypolicy/`, `/tags/`, their `.html` aliases, `/feed.xml`, `/app-ads.txt`, `/assets/img/*` and the custom domain are retained. The root privacy policy remains the source; its opening game examples now list released titles only, with the terms otherwise unchanged. The domain and advertising file remain root sources and are copied without modification. Generated copies in `public/` are ignored by Git.
+`/aboutme/`, `/privacypolicy/`, `/tags/`, their `.html` aliases, `/feed.xml`, `/app-ads.txt`, the six legacy images under `/assets/img/` (listed in `astro.config.mjs`) and the custom domain are retained. The root privacy policy remains the source; its opening game examples now list released titles only, with the terms otherwise unchanged. The domain and advertising file remain root sources and are copied without modification. Generated copies in `public/` are ignored by Git.
 
-The old Jekyll theme sources are retained as migration reference; Astro builds only `src/`, the selected content collections and `public/`. Do not edit the old layouts for new site changes. Its LICENSE remains in place.
-
-The old Jekyll RSS template is preserved at `docs/legacy/feed.xml`. Leaving it at the repository root makes Vite serve that unprocessed template instead of the Astro `/feed.xml` endpoint during development.
+The old Jekyll theme sources (layouts, includes, styles, scripts, demo images and the old RSS template) were removed in December 2026; they remain in the Git history. Astro builds only `src/`, the selected content collections and `public/`. The theme's LICENSE remains in place. Do not put a `feed.xml` file at the repository root: Vite would serve it in development instead of the Astro `/feed.xml` endpoint.
 
 ## Publish when approved
 

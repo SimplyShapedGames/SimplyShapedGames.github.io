@@ -6,18 +6,13 @@
 *.css text eol=lf
 *.js text eol=lf
 
-# Jekyll related files
+# YAML files
 *.yml text eol=lf
 
 # Git related files
 .gittattributes text eol=lf
 .gitignore text eol=lf
 .gitkeep text eol=lf
-
-# Ruby files
-*.rb text eol=lf
-Gemfile text eol=lf
-Gemfile.lock text eol=lf
 
 # Github specific fies
 LICENCE text eol=lf
