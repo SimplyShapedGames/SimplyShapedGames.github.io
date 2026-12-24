@@ -6,6 +6,7 @@ summary: "Un changement d'ambiance troublant : les cris passifs de la Witch devi
 platforms: [Left 4 Dead 2]
 technologies: [Source, Audio]
 role: "Conception et implémentation d'un mod sonore"
+kind: Mod sonore pour Left 4 Dead 2
 cover: witch
 icon: witchIcon
 order: 5

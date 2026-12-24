@@ -6,6 +6,7 @@ summary: "Un coup et c'est la mort. Deux mutations coop pour Left 4 Dead 2, sans
 platforms: [Left 4 Dead 2]
 technologies: [Source, Scripts]
 role: "Conception et script de mutations"
+kind: Mutation pour Left 4 Dead 2
 cover: oneHitCover
 icon: oneHitIcon
 order: 6

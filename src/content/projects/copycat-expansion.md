@@ -6,6 +6,7 @@ summary: Shape paths, till farmland and change decorative material states on Cre
 platforms: [Minecraft]
 technologies: [NeoForge, Create]
 role: Mod design and development
+kind: Minecraft mod
 cover: copycatMaterials
 icon: copycat
 imageNote: In-game overview of material appearances across different copycat shapes.

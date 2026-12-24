@@ -6,6 +6,7 @@ summary: One hit and you're dead. Two co-op mutations for Left 4 Dead 2 with no 
 platforms: [Left 4 Dead 2]
 technologies: [Source, Scripts]
 role: Mutation design and scripting
+kind: Left 4 Dead 2 mutation
 cover: oneHitCover
 icon: oneHitIcon
 order: 6

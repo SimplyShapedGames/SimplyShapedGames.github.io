@@ -6,6 +6,7 @@ summary: "Aménagez des chemins, labourez la terre et changez l'état de matéri
 platforms: [Minecraft]
 technologies: [NeoForge, Create]
 role: "Conception et développement du mod"
+kind: Mod Minecraft
 cover: copycatMaterials
 icon: copycat
 imageNote: "Aperçu en jeu de l'apparence des matériaux sur différentes formes de copycats."

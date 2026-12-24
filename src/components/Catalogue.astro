@@ -1,5 +1,5 @@
 ---
-import { allProjects, gameKind, type Category } from '../lib/catalogue';
+import { allProjects, categoryLabel, gameKind, type Category } from '../lib/catalogue';
 import { documentLanguage, langOf, localePath, makeT } from '../lib/i18n';
 import { projectArtwork } from '../lib/art';
 import SquarePreview from './SquarePreview.astro';
@@ -79,7 +79,7 @@ const homeProjects = [...projects].sort((a, b) => {
     if (!art || art.width !== art.height) throw new Error(`${project.id} needs a square catalogue icon`);
     return <a class="work-mod" href={lp(`/projects/${project.id}/`)} data-work-item="mods">
       <div class="work-mod-art"><SquarePreview src={art} alt={`${project.data.title} ${t('icon')}`} widths={[160, 320]} sizes="(max-width: 640px) 64px, 88px" /></div>
-      <div><h3>{project.data.title}</h3><p>{project.id === 'copycat-expansion' ? t('Minecraft mod') : t('Left 4 Dead 2 sound mod')}</p></div><Arrow />
+      <div><h3>{project.data.title}</h3><p>{project.data.kind ?? categoryLabel(project.data.category, lang)}</p></div><Arrow />
     </a>;
   })}</div>}
 </section>

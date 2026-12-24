@@ -6,7 +6,7 @@ const projectSchema = z.object({
     title: z.string(), category: z.enum(['games', 'mods', 'game-design', 'websites', 'design']),
     status: z.enum(['Released', 'In development', 'Ongoing maintenance', 'Completed']),
     summary: z.string(), platforms: z.array(z.string()).default([]), technologies: z.array(z.string()).default([]),
-    role: z.string(), cover: z.string().optional(), icon: z.string().optional(), imageNote: z.string().optional(),
+    role: z.string(), kind: z.string().optional(), cover: z.string().optional(), icon: z.string().optional(), imageNote: z.string().optional(),
     featured: z.boolean().default(false), order: z.number(),
     document: z.object({
       file: z.string().startsWith('/documents/game-design/').endsWith('.pdf'),

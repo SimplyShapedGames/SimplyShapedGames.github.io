@@ -6,6 +6,7 @@ summary: An unsettling change of mood. The Witch's idle cries become eerie laugh
 platforms: [Left 4 Dead 2]
 technologies: [Source, Audio]
 role: Sound mod design and implementation
+kind: Left 4 Dead 2 sound mod
 cover: witch
 icon: witchIcon
 order: 5
