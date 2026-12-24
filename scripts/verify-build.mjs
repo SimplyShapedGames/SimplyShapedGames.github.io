@@ -20,6 +20,8 @@ const htmlFiles = files.filter(file => file.endsWith('.html'));
 const decode = text => text.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
 const readHtml = async file => { if (!htmlCache.has(file)) htmlCache.set(file, await readFile(file, 'utf8')); return htmlCache.get(file); };
 let checkedLinks = 0;
+// A link may point at an address that Cloudflare redirects (a short link or a moved page) instead of a file.
+const redirectSources = new Set((await readFile(resolve(root, '_redirects'), 'utf8')).split(/\r?\n/).map(line => line.trim()).filter(line => line && !line.startsWith('#')).map(line => line.split(/\s+/)[0]));
 for (const file of htmlFiles) {
   const html = await readHtml(file);
   const path = '/' + relative(root, file).replaceAll('\\','/').replace(/index\.html$/, '');
@@ -46,6 +48,7 @@ for (const file of htmlFiles) {
     const pathname = decodeURIComponent(url.pathname);
     let target = resolve(root, '.' + pathname);
     if (!target.startsWith(root)) { errors.push(`${path}: path outside output`); continue; }
+    if (redirectSources.has(pathname)) { checkedLinks++; continue; }
     try {
       if ((await stat(target)).isDirectory()) target = resolve(target, 'index.html');
       await stat(target);
@@ -66,7 +69,7 @@ assert(home.includes('id="games-mods"') && home.includes('id="services"'), 'Home
 assert(home.includes('href="/contact/"'), 'Project enquiry CTA must lead to the real contact page');
 assert(home.includes('href="https://simplyshaped.fr/"') && home.includes('href="https://simplyshapedsites.fr/"'), 'Games site must link to its parent and sister activity');
 const redirects = await verifyRedirects();
-assert.equal(await readFile(resolve(root, '_redirects'), 'utf8'), mergePagesRedirects(await readFile('public/_redirects', 'utf8'), await publicGamePosts()), 'Cloudflare output must preserve all original migrations plus the exact retained-game case aliases');
+assert.equal(await readFile(resolve(root, '_redirects'), 'utf8'), mergePagesRedirects(await readFile('public/_redirects', 'utf8'), await publicGamePosts()), 'Cloudflare output must preserve all original migrations plus the exact retained-game case aliases and short links');
 await verifyPreservedGameSources();
 const actualProjectIds = (await readdir(resolve(root, 'projects'), { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
 assert.deepEqual(actualProjectIds, [...publicProjectIds].sort(), 'Only the approved games/mods and five design documents belong on this domain');
@@ -77,6 +80,11 @@ for (const favicon of [brandIcons.svg, brandIcons.png96, brandIcons.ico, brandIc
 }
 assert(home.includes('"@type":"Organization"'), 'Home page is missing Organization structured data');
 assert(home.includes('"name":"SimplyShapedGames"'), 'Organization structured data is missing the company name');
+assert((await readHtml(resolve(root, 'fr/index.html'))).includes('"@type":"Organization"'), 'French home page is missing Organization structured data');
+// The sitemap pairs each English page with its French version and lists no redirect-only address.
+const sitemap = await readFile(resolve(root, 'sitemap-0.xml'), 'utf8');
+assert(/hreflang="fr"[^>]*href="https:\/\/simplyshapedgames\.fr\/fr\/"|href="https:\/\/simplyshapedgames\.fr\/fr\/"[^>]*hreflang="fr"/.test(sitemap), 'Sitemap must list the French home page as an alternate of the English one');
+assert(!sitemap.includes('/patreon'), 'The Patreon short link is a redirect and must not be in the sitemap');
 assert(home.includes(new URL(brandIcons.png512, origin).href), 'Organization structured data is missing the content-addressed blue company logo');
 const brandIconDimensions = new Map([
   ['favicon-96x96.png', [96, 96]],
@@ -191,6 +199,11 @@ for (const post of posts) {
   for (const slug of new Set([id, id.toLowerCase()])) await stat(resolve(root, slug, 'index.html'));
   assert(feed.includes(`/${id}/`), `${id} missing from RSS`);
   assert(journalHtml.includes(`href="/${id}/"`), `${id} missing from the game journal`);
+  // A square share image must not ask for the wide card, which would crop it.
+  const postHtml = await readHtml(resolve(root, id, 'index.html'));
+  const [shareWidth, shareHeight] = ['width', 'height'].map(side => Number(postHtml.match(new RegExp(`<meta property="og:image:${side}" content="(\\d+)"`))?.[1]));
+  assert(shareWidth > 0 && shareHeight > 0, `${id} share image needs its width and height`);
+  assert(postHtml.includes(`name="twitter:card" content="${shareWidth > shareHeight ? 'summary_large_image' : 'summary'}"`), `${id} sharing card does not fit its image`);
 }
 assert.equal((searchHtml.match(/class="search-result"/g) || []).length, publicProjectIds.length + posts.length, 'Search must contain exactly the full creations catalogue and retained journal');
 assert((await readHtml(resolve(root,'privacypolicy/index.html'))).includes('request-user-data-deletion'), 'Data deletion section is missing');

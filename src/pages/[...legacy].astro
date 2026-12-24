@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
-import { journalArtwork } from '../lib/art';
+import { journalArtwork, legacyArtworkSize } from '../lib/art';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { allPosts, allProjects, postUrl, postDate, formatDate } from '../lib/catalogue';
 import ProjectRow from '../components/ProjectRow.astro';
@@ -18,8 +18,9 @@ const related = (await allProjects(lang)).filter(p => post.data.related_projects
 const shareUrl = encodeURIComponent(new URL(postUrl(post.id, lang), Astro.site).href);
 const shareTitle = encodeURIComponent(post.data.title);
 const image = journalArtwork(post.data, 1.875);
+const shareImage = legacyArtworkSize(post.data['share-img']);
 ---
-<SiteLayout title={post.data.title} description={post.data.subtitle} active="journal" image={post.data['share-img']} canonicalPath={postUrl(post.id, lang)} articleDate={postDate(post.id).toISOString()}>
+<SiteLayout title={post.data.title} description={post.data.subtitle} active="journal" image={post.data['share-img']} imageWidth={shareImage?.width} imageHeight={shareImage?.height} canonicalPath={postUrl(post.id, lang)} articleDate={postDate(post.id).toISOString()}>
   <article class="page-shell post-page">
     <a class="back-link" href={localePath('/journal/', lang)}>← {t('Back to the journal')}</a>
     <header class="page-heading"><p class="eyebrow"><time datetime={postDate(post.id).toISOString()}>{formatDate(postDate(post.id), lang)}</time> <span class="label-separator">/</span> {t('Journal')}</p><h1>{post.data.title}<span class="blue-text">.</span></h1><p>{post.data.subtitle}</p></header>

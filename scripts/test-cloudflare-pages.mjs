@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { lstat, mkdir, mkdtemp, readFile, readdir, rm, symlink, truncate, writeFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { assertPublishablePath, collectPagesFiles, createPostRedirects, limits, mergePagesRedirects, packagePages, verifyPagesHosting } from './cloudflare-pages.mjs';
+import { assertPublishablePath, collectPagesFiles, createPostRedirects, createShortLinkRedirects, limits, mergePagesRedirects, packagePages, shortLinks, verifyPagesHosting } from './cloudflare-pages.mjs';
 import { keptPostIds, publicGamePosts, verifyPreservedGameSources, verifyRedirects } from './site-contract.mjs';
 
 const sourceHeaders = (await readFile('public/_headers', 'utf8')).replaceAll('\r\n', '\n');
@@ -91,6 +91,19 @@ test('case-only journal URLs redirect to the canonical route on every build plat
   const files = records({ '_redirects': redirects, '2026-09-05-SSG-A-Home-For-The-Collection/index.html': '<h1>Journal</h1>' });
   verifyPagesHosting(files);
   assert.throws(() => verifyPagesHosting(records({ '2026-09-05-SSG-A-Home-For-The-Collection/index.html': '<h1>Journal</h1>' })), /journal redirect/);
+  const french = createPostRedirects(['2026-09-05-SSG-A-Home-For-The-Collection.md'], '/fr');
+  assert(french.includes('/fr/2026-09-05-ssg-a-home-for-the-collection /fr/2026-09-05-SSG-A-Home-For-The-Collection/ 301\n'));
+  assert(french.includes('/fr/2026-09-05-ssg-a-home-for-the-collection/ /fr/2026-09-05-SSG-A-Home-For-The-Collection/ 301\n'));
+  verifyPagesHosting(records({ '_redirects': french, 'fr/2026-09-05-SSG-A-Home-For-The-Collection/index.html': '<h1>Journal</h1>' }));
+  assert.throws(() => verifyPagesHosting(records({ '_redirects': redirects, 'fr/2026-09-05-SSG-A-Home-For-The-Collection/index.html': '<h1>Journal</h1>' })), /journal redirect: \/fr\//, 'English aliases do not cover the French journal');
+  assert.throws(() => createPostRedirects([], '/de'), /Unknown language prefix/);
+});
+
+test('short links are temporary redirects in both languages and never a page', () => {
+  const rules = createShortLinkRedirects().split('\n').filter(line => line && !line.startsWith('#'));
+  assert.deepEqual(rules, ['/patreon', '/patreon/', '/fr/patreon', '/fr/patreon/'].map(source => `${source} ${shortLinks.patreon} 302`));
+  assert.match(shortLinks.patreon, /^https:\/\/www\.patreon\.com\//);
+  assert.throws(() => verifyPagesHosting(records({ 'patreon/index.html': '<h1>Patreon</h1>' })), /redirect only/);
 });
 
 test('global noindex, wrong canonical, missing preview rules and missing custom 404 fail', () => {
@@ -163,14 +176,16 @@ test('website hosting disclosure is separate and the original game files remain 
   assert(!page.includes('GitHub Pages'));
 });
 
-test('the 30 non-game redirects remain exact and merge with only 12 retained-game case aliases', async () => {
+test('the 30 non-game redirects remain exact and merge with only the 24 retained-game case aliases and 4 short links', async () => {
   assert.equal((await verifyRedirects()).size, 30);
   const migrationSource = await readFile('public/_redirects', 'utf8');
   const combined = mergePagesRedirects(migrationSource, await publicGamePosts());
   assert(combined.startsWith(migrationSource), 'Original migration manifest must remain a byte-preserved prefix');
   const rules = combined.split(/\r?\n/).filter(line => line && !line.startsWith('#'));
-  assert.equal(rules.length, 42);
-  for (const id of keptPostIds) for (const suffix of ['', '/']) assert(rules.includes(`/${id.toLowerCase()}${suffix} /${id}/ 301`));
+  assert.equal(rules.length, 58);
+  for (const id of keptPostIds) for (const prefix of ['', '/fr']) for (const suffix of ['', '/']) assert(rules.includes(`${prefix}/${id.toLowerCase()}${suffix} ${prefix}/${id}/ 301`));
+  assert.equal(rules.filter(line => line.endsWith(' 302')).length, 4);
+  assert(rules.filter(line => line.endsWith(' 302')).every(line => line.split(' ')[1] === shortLinks.patreon));
   assert(!rules.some(line => /^\/(?:privacypolicy|app-ads\.txt)/.test(line)));
   assert.throws(() => mergePagesRedirects('/2020-06-16-ssg-published-slide /unexpected/ 301\n', ['2020-06-16-SSG-Published-Slide.md']), /conflicts/);
 });

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { lstat, mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { shortLinks } from '../src/lib/short-links.mjs';
 
 export const limits = { files: 1000, fileBytes: 25 * 1024 * 1024 };
 export const navigationCacheRules = ['/', '/:page', '/:page/', '/projects/:project', '/projects/:project/', '/*/index.html'];
@@ -12,23 +13,40 @@ export const contentTypeRules = { '/*.woff2': 'font/woff2', '/*.ico': 'image/x-i
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const digest = data => createHash('sha256').update(data).digest('hex');
 
-export function createPostRedirects(postFilenames) {
+export { shortLinks };
+
+// prefix '' gives the English journal aliases, '/fr' the French ones.
+export function createPostRedirects(postFilenames, prefix = '') {
+  assert(prefix === '' || prefix === '/fr', `Unknown language prefix: ${prefix}`);
   const rules = [];
   for (const filename of [...postFilenames].filter(name => name.endsWith('.md')).sort()) {
     const canonical = filename.slice(0, -3);
     assert(/^\d{4}-\d{2}-\d{2}-[A-Za-z0-9-]+$/.test(canonical), `Unsafe dated post URL: ${filename}`);
     const lowercase = canonical.toLowerCase();
     if (lowercase === canonical) continue;
-    rules.push(`/${lowercase} /${canonical}/ 301`, `/${lowercase}/ /${canonical}/ 301`);
+    rules.push(`${prefix}/${lowercase} ${prefix}/${canonical}/ 301`, `${prefix}/${lowercase}/ ${prefix}/${canonical}/ 301`);
   }
-  return '# Dated journal aliases: preserve case-only URLs in Windows-built uploads.\n' + rules.join('\n') + '\n';
+  const heading = prefix ? '# The same lowercase aliases for the French journal.' : '# Dated journal aliases: preserve case-only URLs in Windows-built uploads.';
+  return heading + '\n' + rules.join('\n') + '\n';
+}
+
+// A short link answers with and without a trailing slash, in both languages. It is a 302
+// (temporary) because its target is an outside page that may move.
+export function createShortLinkRedirects() {
+  const rules = [];
+  for (const [name, target] of Object.entries(shortLinks)) {
+    assert(/^[a-z0-9-]+$/.test(name) && /^https:\/\/[^\s]+$/.test(target), `Unsafe short link: ${name}`);
+    for (const prefix of ['', '/fr']) for (const suffix of ['', '/']) rules.push(`${prefix}/${name}${suffix} ${target} 302`);
+  }
+  return '# Short links to outside pages. Temporary, so the target can change.\n' + rules.join('\n') + '\n';
 }
 
 export function mergePagesRedirects(existingSource, postFilenames) {
-  const combined = existingSource + (existingSource.endsWith('\n') ? '\n' : '\n\n') + createPostRedirects(postFilenames);
+  const combined = existingSource + (existingSource.endsWith('\n') ? '\n' : '\n\n') + createPostRedirects(postFilenames) + '\n' + createPostRedirects(postFilenames, '/fr') + '\n' + createShortLinkRedirects();
   const records = combined.split(/\r?\n/).map(line => line.trim()).filter(line => line && !line.startsWith('#')).map(line => line.split(/\s+/));
-  assert(records.every(parts => parts.length === 3 && parts[2] === '301'), 'Every migration or case-alias redirect must be an explicit 301');
-  assert.equal(new Set(records.map(([source]) => source)).size, records.length, 'A game case-alias conflicts with an existing migration redirect');
+  const shortTargets = new Set(Object.values(shortLinks));
+  assert(records.every(parts => parts.length === 3 && (shortTargets.has(parts[1]) ? parts[2] === '302' : parts[2] === '301')), 'Every migration or case-alias redirect must be an explicit 301, and every short link a 302');
+  assert.equal(new Set(records.map(([source]) => source)).size, records.length, 'A game case-alias or short link conflicts with an existing migration redirect');
   return combined;
 }
 
@@ -127,12 +145,15 @@ export function verifyPagesHosting(files) {
   const redirects = text('_redirects').replaceAll('\r\n', '\n');
   assert(!/^\/\*\s/m.test(redirects), 'Do not replace missing pages with a catch-all redirect');
   for (const file of files) {
-    const canonical = file.path.match(/^(\d{4}-\d{2}-\d{2}-[^/]+)\/index\.html$/)?.[1];
+    const [, french = '', canonical] = file.path.match(/^(fr\/)?(\d{4}-\d{2}-\d{2}-[^/]+)\/index\.html$/) ?? [];
     if (!canonical || canonical === canonical.toLowerCase()) continue;
+    const prefix = french ? '/fr' : '';
     for (const suffix of ['', '/']) {
-      assert(redirects.includes(`/${canonical.toLowerCase()}${suffix} /${canonical}/ 301\n`), `Missing case-compatible journal redirect: ${canonical}${suffix}`);
+      assert(redirects.includes(`\n${prefix}/${canonical.toLowerCase()}${suffix} ${prefix}/${canonical}/ 301\n`), `Missing case-compatible journal redirect: ${prefix}/${canonical}${suffix}`);
     }
   }
+  // A short link must not also exist as a page: the redirect would hide it.
+  for (const name of Object.keys(shortLinks)) for (const prefix of ['', 'fr/']) assert(!byPath.has(`${prefix}${name}/index.html`), `Short link ${name} must be a redirect only, not a page`);
   return { fileCount: files.length, totalBytes: files.reduce((sum, file) => sum + file.bytes, 0), largestFileBytes: Math.max(...files.map(file => file.bytes)) };
 }
 

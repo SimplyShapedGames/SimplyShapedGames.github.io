@@ -2,9 +2,12 @@
 
 The `/support/` page is linked quietly from the site footer. It explains that
 support is optional, existing public mods remain free, and memberships do not
-promise a fixed release schedule or custom development. It uses a normal link
-to `https://www.patreon.com/SimplyShapedGames`; there are no Patreon embeds,
-tracking scripts or third-party image requests.
+promise a fixed release schedule or custom development. It links to the short address `/patreon/`, which Cloudflare redirects (302) to
+the Patreon page. The target is set once, in `shortLinks` in
+`scripts/cloudflare-pages.mjs`; the build writes the four redirect rules
+(`/patreon`, `/patreon/`, `/fr/patreon`, `/fr/patreon/`) into `_redirects`.
+The redirect only works on Cloudflare, not in the local preview. There are no
+Patreon embeds, tracking scripts or third-party image requests.
 
 ## Asset provenance
 

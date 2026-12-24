@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "PiecePerfect : de la place pour une pièce de plus"
+title: "PiecePerfect : place à une pièce de plus"
 subtitle: Des puzzles de couleurs, le temps de réfléchir et un robot pour vous tenir compagnie.
 cover-img: /assets/img/Sprite_GameFeature2.png
 thumbnail-img: /assets/img/Sprite_GameLogo2.png

@@ -18,6 +18,7 @@ import '../styles/playroom-brand.css';
 import Arrow from '../components/Arrow.astro';
 import SupportLink from '../components/SupportLink.astro';
 import { brandIcons } from '../lib/brand-icons.mjs';
+import { shortLinks } from '../lib/short-links.mjs';
 import { langOf, localePath, makeT } from '../lib/i18n';
 interface Props { title?: string; description?: string; active?: string; image?: string; imageAlt?: string; imageWidth?: number; imageHeight?: number; canonicalPath?: string; articleDate?: string; }
 const lang = langOf(Astro.url);
@@ -46,7 +47,8 @@ const organizationSchema = {
     width: 512,
     height: 512,
   },
-  sameAs: ['https://github.com/SimplyShapedGames'],
+  // Only profiles this site itself links to.
+  sameAs: ['https://github.com/SimplyShapedGames', shortLinks.patreon],
   parentOrganization: { '@type': 'Organization', '@id': 'https://simplyshaped.fr/#organization', name: 'SimplyShaped', url: 'https://simplyshaped.fr/' },
 };
 const standardSources: Record<string, string> = { '': 'src/pages/index.astro', journal: 'src/pages/journal/index.astro', privacypolicy: 'privacypolicy.md', aboutme: 'src/pages/aboutme.astro', contact: 'src/pages/contact.astro', tags: 'src/pages/tags.astro', search: 'src/pages/search.astro', games: 'src/pages/[category].astro', mods: 'src/pages/[category].astro', 'game-design': 'src/pages/[category].astro' };
@@ -85,8 +87,8 @@ const editSource = pagePath.startsWith('projects/') ? `src/content/projects${lan
     {image && shareImageHeight && <meta property="og:image:height" content={String(shareImageHeight)} />}
     {image && <meta name="twitter:image" content={new URL(image, Astro.site)} />}
     {image && <meta name="twitter:image:alt" content={shareImageAlt} />}
-    <meta name="twitter:card" content={image && (!shareImageWidth || !shareImageHeight || shareImageWidth > shareImageHeight) ? 'summary_large_image' : 'summary'} />
-    {pagePath === '' && lang === 'en' && <script is:inline type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />}
+    <meta name="twitter:card" content={image && shareImageWidth && shareImageHeight && shareImageWidth > shareImageHeight ? 'summary_large_image' : 'summary'} />
+    {pagePath === '' && <script is:inline type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />}
     <script is:inline>
       (() => {
         let theme;

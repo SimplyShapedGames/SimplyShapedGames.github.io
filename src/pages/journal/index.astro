@@ -9,7 +9,7 @@ const lang = langOf(Astro.url);
 const t = makeT(lang);
 const posts = await allPosts(lang);
 ---
-<SiteLayout title={t('Journal')} active="journal" description={t('Release news and updates from SimplyShapedGames.')}>
+<SiteLayout title={t('Journal')} active="journal" description={t('Release news and updates from SimplyShapedGames: new games, new mods and what changed in each version.')}>
   <div class="page-shell journal-page">
     <header class="page-heading"><p class="eyebrow">{t('Notes from SimplyShapedGames')}</p><h1>{t('Journal')}<span class="blue-text">.</span></h1><p>{t('New releases and news along the way.')}</p></header>
     <div class="journal-grid">{posts.map(post => {

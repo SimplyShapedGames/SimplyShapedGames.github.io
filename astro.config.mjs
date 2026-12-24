@@ -36,7 +36,8 @@ function preservePublicFiles() {
           await cp(new URL(`${page}/index.html`, dir), new URL(`${page}.html`, dir));
         }
         // Preserve all 30 scoped non-game migrations, then add local aliases
-        // for retained journal routes that differ only by case on Windows.
+        // for retained journal routes that differ only by case on Windows,
+        // in both languages, and the short links to outside pages.
         await verifyRedirects();
         const migrations = await readFile(new URL('./public/_redirects', import.meta.url), 'utf8');
         await writeFile(new URL('_redirects', dir), mergePagesRedirects(migrations, await publicGamePosts()));
@@ -49,6 +50,11 @@ export default defineConfig({
   site: 'https://simplyshapedgames.fr',
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: page => !/\/\d{4}-\d{2}-\d{2}-ssg-/.test(page) && !page.endsWith('/patreon/') }), preservePublicFiles()],
+  integrations: [
+    // The lowercase journal aliases are redirects, not pages to index. English pages have no
+    // prefix and French pages sit under /fr/, so the sitemap pairs them as hreflang alternates.
+    sitemap({ filter: page => !/\/\d{4}-\d{2}-\d{2}-ssg-/.test(page), i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr' } } }),
+    preservePublicFiles(),
+  ],
   devToolbar: { enabled: false }
 });
