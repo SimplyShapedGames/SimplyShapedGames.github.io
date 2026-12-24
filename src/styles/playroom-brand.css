@@ -41,6 +41,7 @@ body.playroom-shell :is(.site-header .brand.brand-lockup,.site-footer .footer-id
   white-space:nowrap;
 }
 body.playroom-shell .site-footer .footer-identity.brand-lockup{--playroom-brand-size:1.3rem}
+body.playroom-shell .site-header .brand.brand-lockup{min-height:24px}
 body.playroom-shell :is(.site-header .brand.brand-lockup,.site-footer .footer-identity.brand-lockup){transition:transform .2s ease}
 body.playroom-shell :is(.site-header .brand.brand-lockup,.site-footer .footer-identity.brand-lockup):is(:hover,:focus-visible){color:var(--ink);text-decoration:none;transform:translateY(-2px)}
 body.playroom-shell :is(.site-header .brand.brand-lockup,.site-footer .footer-identity.brand-lockup):active{color:var(--ink);text-decoration:none;transform:translateY(1px)}

@@ -100,6 +100,7 @@ h1, h2, .page-heading h1, .project-heading h1 { color: var(--primary); font-weig
 :is(.service-text-link, .text-link) svg { transition: transform .2s ease; }
 .text-link { display: inline-flex; align-items: center; gap: 8px; }
 .text-link svg, .journal-line>svg, .journal-card h2>svg, .search-result h2>svg, .row-arrow { width: 20px; height: 20px; flex: none; }
+.section-heading .text-link, .journal-tools .text-link { min-height: 24px; }
 .gallery-item>a>svg { position: absolute; bottom: 12px; right: 12px; width: 32px; height: 32px; padding: 6px; border-radius: 50%; background: var(--paper); color: var(--ink); }
 :is(.service-text-link, .text-link):is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
 .work-filters :is(a, button) { transition: color .2s ease; }
