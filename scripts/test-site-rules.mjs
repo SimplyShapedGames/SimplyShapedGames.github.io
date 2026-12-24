@@ -113,6 +113,9 @@ test('small screens: tags wrap as whole words, service labels fit, the decorativ
   const pages = await source('src/styles/pages.css');
   assert(pages.includes('.post-tags{display:flex;flex-wrap:wrap;gap:.35rem 1rem;font-size:.875rem;margin-top:2rem}.post-tags a{display:inline-flex;align-items:center;min-height:24px;white-space:nowrap}'));
   assert(pages.includes('@media(max-width:420px){.project-row .geometric-ribbon{display:none}}'));
+  const playroom = await source('src/styles/playroom.css');
+  assert(playroom.includes('@media(max-width:760px){body.playroom-shell .site-header{padding-inline:clamp(14px,calc(50% - 178px),22px)}}'), 'The header stays on one line in a narrow window with a scrollbar');
+  assert(playroom.includes('@media(max-width:340px){body.playroom-shell .site-header{padding-inline:clamp(4px,calc(50% - 150px),10px);gap:4px}}'));
   const home = await source('src/styles/playroom-home.css');
   assert(home.includes('@media(max-width:365px){.playroom-service{gap:14px}.playroom-service>span{font-size:1.3rem}}'), 'The longest French label stays in one piece on a 320 pixel phone');
   assert.equal((home.match(/\.playroom-service>span\{font:/g) || []).length, 1, 'The service label is set once');

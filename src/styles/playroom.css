@@ -232,6 +232,8 @@ body.playroom-shell .standalone-work .work-filters a:not([aria-current]):is(:hov
 
 /* Sticky header paint spans the viewport while content stays on the site grid. */
 body.playroom-shell .site-header{width:100%;max-width:none;margin-inline:0;padding-inline:max(clamp(24px,4.6vw,64px),calc((100% - 1232px)/2))}
-@media(max-width:760px){body.playroom-shell .site-header{padding-inline:22px}}
+/* The side padding is 22px (10px under 340px) on a phone. In a narrow desktop window the
+   scrollbar takes 15px of the row: the padding then gives way so the header stays on one line. */
+@media(max-width:760px){body.playroom-shell .site-header{padding-inline:clamp(14px,calc(50% - 178px),22px)}}
 @media(max-width:400px){body.playroom-shell .site-header{padding-inline:14px}}
-@media(max-width:340px){body.playroom-shell .site-header{padding-inline:10px;gap:4px}}
+@media(max-width:340px){body.playroom-shell .site-header{padding-inline:clamp(4px,calc(50% - 150px),10px);gap:4px}}
