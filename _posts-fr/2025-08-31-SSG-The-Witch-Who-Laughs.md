@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Faites connaissance avec The Witch Who Laughs
 subtitle: Un autre son pour une rencontre bien connue de Left 4 Dead 2.
 image: witchIcon

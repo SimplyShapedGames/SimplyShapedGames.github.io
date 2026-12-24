@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Trouver son chemin avec Slide
 subtitle: Un glissement, un labyrinthe et la première sortie de SimplyShapedGames.
 cover-img: /assets/img/GamePanel_Slide.png

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Un peu de soin pour le site de Gymboree Geneva
 subtitle: Des mises en page plus claires et une navigation plus fluide, en anglais et en français.
 image: gymboreeWebsiteSquare

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: De l'écran à une vitrine de Genève
 subtitle: Une adaptation pour l'impression, terminée, pour Gymboree Geneva.
 image: sticker

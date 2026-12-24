@@ -1,5 +1,4 @@
 ---
-layout: post
 title: From the screen to a Geneva window
 subtitle: A finished print adaptation for Gymboree Geneva.
 image: sticker

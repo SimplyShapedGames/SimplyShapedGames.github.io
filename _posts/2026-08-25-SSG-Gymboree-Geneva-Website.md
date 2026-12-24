@@ -1,5 +1,4 @@
 ---
-layout: post
 title: A little website care for Gymboree Geneva
 subtitle: Clearer layouts and smoother navigation in English and French.
 image: gymboreeWebsiteSquare

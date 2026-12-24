@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Plus de possibilités avec Copycat Expansion
 subtitle: 'La première version de Create: Copycat Expansion est disponible sur CurseForge.'
 image: copycat

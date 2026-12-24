@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Meet The Witch Who Laughs
 subtitle: A different sound for a familiar Left 4 Dead 2 encounter.
 image: witchIcon

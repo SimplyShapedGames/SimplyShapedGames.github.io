@@ -1,5 +1,4 @@
 ---
-layout: post
 title: A home for the whole collection
 subtitle: Games, mods, websites and design work, brought together.
 image: ssgWebsiteSquare

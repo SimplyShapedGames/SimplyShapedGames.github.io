@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Change shape, keep moving in ShapeDash
 subtitle: A 3D arcade runner where the next opening decides your next form.
 cover-img: /assets/img/GameLogo_ShapeDash.png

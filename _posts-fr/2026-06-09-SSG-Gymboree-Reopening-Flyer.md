@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Un flyer de réouverture pour Gymboree Geneva
 subtitle: Une mise en page portrait qui réunit réouverture, réservation et détails des cours.
 image: gymboreeReopeningFlyerSquare

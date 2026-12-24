@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Finding a way through with Slide
 subtitle: A swipe, a maze and the first SimplyShapedGames release.
 cover-img: /assets/img/GamePanel_Slide.png

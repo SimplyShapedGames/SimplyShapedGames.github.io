@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Une nouvelle voix pour The Witch Who Laughs
 subtitle: Plus de variété, un son remasterisé et une lecture plus réfléchie.
 image: witchIcon

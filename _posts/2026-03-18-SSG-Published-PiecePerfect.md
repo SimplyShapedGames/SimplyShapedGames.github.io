@@ -1,5 +1,4 @@
 ---
-layout: post
 title: 'PiecePerfect: room for one more piece'
 subtitle: Colour-matching puzzles, time to think and a robot companion.
 cover-img: /assets/img/Sprite_GameFeature2.png

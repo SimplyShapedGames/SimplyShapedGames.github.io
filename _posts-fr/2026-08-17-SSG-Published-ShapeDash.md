@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "ShapeDash : changez de forme, gardez l'élan"
 subtitle: Un jeu d'arcade en 3D où la prochaine ouverture décide de votre prochaine forme.
 cover-img: /assets/img/GameLogo_ShapeDash.png
