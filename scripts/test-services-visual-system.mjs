@@ -159,6 +159,7 @@ test('phones, tablets and long titles keep their measured layout', async () => {
   assert((await source('src/styles/services.css')).includes('.work-filters .filter-count{font-size:max(12px,.8em);'));
   const workshop = await source('src/styles/workshop-subpages.css');
   assert(!/workshop-page-kicker \{ font-size:1[01]px/.test(workshop), 'The small heading above a title must stay at 12px on phones');
+  assert(workshop.includes('@media(max-width:760px) { .workshop-page-heading::before { inset-inline:-22px; } }'));
   assert(playroom.includes('body.playroom-shell .site-footer > nav a, body.playroom-shell .footer-resources a { display: inline-flex; align-items: center; min-height: 24px; }'));
   assert(playroom.includes('body.playroom-shell .site-footer > nav a, body.playroom-shell .footer-resources a { min-height: 44px; }'));
   assert(pages.includes('.back-link{display:inline-flex;align-items:center;min-height:24px;'));
