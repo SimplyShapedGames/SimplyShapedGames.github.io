@@ -14,6 +14,7 @@
   --ink: #102740;
   --muted: #5a5b53;
   --line: #d8cfb8;
+  --field-line: #857a62;
   --primary: #df3b20;
   --action: #ffd43d;
   --on-action: #102740;
@@ -35,6 +36,7 @@
   --ink: #fff3d8;
   --muted: #d0c5af;
   --line: #595244;
+  --field-line: #958b76;
   --primary: #ff9876;
   --action: #ffd43d;
   --on-action: #102740;
@@ -67,6 +69,7 @@ body.playroom-shell {
 }
 body.playroom-shell :is(h1,h2,h3,h4) { color: var(--ink); font-family: var(--display); font-weight: 700; letter-spacing: -.035em; }
 body.playroom-shell :is(a,button,input,select,textarea):focus-visible { outline: 3px solid var(--link-ink); outline-offset: 5px; }
+body.playroom-shell .playroom-contact :is(a,button):focus-visible { outline-color: #fff8e8; }
 body.playroom-shell ::selection { background: var(--yellow); color: #102740; }
 
 /* Header stays compact; mobile navigation retains the existing progressive enhancement. */
@@ -99,7 +102,7 @@ body.playroom-shell .main-nav .nav-contact {
 }
 body.playroom-shell .main-nav .nav-contact svg { display: none; }
 body.playroom-shell .main-nav a:is(:hover,:focus-visible) { background: transparent; color: var(--link-ink); box-shadow: none; transform: none; }
-body.playroom-shell .main-nav a[aria-current]::after { content: ''; display: block; position: absolute; left: 0; right: 0; bottom: 5px; height: 3px; background: var(--coral); border-radius: 40% 15% 30% 20%; transform: rotate(-2deg); }
+body.playroom-shell .main-nav a:is([aria-current],.is-section)::after { content: ''; display: block; position: absolute; left: 0; right: 0; bottom: 5px; height: 3px; background: var(--coral); border-radius: 40% 15% 30% 20%; transform: rotate(-2deg); }
 body.playroom-shell .theme-toggle { width: 44px; height: 44px; border-color: transparent; border-radius: 50%; color: var(--ink); background: transparent; }
 body.playroom-shell .theme-toggle:is(:hover,:focus-visible) { color: var(--link-ink); border-color: var(--line); background: var(--surface); }
 body.playroom-shell .menu-toggle { border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); min-height: 44px; padding: 8px 12px; font-size: 15px; }
@@ -145,7 +148,8 @@ body.playroom-shell .workshop-portrait-stage { background: var(--paper); border-
 body.playroom-shell .workshop-portrait-stage::after { display: none; }
 body.playroom-shell .workshop-subpage .portrait-frame { background: var(--line); border-radius: 7px; padding: 4px; }
 body.playroom-shell .workshop-subpage .storm-portrait figcaption { color: var(--ink); }
-body.playroom-shell .brief-field :is(input,select,textarea) { background: var(--paper); border-color: var(--line); color: var(--ink); border-radius: 7px; }
+body.playroom-shell .brief-field :is(input,select,textarea) { background: var(--paper); border-color: var(--field-line); color: var(--ink); border-radius: 7px; }
+body.playroom-shell .search-input-wrap input { border-color: var(--field-line); }
 body.playroom-shell .project-figure > img { border-color: var(--line); border-radius: 8px; }
 body.playroom-shell .figure-copycat-expansion > img { background: var(--surface); }
 body.playroom-shell .prose blockquote { border-color: var(--coral); }

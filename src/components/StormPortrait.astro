@@ -1,5 +1,7 @@
 ---
+import { langOf, makeT } from '../lib/i18n';
 interface Props { accent?: string; }
+const t = makeT(langOf(Astro.url));
 const { accent = 'var(--ink)' } = Astro.props;
 ---
 <figure class="storm-portrait" style={`--portrait-accent: ${accent}`}>
@@ -10,7 +12,7 @@ const { accent = 'var(--ink)' } = Astro.props;
       sizes="(max-width: 370px) 84vw, 320px"
       width="640"
       height="640"
-      alt="Storm Eckhart smiling outdoors, March 2026"
+      alt={t('Storm Eckhart smiling outdoors, March 2026')}
       loading="eager"
       decoding="async"
     />

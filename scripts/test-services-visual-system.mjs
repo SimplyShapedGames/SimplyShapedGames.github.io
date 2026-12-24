@@ -45,7 +45,7 @@ test('About reuses the exact approved Sites portrait with responsive native prop
   assert(about.includes("<h2>{t('It started')}<br /> {t('with games.')}</h2>"), 'Keep a word separator when the mobile layout hides the line break');
   assert(about.includes('.story-layout > * { min-width: 0; }'), 'Portrait and prose must shrink below their intrinsic width');
   assert.match(about, /@media \(max-width: 900px\)\s*\{\s*\.story-layout \{ grid-template-columns: minmax\(0, 1fr\); \}/, 'The phone story grid must not use its contents as an automatic minimum width');
-  assert(portrait.includes('alt="Storm Eckhart smiling outdoors, March 2026"'));
+  assert(portrait.includes("alt={t('Storm Eckhart smiling outdoors, March 2026')}"));
   assert(portrait.includes('width="640"') && portrait.includes('height="640"'));
   assert(portrait.includes('width: 100%; height: auto; aspect-ratio: 1'));
   for (const [size, expected] of [[320, '4fe4609f3033ecae83c06be4abbf850633b7deb9391efe990b1e12600ef26f3d'], [640, '9e64fdfded927bcd7d6b33d124358350fab27e91bdf44b21e60f953aa82d785f']]) {
@@ -97,6 +97,7 @@ test('active Playroom paper, links and filled actions retain AA text contrast in
       for (const background of ['paper', 'surface']) assert(contrast(color(block, foreground), color(block, background)) >= 4.5, `${theme} ${foreground} on ${background}`);
     }
     assert(contrast(color(block, 'on-action'), color(block, 'action')) >= 4.5, `${theme} action text`);
+    for (const background of ['paper', 'surface']) assert(contrast(color(block, 'field-line'), color(block, background)) >= 3, `${theme} form field border on ${background}`);
   }
 });
 

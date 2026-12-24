@@ -104,7 +104,7 @@ const editSource = pagePath.startsWith('projects/') ? `src/content/projects${lan
       <a class="brand brand-lockup" href={lp('/')} aria-label={t('SimplyShapedGames home')}><span class="brand-mark" aria-hidden="true"></span><span class="brand-wordmark" aria-hidden="true"><span class="brand-wordmark-prefix"></span><span class="brand-wordmark-suffix"></span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" hidden>{t('Menu')}</button>
       <nav class="main-nav" id="main-navigation" aria-label={t('Main navigation')}>
-        <a href={lp('/#games-mods')} aria-current={active === 'work' ? 'page' : undefined}>{t('Creations')}</a>
+        <a href={lp('/#games-mods')} class={active === 'work' ? 'is-section' : undefined}>{t('Creations')}</a>
         <a href={lp('/#services')}>{t('Services')}</a>
         <a href={lp('/aboutme/')} aria-current={active === 'about' ? 'page' : undefined}>{t('About')}</a>
         <a class="nav-contact" href={lp('/contact/')} aria-current={active === 'contact' ? 'page' : undefined}>{t('Contact')} <Arrow /></a>

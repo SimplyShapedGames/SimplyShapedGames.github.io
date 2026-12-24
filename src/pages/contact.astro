@@ -20,8 +20,8 @@ const fr = lang === 'fr';
           <div class="brief-field"><label for="project-platforms">{t('Platforms or technology')} <span>({t('if known')})</span></label><input id="project-platforms" name="platforms" type="text" maxlength="200" placeholder={t('For example: Android, Unity, Minecraft')} /></div>
           <div class="brief-pair"><div class="brief-field"><label for="project-timing">{t('Timing')} <span>({t('optional')})</span></label><input id="project-timing" name="timing" type="text" maxlength="120" placeholder={t('A target date, or flexible')} /></div><div class="brief-field"><label for="project-budget">{t('Budget range')} <span>({t('optional')})</span></label><input id="project-budget" name="budget" type="text" maxlength="120" placeholder={t('A range, or to be discussed')} /></div></div>
           <button class="service-button" type="submit">{t('Prepare email draft')}</button>
+          <p class="draft-status" data-brief-status role="status" aria-live="polite"></p>
           <div class="draft-result" hidden>
-            <p data-brief-status role="status" aria-live="polite"></p>
             <div class="draft-actions"><!--email_off--><a class="service-text-link" data-brief-email href="mailto:stormeckhart@simplyshapedgames.fr">{t('Open email draft')}</a><!--/email_off--><button class="draft-copy" type="button" data-brief-copy>{t('Copy full draft')}</button></div>
             <div class="brief-field"><label for="project-draft">{t('Your complete draft')}</label><p id="draft-copy-help">{t('No email app, or a long brief? Copy this text into your usual email service. You can also select and copy it manually.')}</p><textarea id="project-draft" data-brief-text readonly rows="10" aria-describedby="draft-copy-help"></textarea></div>
           </div>

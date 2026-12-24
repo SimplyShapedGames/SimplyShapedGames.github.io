@@ -81,7 +81,7 @@ h1, h2, .page-heading h1, .project-heading h1 { color: var(--primary); font-weig
 .main-nav a:not(.nav-contact) { color: var(--ink); transition: color .2s ease; }
 .main-nav a:not(.nav-contact):is(:hover, :focus-visible) { color: var(--link-ink); }
 .main-nav a:not(.nav-contact)::after { display: none; transform: none; transition: none; }
-.main-nav a[aria-current]:not(.nav-contact)::after {
+.main-nav a:is([aria-current], .is-section):not(.nav-contact)::after {
   display: block; height: 3px; bottom: 5px; border-radius: 3px; background: var(--primary);
 }
 
@@ -109,7 +109,7 @@ h1, h2, .page-heading h1, .project-heading h1 { color: var(--primary); font-weig
 .work-game:is(:hover, :focus-visible) .work-game-art img,
 .journal-card>a:is(:hover, :focus-visible) .journal-image img,
 .gallery-item>a:is(:hover, :focus-visible) img { transform: scale(1.015); }
-.work-game:is(:hover, :focus-visible) :is(h3, .work-card-title>svg) { color: var(--link-ink); }
+.work-game:is(:hover, :focus-visible) :is(h2, h3, .work-card-title>svg) { color: var(--link-ink); }
 .work-mod, .project-row, .journal-line, .search-result>a { transition: padding .2s ease, background .2s ease; }
 :is(.work-mod, .project-row, .journal-line, .search-result>a):is(:hover, :focus-visible) {
   padding-left: 14px; background: var(--accent);

@@ -168,6 +168,8 @@ const aboutHtml = await readHtml(resolve(root, 'aboutme/index.html'));
 assert(aboutHtml.includes('/portraits/storm-eckhart-smiling-2026-640.webp'), 'About must display the approved real portrait');
 assert(aboutHtml.includes('/portraits/storm-eckhart-smiling-2026-320.webp 320w'), 'About must offer the responsive portrait');
 assert(aboutHtml.includes('alt="Storm Eckhart smiling outdoors, March 2026"'), 'The portrait needs descriptive alternative text');
+assert((await readHtml(resolve(root, 'fr/aboutme/index.html'))).includes('alt="Storm Eckhart souriant en extérieur, mars 2026"'), 'The French About page needs its portrait described in French');
+assert(/<div lang="en">/.test(await readHtml(resolve(root, 'fr/privacypolicy/index.html'))), 'The English game policy on the French privacy page must be marked lang="en"');
 assert(contactHtml.includes('data-project-brief'), 'Contact must include the project brief workflow');
 assert(/href="mailto:[^"\s]+@[^"\s]+"/.test(contactHtml), 'Contact needs a working direct email alternative');
 for (const field of ['project-type', 'project-scope', 'project-platforms', 'project-timing', 'project-budget']) assert(contactHtml.includes(`id="${field}"`), `Project brief is missing ${field}`);

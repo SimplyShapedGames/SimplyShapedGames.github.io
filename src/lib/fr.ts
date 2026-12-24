@@ -43,6 +43,7 @@ export const fr: Record<string, string> = {
   'Main navigation': 'Navigation principale',
   'Services': 'Services',
   'About': 'À propos',
+  'Storm Eckhart smiling outdoors, March 2026': 'Storm Eckhart souriant en extérieur, mars 2026',
   'Contact': 'Contact',
   'Switch color theme': 'Changer le thème de couleur',
   'Part of': 'Fait partie de',
