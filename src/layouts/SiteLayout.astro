@@ -120,7 +120,7 @@ const editSource = pagePath.startsWith('projects/') ? `src/content/projects${lan
       <a class="footer-identity brand-lockup" href={lp('/')} aria-label={t('SimplyShapedGames home')}><span class="brand-mark" aria-hidden="true"></span><span class="brand-wordmark" aria-hidden="true"><span class="brand-wordmark-prefix"></span><span class="brand-wordmark-suffix"></span></span></a>
       <p class="footer-family">{t('Part of')} <a href="https://simplyshaped.fr/">SimplyShaped</a></p>
       <p class="footer-support"><SupportLink lang={lang} /></p>
-      <nav aria-label={t('Brand family and privacy')}><a href="https://simplyshaped.fr/">SimplyShaped</a><a href="https://simplyshapedsites.fr/">SimplyShapedSites</a><a href={lp('/privacypolicy/')}>{t('Privacy')}</a></nav>
+      <nav aria-label={t('Brand family, privacy and legal notice')}><a href="https://simplyshaped.fr/">SimplyShaped</a><a href="https://simplyshapedsites.fr/">SimplyShapedSites</a><a href={lp('/privacypolicy/')}>{t('Privacy')}</a><a href={lp('/legal/')}>{t('Legal notice')}</a></nav>
       <small class="footer-bottom"><span>© {new Date().getFullYear()} SimplyShapedGames · Storm Eckhart</span><span class="footer-resources"><a href={lp('/journal/')}>{t('Journal')}</a><a href={lp('/search/')}>{t('Search')}</a><a href="https://github.com/SimplyShapedGames">GitHub</a><a href={lang === 'fr' ? '/fr/feed.xml' : '/feed.xml'}>RSS</a><a href="https://www.flaticon.com/uicons">Uicons by Flaticon</a><a href="https://www.flaticon.com/free-icon/cottage_520776">House by Freepik</a>{editSource && <a href={`https://github.com/SimplyShapedGames/SimplyShapedGames.github.io/edit/master/${encodeURI(editSource)}`}>{t('Edit this page')}</a>}</span></small>
     </footer>
     <script>

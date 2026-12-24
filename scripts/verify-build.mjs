@@ -171,6 +171,12 @@ assert(aboutHtml.includes('alt="Storm Eckhart smiling outdoors, March 2026"'), '
 assert(contactHtml.includes('data-project-brief'), 'Contact must include the project brief workflow');
 assert(/href="mailto:[^"\s]+@[^"\s]+"/.test(contactHtml), 'Contact needs a working direct email alternative');
 for (const field of ['project-type', 'project-scope', 'project-platforms', 'project-timing', 'project-budget']) assert(contactHtml.includes(`id="${field}"`), `Project brief is missing ${field}`);
+// French law (LCEN, article 6 III) requires the publisher and the host to be named.
+for (const [page, link, linkedFrom] of [['legal/index.html', 'href="/legal/"', 'index.html'], ['fr/legal/index.html', 'href="/fr/legal/"', 'fr/index.html']]) {
+  const legalHtml = await readHtml(resolve(root, page));
+  for (const detail of ['ECKHART Storm', '890 991 789 00037', 'Challex 01630', 'Cloudflare, Inc.', 'mailto:stormeckhart@simplyshapedgames.fr']) assert(legalHtml.includes(detail), `${page}: legal notice is missing ${detail}`);
+  assert((await readHtml(resolve(root, linkedFrom))).includes(link), `${linkedFrom}: the footer must link to the legal notice`);
+}
 for (const name of ['app-ads.txt', 'CNAME']) assert.deepEqual(await readFile(resolve(root, name)), await readFile(name), `${name} changed in output`);
 for (const page of ['aboutme', 'privacypolicy', 'tags']) assert.deepEqual(await readFile(resolve(root, `${page}.html`)), await readFile(resolve(root, `${page}/index.html`)), `${page}.html compatibility alias differs`);
 const posts = await publicGamePosts();

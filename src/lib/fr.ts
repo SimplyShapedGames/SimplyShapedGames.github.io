@@ -1,4 +1,4 @@
-// English text on the site, mapped to its French version. Missing entries fall back to English and are listed by scripts/check-translations.mjs.
+// English text on the site, mapped to its French version. Missing entries fall back to English.
 export const fr: Record<string, string> = {
   // catalogue
   'Games to play.': 'Des jeux à jouer.',
@@ -46,8 +46,9 @@ export const fr: Record<string, string> = {
   'Contact': 'Contact',
   'Switch color theme': 'Changer le thème de couleur',
   'Part of': 'Fait partie de',
-  'Brand family and privacy': 'Famille de marques et confidentialité',
+  'Brand family, privacy and legal notice': 'Famille de marques, confidentialité et mentions légales',
   'Privacy': 'Confidentialité',
+  'Legal notice': 'Mentions légales',
   'Journal': 'Journal',
   'Search': 'Recherche',
   'Edit this page': 'Modifier cette page',
@@ -124,6 +125,16 @@ export const fr: Record<string, string> = {
   'Privacy policy': 'Politique de confidentialité',
   'SimplyShapedGames mobile-game policy': 'Politique des jeux mobiles de SimplyShapedGames',
   'The original game-service policy follows unchanged. It applies to the mobile games, separately from the services website described above.': 'La politique d’origine du service de jeux suit, sans modification. Elle s’applique aux jeux mobiles, séparément du site de services décrit ci-dessus.',
+  // legal notice
+  'Publisher, registration numbers, contact address and host of simplyshapedgames.fr, the SimplyShapedGames website.': 'Éditeur, numéros d’immatriculation, adresse de contact et hébergeur de simplyshapedgames.fr, le site de SimplyShapedGames.',
+  'Publisher': 'Éditeur du site',
+  'Trade name': 'Nom commercial',
+  'Address': 'Adresse',
+  'Email': 'E-mail',
+  'Publication director': 'Directeur de la publication',
+  'Host': 'Hébergeur',
+  'United States': 'États-Unis',
+  'Personal data': 'Données personnelles',
   // search
   'Find something': 'Trouver quelque chose',
   'Search creations and journal posts': 'Rechercher parmi les créations et les articles du journal',

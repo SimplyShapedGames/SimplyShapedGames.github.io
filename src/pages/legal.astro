@@ -1,0 +1,31 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { langOf, localePath, makeT } from '../lib/i18n';
+const lang = langOf(Astro.url);
+const t = makeT(lang);
+const fr = lang === 'fr';
+const colon = fr ? '\u00a0:' : ':';
+const address = 'stormeckhart@simplyshapedgames.fr';
+---
+<SiteLayout title={t('Legal notice')} active="legal" description={t('Publisher, registration numbers, contact address and host of simplyshapedgames.fr, the SimplyShapedGames website.')}>
+  <article class="page-shell policy-page">
+    <header class="page-heading"><p class="eyebrow">SimplyShapedGames</p><h1>{t('Legal notice')}<span class="blue-text">.</span></h1></header>
+    <div class="prose legal-content">
+      <h2>{t('Publisher')}</h2>
+      {fr ? <p>Le site simplyshapedgames.fr est édité par ECKHART Storm, entrepreneur individuel (EI), sous le régime de la micro-entreprise.</p> : <p>The website simplyshapedgames.fr is published by ECKHART Storm, <span lang="fr">entrepreneur individuel</span> (EI), a sole trader registered in France under the <span lang="fr">micro-entreprise</span> scheme.</p>}
+      <ul>
+        <li><strong>{t('Trade name')}{colon}</strong> SimplyShapedGames</li>
+        <li><strong>SIREN{colon}</strong> 890 991 789</li>
+        <li><strong>SIRET{colon}</strong> 890 991 789 00037</li>
+        <li><strong>{t('Address')}{colon}</strong> Challex 01630, Ain, France</li>
+        <li><strong>{t('Email')}{colon}</strong> <!--email_off--><a href={`mailto:${address}`}>{address}</a><!--/email_off--></li>
+      </ul>
+      <h2>{t('Publication director')}</h2>
+      <p>ECKHART Storm</p>
+      <h2>{t('Host')}</h2>
+      <p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, {t('United States')}. <a href="https://www.cloudflare.com/">www.cloudflare.com</a></p>
+      <h2>{t('Personal data')}</h2>
+      {fr ? <p>La façon dont ce site traite les données personnelles est décrite dans la <a href={localePath('/privacypolicy/', lang)}>politique de confidentialité</a>.</p> : <p>How this website handles personal data is described in the <a href={localePath('/privacypolicy/', lang)}>privacy policy</a>.</p>}
+    </div>
+  </article>
+</SiteLayout>
