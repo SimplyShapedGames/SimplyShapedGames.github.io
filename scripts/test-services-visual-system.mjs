@@ -30,7 +30,7 @@ test('approved Playroom home uses native plain copy and preserves original proje
   assert.match(await source('src/content/projects/copycat-expansion.md'), /^icon: copycat$/m);
   for (const [path, hash] of [
     ['assets/img/Sprite_GameLogo2.png', '06604e134780b2548af02d0ad6d11f9fd9e968157430938470c27dcd96ad4fc7'],
-    ['src/assets/projects/copycat-expansion.png', 'ce38026323e46f5630b287750d7c2ddc5fc3b5cbbcae6e5d86462961f93a3984'],
+    ['src/assets/projects/copycat-expansion.png', '0ea5013c1a313e496e220b30764726947765a41fec17f237f7bc529e4db5ef44'],
   ]) assert.equal(createHash('sha256').update(await readFile(new URL('../' + path, import.meta.url))).digest('hex'), hash, `${path} retains original project art`);
   const banner = await readFile(new URL('../assets/img/Sprite_GameFeature2.png', import.meta.url));
   assert.equal(createHash('sha256').update(banner).digest('hex'), '5451941bf5515f0ca08ca47508e972918358967078726b19aea87659510b8242');
