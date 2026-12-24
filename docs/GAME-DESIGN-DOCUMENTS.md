@@ -10,7 +10,7 @@ The `/game-design/` category contains five design-document projects, separately 
 | --- | --- | ---: | --- |
 | Void Voyagers | French | 11 | Not supplied |
 | Aliens Against Peasants | English | 8 | Not supplied |
-| Too Cheesy for Me | English | 14 | 2017–2018 academic period from supplied filename |
+| Too Cheesy for Me | English | 14 | 2017-2018 academic period from supplied filename |
 | Space Snail Apocalypse | English | 18 | March 2019, cover date |
 | Dragons: The Three Kingdoms | English | 38 | April 2017, cover date |
 
@@ -35,9 +35,9 @@ The critic's sole non-blocking finding was ambiguous verification-summary wordin
 
 Initial/final critic score: 9.4/10. Remaining limitation: local preview only; production deployment and full proofreading of original PDFs are outside this work.
 
-Screenshot: `C:/Users/storm/.codex/visualizations/2026/09/28/01a0e97d-369d-77f1-ad09-8538275da815/gdds/category-desktop.png`.
+Screenshot kept outside the repository (`gdds/category-desktop.png`).
 
-## Publication — 9 October 2026
+## Publication, 9 October 2026
 
 The earlier sections describe the dated local candidate. Fresh checks on 9 October found the category, five details and five PDFs returning 404. The user then explicitly authorized publication.
 

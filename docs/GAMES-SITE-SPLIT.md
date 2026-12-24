@@ -1,4 +1,4 @@
-# SimplyShapedGames services site — staged 9 September 2026
+# SimplyShapedGames services site, staged 9 September 2026
 
 ## Scope
 

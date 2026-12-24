@@ -1,4 +1,4 @@
-# Clean continuation — 8 October 2026
+# Clean continuation, 8 October 2026
 
 ## Immediate request and cleanup result
 
@@ -22,7 +22,7 @@ SSG website: five supplied original GDDs were added locally under `/game-design/
 
 Read `docs/GAME-DESIGN-DOCUMENTS.md` for detailed acceptance evidence: recorded Astro check clean, 70 tests passing, build/link/PDF hashes/hosting checks passed, rendered desktop/mobile checks, separate critic 9.4/10 PASS against 9/10, zero substantive revisions. These are previous task results, not rerun during cleanup. No commit, push or deployment performed. Existing support-page changes belong to prior work and must be preserved.
 
-YouTube: prior resumed-task record says the .games channel profile picture was changed to `assets/img/SSGLogo.png` and saved, without changing banner/name/description. Channel `@simplyshapedgames1314`, ID `UCxrhpSKWBs58F1VbKxD07hg`, account `stormeckhart.games@gmail.com`. Latest fresh browser check failed with disk-space error; do not represent this as newly reverified. Evidence image outside repository: `C:/Users/storm/.codex/visualizations/2026/09/28/01a0e97d-369d-77f1-ad09-8538275da815/youtube-ssg-logo-updated.png`.
+YouTube: prior resumed-task record says the .games channel profile picture was changed to `assets/img/SSGLogo.png` and saved, without changing banner/name/description. Channel `@simplyshapedgames1314`, ID `UCxrhpSKWBs58F1VbKxD07hg`, under the Games Google account. Latest fresh browser check failed with disk-space error; do not represent this as newly reverified. Evidence image kept outside the repository (`youtube-ssg-logo-updated.png`).
 
 ## Essential paths and preservation
 

@@ -225,8 +225,40 @@ for (const file of files.filter(file => /\.(?:png|jpe?g|webp)$/i.test(file))) {
   const found = imageMetadata(await readFile(file));
   if (found.length) errors.push(`${relative(root, file).replaceAll('\\', '/')}: embedded metadata must be stripped (${found.join(', ')})`);
 }
+// Site text never uses a long dash (en dash, em dash and their relatives), in either language.
+// Third-party licence files (.txt) are left out: their wording is not ours to change.
+const longDash = /[\u2012-\u2015]|&(?:ndash|mdash|horbar|#821[1-3]|#x201[2-5]);/i;
+for (const file of files.filter(file => /\.(?:html|xml|webmanifest)$/i.test(file))) {
+  const line = (await readFile(file, 'utf8')).split(/\r?\n/).find(text => longDash.test(text));
+  if (line) errors.push(`${relative(root, file).replaceAll('\\', '/')}: long dash in site text near "${line.slice(Math.max(0, line.search(longDash) - 40), line.search(longDash) + 20).trim()}"`);
+}
+// Every page names its English and French versions, and the two versions point at each other.
+const canonicalOf = html => decode(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? '');
+const alternateOf = (html, code) => decode(html.match(new RegExp(`<link rel="alternate" hreflang="${code}" href="([^"]+)"`))?.[1] ?? '');
+const pageFile = href => resolve(root, '.' + decodeURIComponent(new URL(href).pathname), 'index.html');
+let languagePairs = 0;
+for (const file of htmlFiles) {
+  const path = '/' + relative(root, file).replaceAll('\\', '/').replace(/index\.html$/, '');
+  // The 404 page is one bilingual page: its language links lead to the two home pages.
+  if (path === '/404.html') continue;
+  const html = await readHtml(file);
+  const canonical = canonicalOf(html);
+  const [english, french, fallback] = ['en', 'fr', 'x-default'].map(code => alternateOf(html, code));
+  if (!canonical || !english || !french || !fallback) { errors.push(`${path}: missing canonical or hreflang links`); continue; }
+  const isFrench = new URL(canonical).pathname.startsWith('/fr/');
+  if ((html.match(/<html lang="([^"]+)"/)?.[1]) !== (isFrench ? 'fr' : 'en')) errors.push(`${path}: the lang attribute does not match its address`);
+  if ((isFrench ? french : english) !== canonical) errors.push(`${path}: its own hreflang link must equal its canonical address`);
+  if (fallback !== english) errors.push(`${path}: x-default must be the English version`);
+  const twin = isFrench ? english : french;
+  let twinHtml;
+  try { twinHtml = await readHtml(pageFile(twin)); } catch { errors.push(`${path}: no ${isFrench ? 'English' : 'French'} version at ${twin}`); continue; }
+  if (canonicalOf(twinHtml) !== twin) errors.push(`${path}: ${twin} is not the canonical address of the other language version`);
+  if (alternateOf(twinHtml, isFrench ? 'fr' : 'en') !== canonical) errors.push(`${path}: ${twin} does not link back with hreflang`);
+  languagePairs++;
+}
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 await verifyPrivacy();
 await import('./verify-square-previews.mjs');
 console.log(`Verified ${projectCount} game/mod pages, ${gameDesignProjectIds.length} GDD pages and original PDFs, ${galleryCount} gallery images, ${posts.length} original posts, ${htmlFiles.length} HTML files and ${checkedLinks} local links/assets.`);
+console.log(`${languagePairs} pages have a matching version in the other language; no long dash in the built text.`);
 console.log('Legacy URLs, RSS, privacy section, CNAME and app-ads.txt passed. External service availability and browser rendering are not covered by this static check.');

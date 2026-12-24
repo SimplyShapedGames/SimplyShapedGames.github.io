@@ -35,7 +35,7 @@ const expectedCounts = [projects.length, ...categories.map(category => projects.
 const home = await page('/');
 const actualCounts = homeCatalogueCounts(home);
 assert.deepEqual(actualCounts, expectedCounts, 'Live category counts do not match the catalogue. Fully stop and restart the dev process if content collections were added after startup.');
-assert.deepEqual(expectedCounts, [10, 3, 2, 5]);
+assert.deepEqual(expectedCounts, [12, 4, 3, 5]);
 assert(home.includes('id="games-mods"') && home.includes('id="services"'), 'Live home is missing showcase/services destinations');
 assert(!/(?:€\s*500|500\s*€)/.test(home), 'Games pricing must be scoped to client needs, not a fixed Sites package');
 for (const path of [brandIcons.svg, brandIcons.ico, brandIcons.png96, brandIcons.apple, brandIcons.manifest]) {

@@ -1,8 +1,8 @@
-# SimplyShapedGames — Cloudflare Pages cutover
+# SimplyShapedGames: Cloudflare Pages cutover
 
 This is an implementation/checklist, not a deployment receipt. No command below changes an account, DNS record or production website unless the separate manual upload/cutover is explicitly performed.
 
-## Verified local checkpoint — 12 September 2026
+## Verified local checkpoint, 12 September 2026
 
 - Prepared source before the cache-parity change: `d68acb691a0181239e12b4ab39f4fc5513f2e444`, authored with the Games identity. The source was not pushed and the new site was not published at that checkpoint.
 - Preserved pre-cache package: `validation/cloudflare-pages/release-dB48Ub/site/`, 150 files / 37,870,591 bytes; adjacent manifest SHA-256 `1db84d0473de1adbde15f1c9797419ffb1fdccc10caeefa2b4602967b9882dd1`.
@@ -22,7 +22,7 @@ Current SSS source is clean at `21828a41`. A public check on 12 September at 21:
 For Games:
 
 - Public domain remains `simplyshapedgames.fr`; add/retain www as a separate Pages custom domain, with the same apex canonical and no www redirect.
-- Source destination remains the existing `SimplyShapedGames/SimplyShapedGames.github.io` repository, under the user's Games identity associated with `stormeckhart.games@gmail.com`. Verify the actual authenticated GitHub owner/session and desired private-source visibility before writing. Do not change repository visibility or disable the old live deployment before the replacement is verified.
+- Source destination remains the existing `SimplyShapedGames/SimplyShapedGames.github.io` repository, under the owner's Games GitHub account. Verify the actual authenticated GitHub owner/session and desired private-source visibility before writing. Do not change repository visibility or disable the old live deployment before the replacement is verified.
 - The new **Games Cloudflare Pages account/project identifier and zone mapping are not yet verified**. Do not reuse the Sites/parent project or invent IDs. Registrar remains Squarespace; this is not a Workers application, GitHub Pages deployment or OpenAI Sites deployment.
 - The parent portfolio at `simplyshaped.fr` must work before enabling the Games migration redirects. SimplyShapedSites remains separate and unchanged.
 
@@ -58,8 +58,8 @@ Dashboard Direct Upload accepts a folder or ZIP. Direct Upload cannot later be s
 
 ## Preserved Games contracts
 
-- All five approved game/mod projects and six retained journal posts stay on the Games domain, with their artwork, store/download links and package IDs.
-- `public/_redirects` retains the **original thirty** non-game project/category/post redirects byte-for-byte. The build appends **twelve** lowercase-to-original-case game-post aliases to `dist/_redirects`. Exact output checks prevent omissions, collisions or accidental cross-domain redirection of retained posts. No catch-all, www, privacy or app-ads redirect is introduced.
+- All approved game, mod and game-design projects (five in September 2026, twelve since December 2026) and six retained journal posts stay on the Games domain, with their artwork, store/download links and package IDs.
+- `public/_redirects` retains the **original thirty** non-game project/category/post redirects byte-for-byte. The build appends **twelve** lowercase-to-original-case game-post aliases to `dist/_redirects` (since December 2026 also the same twelve under `/fr/` and four `/patreon` short links, see the last section). Exact output checks prevent omissions, collisions or accidental cross-domain redirection of retained posts. No catch-all, www, privacy or app-ads redirect is introduced.
 - `privacypolicy.md` remains byte-identical with SHA-256 `44fe362eeee849b99113e3312507b20570010cfa810a030b66a54adf9e2728f0`.
 - `app-ads.txt` remains byte-identical with SHA-256 `4d4c70ca753db3b3dd48c0ceadc258cf901e591163241d33d401f79cf24ce85b`.
 - `/privacypolicy/`, `/privacypolicy.html`, `#request-user-data-deletion`, `/app-ads.txt`, RSS and legacy image URLs continue locally. A separate section in the privacy page wrapper describes website hosting and the browser-only email-draft workflow without editing the game-service policy source.
@@ -69,13 +69,13 @@ Dashboard Direct Upload accepts a folder or ZIP. Direct Upload cannot later be s
 
 1. Record the actual Games GitHub owner/repository, Cloudflare account/new Pages project, production branch, zone, Squarespace domain and current live host. Save the old source/deployment and DNS export for rollback; no broad deletion, repository transfer or visibility change.
 2. In the correct account, choose **Pages Direct Upload**, not Workers. Upload the checked artifact to a preview first. Record the exact URL and deployment identifier. Do not infer success from a generic HTTP 200 or a placeholder.
-3. Inspect actual SSG content, desktop/mobile layouts, themes, navigation, filters (5 All / 3 Games / 2 Mods), project pages, six game stories, contact draft creation and privacy/data deletion. Verify the draft is not sent automatically and the contact address has a separate delivery test.
+3. Inspect actual SSG content, desktop/mobile layouts, themes, navigation, filters (12 All / 4 Games / 3 Mods / 5 Game design in December 2026), project pages, six game stories, contact draft creation and privacy/data deletion. Verify the draft is not sent automatically and the contact address has a separate delivery test.
 4. On the Cloudflare preview, verify 404 status for an absent path, security and noindex response headers, each lower-case game-post alias, all thirty parent migration routes, assets and canonical URLs. Astro's local preview does not execute Cloudflare routing rules. [Cloudflare headers](https://developers.cloudflare.com/pages/configuration/headers/) and [route/404 behavior](https://developers.cloudflare.com/pages/configuration/serving-pages/).
 5. Confirm all parent redirect destinations already work at `simplyshaped.fr`. Keep the old Games host available while publishing the verified artifact to the correct Pages production project.
 6. Before changing DNS authority, export every record and preserve MX, SPF, DKIM, DMARC, service/ownership TXT and CNAME, CAA and relevant DNSSEC/DS configuration. Use the exact nameservers assigned to the Games zone, not a guessed copy of SSS's pair. Coordinate DNSSEC so the authority change does not break resolution.
 7. Add apex and www to this exact Games Pages project's Custom domains. Follow its verified targets and certificate state before replacing only conflicting web/parking records. Keep registrar and all mail services. [Cloudflare custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/).
 8. Verify apex/www serve the real approved Games site over valid HTTPS, canonical uses the Games apex, ordinary pages do not inherit noindex, and Pages previews still do. Verify explicit navigation/root-file revalidation and normal caching for fingerprinted/nested assets. Keep SSS-equivalent no-www-redirect behavior; do not add unrelated Worker, dashboard cache or security rules. Cloudflare processes redirects before headers, so check cache headers on the final document response.
-9. Verify live `/app-ads.txt` byte-for-byte, both privacy URL forms and deletion anchor, all five projects, all six canonical/lowercase stories, RSS, static images, all thirty parent routes and a genuine 404. Check the parent/Sites family links and actual email receipt separately. Then confirm the coordinated source replacement with the owner.
+9. Verify live `/app-ads.txt` byte-for-byte, both privacy URL forms and deletion anchor, every project page, all six canonical/lowercase stories, RSS, static images, all thirty parent routes and a genuine 404. Check the parent/Sites family links and actual email receipt separately. Then confirm the coordinated source replacement with the owner.
 10. Retain the former working deployment and DNS values until checks are complete. If website, certificates, routes or mail regress, stop further switches and restore only the recorded web mapping or prior deployment. Do not remove the domains, source repositories or historical evidence.
 
 ## Mail and verification limits
