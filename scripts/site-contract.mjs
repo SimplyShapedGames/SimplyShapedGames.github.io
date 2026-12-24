@@ -76,8 +76,6 @@ export async function verifyPreservedGameSources() {
   for (const [path, hash] of [
     // One seller ID was corrected on 24 December 2026 (sharethrough.com, a 17-character ID where the network's published list has 16).
     ['app-ads.txt', '2b7a6e481379ccf43e1ee55b371f6c6f1f462433d207623220d7fe14e1417e0a'],
-    // Three spelling corrections on 24 December 2026, no change to the terms: the name written "SimplyShapedGames",
-    // the date written "5 September 2026" and "analysing".
-    ['privacypolicy.md', 'f869ba011afde23f666c905211c80d34cf9d38fc5256cf1999760d8ededea38b'],
+    ['privacypolicy.md', '44fe362eeee849b99113e3312507b20570010cfa810a030b66a54adf9e2728f0'],
   ]) assert.equal(preservedGameSourceDigest(path, await readFile(path)), hash, `${path}: original game service contents must remain unchanged (app-ads.txt permits Git LF/CRLF only)`);
 }

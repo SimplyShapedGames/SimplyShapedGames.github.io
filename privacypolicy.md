@@ -6,11 +6,11 @@ subtitle: SimplyShapedGames Privacy Policy
 
 ## Privacy Policy
 
-*Last updated: 5 September 2026*
+*Last updated: September 5, 2026*
 
-This privacy policy applies to all games published by SimplyShapedGames, including **Slide**, **ShapeDash**, and **PiecePerfect**.
+This privacy policy applies to all games published by Simply Shaped Games, including **Slide**, **ShapeDash**, and **PiecePerfect**.
 
-This Service is provided by SimplyShapedGames at no cost and is intended for use as is.
+This Service is provided by Simply Shaped Games at no cost and is intended for use as is.
 
 This page is used to inform visitors regarding our policies with the collection, use, and disclosure of Personal Information if anyone decided to use our Service.
 
@@ -37,7 +37,7 @@ We may employ third-party companies and individuals due to the following reasons
 - To facilitate our Service;
 - To provide the Service on our behalf;
 - To perform Service-related services; or
-- To assist us in analysing how our Service is used.
+- To assist us in analyzing how our Service is used.
 
 We want to inform users of this Service that these third parties have access to your Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated not to disclose or use the information for any other purpose.
 
@@ -59,24 +59,24 @@ We may update our Privacy Policy from time to time. Thus, you are advised to rev
 
 ### Request User Data Deletion
 
-When you install and use SimplyShapedGames mobile applications, we can collect and process some of your data for different legitimate purposes.
+When you install and use Simply Shaped Games mobile applications, we can collect and process some of your data for different legitimate purposes.
 
 You will find below explanations regarding the reasons why we may collect data.
 
 **Why is data collected?**
 
-SimplyShapedGames and its third-party partners collect data:
+Simply Shaped Games and its third-party partners collect data:
 
 - To provide you with the services you asked for
 - To run analytics and understand how users interact with our product and services in order to continuously improve it
 
-**The third-party partners that SimplyShapedGames will share the data with are:**
+**The third-party partners that Simply Shaped Games will share the data with are:**
 
 - Unity Technologies
 
 **Data deletion requests**
 
-To delete user data collected by SimplyShapedGames, please reach out to **stormeckhart@simplyshapedgames.fr**.
+To delete user data collected by Simply Shaped Games, please reach out to **stormeckhart@simplyshapedgames.fr**.
 
 If you also want to request the deletion of the data that may have been collected about you or your device by our third-party partners that are acting as independent data controllers, you will find below the contact for each partner and the link to the relevant section of their privacy policies:
 

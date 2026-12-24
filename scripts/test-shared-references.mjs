@@ -53,7 +53,7 @@ test('frontmatter and the complete body both participate in drift detection', ()
 });
 
 test('game policies match while website-specific privacy introductions stay independent', () => {
-  const original = '*Last updated: 5 September 2026*\n\nGame policy terms.\n';
+  const original = '*Last updated: September 5, 2026*\n\nGame policy terms.\n';
   assert.equal(gamePolicyTail('Games website introduction.\n' + original), gamePolicyTail('Portfolio website introduction.\n' + original));
   assert.notEqual(gamePolicyTail(original), gamePolicyTail(original.replace('terms', 'changed terms')));
   assert.throws(() => gamePolicyTail('No game policy marker'), /exactly one/);
