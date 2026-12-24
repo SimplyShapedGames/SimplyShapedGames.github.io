@@ -27,7 +27,7 @@ Text with image: notARegistryReference
 function organizationFor(brand) {
   return {
     '@context': 'https://schema.org', '@type': 'Organization', '@id': `${brand.url}#organization`,
-    name: brand.name, url: brand.url, email: brand.email,
+    name: brand.name, url: brand.url, ...(brand.label === 'SS' ? {} : { email: brand.email }),
     founder: { '@type': 'Person', name: 'Storm Eckhart' },
     ...(brand.label === 'SS'
       ? { brand: sharedBrands.filter(item => item.label !== 'SS').map(item => ({ '@type': 'Brand', name: item.name, url: item.url })) }
@@ -136,6 +136,7 @@ test('missing, duplicated or invalid structured data fails the check', () => {
   const organization = organizationFor(brand);
   organization.brand[0].url = 'https://simplyshaped.fr/';
   assert(validateOrganizationHtml(jsonLd(organization), brand).some(issue => issue.includes('Organization brand')));
+  assert(validateOrganizationHtml(jsonLd({ ...organizationFor(brand), email: brand.email }), brand).some(issue => issue.includes('must not carry an e-mail')), 'The portfolio keeps its address out of its structured data');
 });
 
 test('JSON-LD graph envelopes are supported without treating a child parent as the own brand', () => {

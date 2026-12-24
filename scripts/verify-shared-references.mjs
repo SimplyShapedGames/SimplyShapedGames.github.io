@@ -138,7 +138,10 @@ export function validateOrganizationHtml(html, brand) {
   const own = objects.filter(value => value['@id'] === `${brand.url}#organization`);
   if (own.length !== 1) return [...issues, `Expected exactly one ${brand.name} organization with its own @id`];
   const organization = own[0];
-  for (const key of ['name', 'url', 'email']) if (organization[key] !== brand[key]) issues.push(`Organization ${key} must be ${brand[key]}`);
+  for (const key of ['name', 'url']) if (organization[key] !== brand[key]) issues.push(`Organization ${key} must be ${brand[key]}`);
+  // The portfolio keeps its address on its contact page only; the two activity sites state theirs.
+  if (brand.label === 'SS') { if ('email' in organization) issues.push('The portfolio organization must not carry an e-mail address'); }
+  else if (organization.email !== brand.email) issues.push(`Organization email must be ${brand.email}`);
   if (!hasType(organization.founder, 'Person') || organization.founder.name !== 'Storm Eckhart') issues.push('Organization founder must be Person Storm Eckhart');
   if (brand.label !== 'SS') {
     const parent = organization.parentOrganization;
