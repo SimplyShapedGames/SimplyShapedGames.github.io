@@ -2,11 +2,14 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SupportLink from '../components/SupportLink.astro';
 import { langOf, makeT } from '../lib/i18n';
+import { shortLinkUrl } from '../lib/short-links.mjs';
 const lang = langOf(Astro.url);
 const t = makeT(lang);
 const fr = lang === 'fr';
-// Short link: scripts/cloudflare-pages.mjs holds its target and writes the redirect rules.
+// Short link: src/lib/short-links.mjs holds its target; the build writes the redirect rules from it.
 const patreon = '/patreon/';
+// The printed address is the short link itself, and the QR code holds the same address (a test reads the code).
+const printedAddress = shortLinkUrl('patreon').replace(/^https:\/\//, '').replace(/\/$/, '');
 ---
 <SiteLayout title={t('Project files')} active="support" description={t('Source files for the SimplyShapedGames games and mods, on Patreon: a monthly membership or single packs.')}>
   <article class="page-shell support-page">
@@ -37,16 +40,15 @@ const patreon = '/patreon/';
       </div>
       <aside class="support-qr" aria-labelledby="scan-support">
         <h2 id="scan-support">{t('On your phone?')}</h2>
-        <a href={patreon} aria-label={t('Open SimplyShapedGames on Patreon')}><img src="/support/patreon-qr.svg" width="240" height="240" alt={t('QR code linking to SimplyShapedGames on Patreon')} /></a>
+        <a href={patreon} aria-label={t('Open SimplyShapedGames on Patreon')}><img src="/support/patreon-qr.svg?v=20261224" width="240" height="240" alt={t('QR code linking to SimplyShapedGames on Patreon')} /></a>
         <p>{t('Scan to view the Patreon page.')}</p>
-        <a class="qr-fallback" href={patreon}>patreon.com/SimplyShapedGames</a>
+        <a class="qr-fallback" href={patreon}>{printedAddress}</a>
       </aside>
     </div>
   </article>
 </SiteLayout>
 <style>
   .support-page { max-width: 1200px; }
-  .page-heading h1 span { color: var(--blue); }
   .support-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 4rem; align-items: start; }
   .support-copy { max-width: 680px; font-size: 1.075rem; }
   .support-copy > p:first-child { margin-bottom: 1.6rem; }
