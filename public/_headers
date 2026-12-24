@@ -8,8 +8,8 @@
   Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'
 
 # Explicit browser revalidation for navigation/root files, including
-# Astro's trailing-slash and nested project/index.html forms.
-# Nested artwork keeps Pages' default caching.
+# Astro's trailing-slash and nested project/index.html forms, in English
+# and under /fr/. Nested artwork keeps Pages' default caching.
 /
   Cache-Control: no-cache, must-revalidate
 
@@ -25,12 +25,36 @@
 /projects/:project/
   Cache-Control: no-cache, must-revalidate
 
+/fr/:page
+  Cache-Control: no-cache, must-revalidate
+
+/fr/:page/
+  Cache-Control: no-cache, must-revalidate
+
+/fr/projects/:project
+  Cache-Control: no-cache, must-revalidate
+
+/fr/projects/:project/
+  Cache-Control: no-cache, must-revalidate
+
 /*/index.html
   Cache-Control: no-cache, must-revalidate
 
 # Astro puts a content hash in every /_astro/ file name, so a changed file
 # always gets a new address and the old one can be cached for a year.
 /_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fonts, decoration and brand files keep their name when they change, so every
+# address the site writes for them carries ?v=<date of the file> (a test checks it).
+# A changed file then gets a new address and the old one can be cached for a year.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/decor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/brand/*
   Cache-Control: public, max-age=31536000, immutable
 
 # Explicit types for files that were served without a Content-Type header.

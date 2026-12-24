@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { cp, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { mergePagesRedirects } from './scripts/cloudflare-pages.mjs';
 import { publicGamePosts, verifyRedirects } from './scripts/site-contract.mjs';
-import { pruneUnusedAssets } from './scripts/build-output.mjs';
+import { pruneUnusedAssets, writeShareCovers } from './scripts/build-output.mjs';
 import { fileURLToPath } from 'node:url';
 
 // Keep the legacy URLs for advertising verification and shared article images.
@@ -38,16 +38,16 @@ function preservePublicFiles() {
         // is moved to fr/404.html. Missing addresses under /fr/ then get the French page.
         await rename(new URL('fr/404/index.html', dir), new URL('fr/404.html', dir));
         await rm(new URL('fr/404/', dir), { recursive: true });
-        // Preserve the extension-style addresses used by the previous theme.
-        for (const page of ['aboutme', 'privacypolicy', 'tags']) {
-          await cp(new URL(`${page}/index.html`, dir), new URL(`${page}.html`, dir));
-        }
         // Preserve all 30 scoped non-game migrations, then add local aliases
         // for retained journal routes that differ only by case on Windows,
-        // in both languages, and the short links to outside pages.
+        // in both languages, the short links to outside pages, and the
+        // .html addresses of the previous theme (redirects, not copied pages).
         await verifyRedirects();
         const migrations = await readFile(new URL('./public/_redirects', import.meta.url), 'utf8');
         await writeFile(new URL('_redirects', dir), mergePagesRedirects(migrations, await publicGamePosts()));
+        // Each game design document page is shared with a JPEG copy of its cover.
+        const covers = await writeShareCovers(fileURLToPath(dir));
+        console.log(`Wrote ${covers.length} JPEG covers for sharing.`);
         // The build copies every imported original into _astro/, used or not: remove the ones no page, style or script names.
         const removed = await pruneUnusedAssets(fileURLToPath(dir));
         console.log(`Removed ${removed.length} unused files from _astro/.`);

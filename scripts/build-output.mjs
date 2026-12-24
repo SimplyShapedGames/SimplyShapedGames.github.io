@@ -1,9 +1,23 @@
-// A finishing step of the build, run once the pages and their images are written (see astro.config.mjs).
+// Two finishing steps of the build, run once the pages and their images are written (see astro.config.mjs).
 import { readdir, readFile, rm } from 'node:fs/promises';
 import { basename, relative, resolve } from 'node:path';
+import sharp from 'sharp';
 
 const walk = async directory => (await Promise.all((await readdir(directory, { withFileTypes: true })).map(entry => entry.isDirectory() ? walk(resolve(directory, entry.name)) : resolve(directory, entry.name)))).flat();
 const within = (root, file) => relative(root, file).replaceAll('\\', '/');
+
+// A game design document is shared with a JPEG copy of its cover: several services do not read WebP.
+// The copy keeps the size of the original cover and sits next to it.
+export const shareCoverPath = preview => preview.replace(/\.webp$/, '-share.jpg');
+export async function writeShareCovers(root) {
+  const directory = resolve(root, 'documents/game-design');
+  const covers = (await readdir(directory)).filter(file => file.endsWith('.webp'));
+  for (const cover of covers) {
+    // Read into memory first: on Windows an image opened by path can stay locked.
+    await sharp(await readFile(resolve(directory, cover))).flatten({ background: '#ffffff' }).jpeg({ quality: 85, mozjpeg: true }).toFile(resolve(directory, shareCoverPath(cover)));
+  }
+  return covers.map(shareCoverPath);
+}
 
 // The build copies every imported original into _astro/, used or not. A file there is in use when its
 // (fingerprinted) name appears in another text file of the output: a page, a stylesheet, a script,
