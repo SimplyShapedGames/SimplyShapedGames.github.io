@@ -23,7 +23,7 @@ interface Props { title?: string; description?: string; active?: string; image?:
 const lang = langOf(Astro.url);
 const t = makeT(lang);
 const lp = (href: string) => localePath(href, lang);
-const { title = t('Game development & mods'), description = t('Games, Minecraft mods, game design documents and development support by Storm Eckhart.'), active = 'work', image = brandIcons.png512, imageAlt, imageWidth, imageHeight, canonicalPath, articleDate } = Astro.props;
+const { title = t('Game development & mods'), description = t('Games, mods, game design documents and development support by Storm Eckhart.'), active = 'work', image = brandIcons.png512, imageAlt, imageWidth, imageHeight, canonicalPath, articleDate } = Astro.props;
 const shareImageAlt = imageAlt ?? (image === brandIcons.png512 ? t('SimplyShapedGames logo') : `${title} ${t('artwork')}`);
 const shareImageWidth = imageWidth ?? (image === brandIcons.png512 ? 512 : undefined);
 const shareImageHeight = imageHeight ?? (image === brandIcons.png512 ? 512 : undefined);

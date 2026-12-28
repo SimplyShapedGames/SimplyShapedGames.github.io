@@ -2,7 +2,7 @@
 title: Hallow-In your Walls
 category: games
 status: Released
-summary: A co-op horror game you can play in your browser. Buy traps by day, hold the house by night, alone, on split screen or online.
+summary: A game jam entry made for GoedWare Game Jam Halloween Part 3, updated after the jam with split screen and online co-op. Buy traps by day, hold the house by night, alone, on split screen or online.
 platforms: [Browser]
 technologies: [Unity]
 role: Game design and development
@@ -31,7 +31,7 @@ related: [slide, pieceperfect]
 ---
 ## Hold the house until the third dawn.
 
-Hallow-In your Walls is a first-person horror game about getting a house ready for the night. By day you visit the shop, buy a trap and carry it home, then choose where to set it. When the sun goes down, a hooded hunter comes looking for the children, and you have to hold the house until the third dawn.
+Hallow-In your Walls is a game jam entry made for GoedWare Game Jam Halloween Part 3. After the jam it was updated with split screen and online co-op. It is a first-person horror game about getting a house ready for the night. By day you visit the shop, buy a trap and carry it home, then choose where to set it. When the sun goes down, a hooded hunter comes looking for the children, and you have to hold the house until the third dawn.
 
 Noise matters: a meter follows the sounds you make, and the hunter can only hear you once fully inside the house. Back in the shop, there are comics you can pick up and read.
 

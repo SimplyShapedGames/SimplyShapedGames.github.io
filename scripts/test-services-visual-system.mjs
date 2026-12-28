@@ -9,7 +9,7 @@ const css = await source('src/styles/services-interactions.css');
 test('approved Playroom home uses native plain copy and preserves original project artwork', async () => {
   const home = await source('src/pages/index.astro');
   assert.match(home, /<h1 id="hero-title"><b class="playroom-word-games">\{t\('Games'\)\}<\/b> \{t\('and'\)\} <em class="playroom-hero-word">\{t\('mods'\)\}<\/em><span>\{t\('by Storm Eckhart\.'\)\}<\/span><\/h1>/);
-  assert(home.includes("t('I make games, Minecraft mods')"));
+  assert(home.includes("t('I make games, mods')"));
   assert(home.includes("t('and game design documents.')"));
   assert(home.includes("{t('Browse projects')} <Arrow />"));
   assert.doesNotMatch(home, /Small shapes|Big possibilities|extraordinary worlds|napkin sketch|ideas brought to life/i);
