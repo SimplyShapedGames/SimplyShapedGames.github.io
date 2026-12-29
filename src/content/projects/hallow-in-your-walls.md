@@ -22,7 +22,7 @@ gallery:
     alt: "A dark kitchen at night with cherry wallpaper: the hooded hunter stands outside the window, beside a lit carved pumpkin."
   - image: hallowSplitScreen
     caption: "Two-player split screen: the camera trap flashes the hunter."
-    alt: "A two-player split screen, stacked top and bottom, showing the hunter dazed with stars around the head in a lamp-lit living room, with a child in the lower view."
+    alt: "A two-player split screen, stacked top and bottom, showing the hunter dazed with stars around the head in a lamp-lit living room, with a child at the edge of each view."
   - image: hallowDrunkHunter
     caption: "The beer trap leaves the hunter drunk."
     alt: "The hunter, tinted bright green, staggers in a dark living room behind a pack of cans on the floor."
