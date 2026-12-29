@@ -22,7 +22,7 @@ gallery:
     alt: "Une cuisine sombre, de nuit, avec un papier peint à cerises : le chasseur encapuchonné se tient derrière la fenêtre, à côté d'une citrouille sculptée et allumée."
   - image: hallowSplitScreen
     caption: "Écran partagé à deux : le piège photo éblouit le chasseur."
-    alt: "Un écran partagé à deux joueurs, l'un au-dessus de l'autre, montrant le chasseur sonné, des étoiles autour de la tête, dans un salon éclairé par une lampe, avec un enfant dans la vue du bas."
+    alt: "Un écran partagé à deux joueurs, l'un au-dessus de l'autre, montrant le chasseur sonné, des étoiles autour de la tête, dans un salon éclairé par une lampe, avec un enfant au bord de chaque vue."
   - image: hallowDrunkHunter
     caption: "Le piège à bière laisse le chasseur ivre."
     alt: "Le chasseur, teinté de vert vif, titube dans un salon sombre derrière un pack de canettes posé au sol."
