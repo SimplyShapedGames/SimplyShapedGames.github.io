@@ -14,6 +14,8 @@ order: 3.5
 links:
   - label: Play on itch.io
     url: https://simplyshapedgames.itch.io/hallow-in-your-walls
+  - label: Play on Y8
+    url: https://y8.com/games/hallow-in_your_walls
 gallery:
   - image: hallowKitchenWindow
     caption: "At night, the hunter waits at the kitchen window."
@@ -41,7 +43,7 @@ Play solo, or share one screen in local co-op with two, three or four players. T
 
 ## Made for a jam, now in your browser
 
-The game was made for GoedWare Game Jam Halloween Part 3, which ran from 30 October to 3 November 2026. Split screen and online co-op came after the jam, and it is now playable in the browser on itch.io with nothing to install. It runs on a desktop computer in a current Chrome or Edge, and you can play with keyboard and mouse or with a gamepad. Online play needs an internet connection, and four-player split screen is demanding, so a mid-range PC or better is best for that mode.
+The game was made for GoedWare Game Jam Halloween Part 3, which ran from 30 October to 3 November 2026. Split screen and online co-op came after the jam, and it is now playable in the browser on itch.io and Y8 with nothing to install. It runs on a desktop computer in a current Chrome or Edge, and you can play with keyboard and mouse or with a gamepad. Online play needs an internet connection, and four-player split screen is demanding, so a mid-range PC or better is best for that mode.
 
 ## Credits
 
